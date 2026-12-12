@@ -28,6 +28,11 @@ import ComplexWeierstrass.LiftDensity
 import ComplexWeierstrass.Local
 import ComplexWeierstrass.Mass
 import ComplexWeierstrass.Mixture
+import ComplexWeierstrass.PastCosets
+import ComplexWeierstrass.PastDerivative
+import ComplexWeierstrass.PastGroup
+import ComplexWeierstrass.PastHarmonics
+import ComplexWeierstrass.PastVariance
 import ComplexWeierstrass.Paths
 import ComplexWeierstrass.Physical
 import ComplexWeierstrass.Progression

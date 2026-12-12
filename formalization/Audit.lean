@@ -106,6 +106,17 @@ run_cmd do
 #print axioms ComplexWeierstrass.Transfer.of_ergodic
 #print axioms ComplexWeierstrass.Transfer.main_of_ergodic
 
+#print axioms ComplexWeierstrass.Past.seed
+#print axioms ComplexWeierstrass.Past.square_witness
+#print axioms ComplexWeierstrass.Past.orthogonal
+#print axioms ComplexWeierstrass.Past.variance
+#print axioms ComplexWeierstrass.Past.coset
+#print axioms ComplexWeierstrass.Past.average_test
+#print axioms ComplexWeierstrass.Past.covariance
+#print axioms ComplexWeierstrass.Past.diameter
+#print axioms ComplexWeierstrass.Past.projected_deriv
+#print axioms ComplexWeierstrass.Past.projected_covariance
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput

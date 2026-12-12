@@ -152,6 +152,16 @@ These kernels increase to the component law when the good times exhaust almost a
 
 These results assume a mixing representation when applied to a limiting conditional measure. Establishing that representation from the magnifications in §§4–5 is a separate task.
 
+## The past group and all its conditional variances
+
+Let $p=|P_b(0)|\ge 2$ and let $G$ be the subgroup of the phase group with zero future, including coordinate zero. Index past coordinates by $i\ge 0$, so $\chi_i(w)=w_{-1-i}$ in additive notation. [PastGroup.lean](ComplexWeierstrass/PastGroup.lean) constructs an element with $\chi_0(w)=1/p$ and the polynomial recurrence. Delaying this element by $j$ leaves the first $j$ coordinates zero. It separates $\chi_j$ from both signs of every earlier character.
+
+There is some $k\le \deg P_b$ with $2\chi_k\ne 0$. To see this even when $p=2$, let $j$ be the least index with $P_b$ having an odd coefficient. Such a coefficient exists by primitivity. If all the first $j+1$ coordinates of the constructed element had order dividing two, the recurrence at $-1-j$ would reduce to $\chi_0(w)=0$. This proof does not require the annihilator of the past subgroup to be computed.
+
+[PastHarmonics.lean](ComplexWeierstrass/PastHarmonics.lean) integrates the characters using translation invariance. The shifted cosines are orthogonal for distinct indices, have zero mean, and at the selected index have squared norm $1/2$. [PastVariance.lean](ComplexWeierstrass/PastVariance.lean) tests the series $Z=\sum_{i\ge0}q^{i+1}\cos(2\pi(\tau_i+\chi_i))$ against that single cosine. Subtracting the orthogonal projection proves $\int (Z-y)^2\ge q^{2(1+\deg P_b)}/2$ for every real $y$.
+
+[PastCosets.lean](ComplexWeierstrass/PastCosets.lean) identifies the fibre after $n$ coordinates with a translate of the delayed group. The Haar average is constant on each fibre and satisfies the integral identity against continuous tests depending on the revealed coordinates. The tail on each fibre is $q^n$ times the same series with new phases. [PastDerivative.lean](ComplexWeierstrass/PastDerivative.lean) cancels the future in the bilateral series, differentiates the remaining terms, and rotates an arbitrary unit projection to the scalar cosine. The derivative equals $2\pi$ times the difference between the series and its value at the identity. The result gives the bounds on the **actual derivative** needed in Section 8, including for base two.
+
 ## What the other verified lemmas require
 
 | Code | Proven implication | Needed to apply it to the curve |

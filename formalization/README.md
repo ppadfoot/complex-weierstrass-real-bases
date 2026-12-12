@@ -51,6 +51,12 @@ For every real $b>1$, $b^{-1}<\lambda<1$ and $0<t<1$, [common_strips](ComplexWei
 
 [Mixture.lean](ComplexWeierstrass/Mixture.lean) proves simultaneous estimates on balls and strips for conditional mixtures of absolutely continuous components. [VerticalRate.lean](ComplexWeierstrass/VerticalRate.lean) proves the lower bound on the vertical rate in this setting. Both results specify the mixture hypotheses. Constructing that mixture for the limiting magnifications of the curve remains open in the formalization. The lower exponent one for the original bilateral height measure is unconditional.
 
+## Algebraic bases with nonunit constant coefficient
+
+Suppose the primitive equation of $b$ has $p=|P_b(0)|\ge 2$. The [projected_covariance](ComplexWeierstrass/PastDerivative.lean) theorem applies directly to the derivative of the change in bilateral height under a perturbation with fixed future. After revealing $n$ past coordinates, the remaining derivative has diameter at most $4\pi q^{n+1}/(1-q)$ in each unit direction and variance at least $(2\pi)^2 q^{2(n+1+\deg P_b)}/2$ in each such direction, where $q=(b\lambda)^{-1}$. These bounds include $p=2$. They hold on every coset and are uniform in the phase and the observation time.
+
+The [proof guide](ProofGuide.md) describes the Haar averaging and the nontrivial squared character. The passage from these covariance bounds to the full Fourier moment and the entropy gain is still needed.
+
 ## Compact sections
 
 [compact_section](ComplexWeierstrass/Slicing.lean) is a general slicing theorem for a complex-valued $\alpha$-Hölder function. Given a lower local dimension of at least $3-2\alpha$ for its graph measure, it constructs a compact set of times of Hausdorff and box dimension $1-\alpha$. Its image and space graph both have Hausdorff and box dimension $2-2\alpha$. The construction uses the same level for every exponent and all three sets.
