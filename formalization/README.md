@@ -2,7 +2,7 @@
 
 **[Theorem A and Theorem B](ComplexWeierstrass/Main.lean) of [the preprint](../iuzhakov-complex-weierstrass-real-bases.pdf) are proved for all real bases $b>1$.** The proof terms `ComplexWeierstrass.theoremA` and `ComplexWeierstrass.theoremB` have exactly the types `ComplexWeierstrass.TheoremA` and `ComplexWeierstrass.TheoremB`. They require no additional mathematical hypotheses. [Counterexample.lean](ComplexWeierstrass/Counterexample.lean) specializes the compact-set theorem to $\alpha=1/4$ and proves both strict dimension inequalities and the empty-interior statement for one set.
 
-[Statements](ComplexWeierstrass/Statements.lean) · [Proof guide](ProofGuide.md) · [Reproduction](#reproduce-the-checks) · [Audit](Audit.lean)
+[Statements](ComplexWeierstrass/Statements.lean) · [Direct series check](SeriesCheck.lean) · [Proof guide](ProofGuide.md) · [Reproduction](#reproduce-the-checks) · [Audit](Audit.lean)
 
 ## What is checked
 
@@ -110,7 +110,7 @@ bash verify.sh
 
 `lake exe cache get` downloads precompiled Mathlib dependencies and can be omitted if the cache is present. The toolchain is Lean 4.33.1. The [manifest](lake-manifest.json) pins Mathlib and the real Weierstrass project. The entry point [ComplexWeierstrass.lean](ComplexWeierstrass.lean) imports the project modules.
 
-The script scans proof sources for proof bypasses, runs Lake, and invokes Lean on the audit. The audit checks transitive axiom dependencies of declarations in the two project namespaces against `propext`, `Classical.choice` and `Quot.sound`. It prints selected dependencies, both targets, the graph and ergodic inputs, and the critical statement. It also checks the types of the two unconditional proofs and prints their transitive axioms and those of the explicit counterexample. An error in any step produces a nonzero exit status.
+The script scans proof sources for proof bypasses, runs Lake, and invokes Lean on the audit. The audit checks transitive axiom dependencies of declarations in the two project namespaces against `propext`, `Classical.choice` and `Quot.sound`. It prints selected dependencies, both targets, the graph and ergodic inputs, and the critical statement. It also checks the types of the two unconditional proofs and prints their transitive axioms and those of the explicit counterexample. Finally, [SeriesCheck.lean](SeriesCheck.lean) restates both conclusions using explicit complex exponential series, with the time and measure conventions written out. It derives them from the two main results and prints the axioms of these derivations. An error in any step produces a nonzero exit status.
 
 ## Source lineage
 

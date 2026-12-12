@@ -8,7 +8,7 @@ Contact email: <yuzhakovtimofei@gmail.com>
 
 **Both theorems are proved in Lean 4 for every real base $b>1$.** The [proof terms](formalization/ComplexWeierstrass/Main.lean) have the [original theorem statements](formalization/ComplexWeierstrass/Statements.lean) as their types. The [quarter-exponent counterexample](formalization/ComplexWeierstrass/Counterexample.lean) includes the empty-interior conclusion. The [proof guide](formalization/ProofGuide.md) describes the finite-scale arguments used in the formal proof, including the case $b^{1-\alpha}|c|=1$.
 
-[Verify the proofs](formalization/README.md#reproduce-the-checks) · [Lean sources](formalization/ComplexWeierstrass) · [Axiom audit](formalization/Audit.lean)
+[Read the statements with explicit series](formalization/SeriesCheck.lean) · [Verify the proofs](formalization/README.md#reproduce-the-checks) · [Lean sources](formalization/ComplexWeierstrass) · [Axiom audit](formalization/Audit.lean)
 
 ## The complex Weierstrass series
 
