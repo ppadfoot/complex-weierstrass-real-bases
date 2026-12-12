@@ -1,0 +1,1566 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{microtype,booktabs,xcolor,mathrsfs}
+\definecolor{inklink}{HTML}{174C66}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=inklink,citecolor=inklink,urlcolor=inklink,bookmarksnumbered=true]{hyperref}
+\usepackage{enumitem}
+\setlist{topsep=4pt,itemsep=3pt}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheoremstyle{main}{9pt}{8pt}{\itshape}{}{\bfseries}{.}{.45em}{}
+\theoremstyle{main}
+\newtheorem{mainresult}{Theorem}
+\renewcommand{\themainresult}{\Alph{mainresult}}
+\newcommand{\bd}{\dim_{\mathrm B}}
+\newcommand{\Leb}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\HH}{\mathcal H}
+
+\newcommand{\dm}{\operatorname{dim}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\loc}{\underline{d}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\hypersetup{
+ pdftitle={Hausdorff dimensions of complex Weierstrass curves and their graphs for real bases},
+ pdfauthor={Timofei Iuzhakov},
+ pdfsubject={Complex Weierstrass series with prescribed phases},
+ pdfkeywords={Hausdorff dimension, Weierstrass function, non-integer bases, complex curves, exact dimensionality, prescribed phases}}
+\title{Hausdorff dimensions of complex Weierstrass curves\\ and their graphs for real bases}
+\author{Timofei Iuzhakov\\[3pt]
+ \small\href{mailto:yuzhakovtimofei@gmail.com}{\texttt{yuzhakovtimofei@gmail.com}}
+ \enspace\textbar\enspace
+ \href{https://github.com/ppadfoot/complex-weierstrass-real-bases}{\small Manuscript and source on GitHub}}
+\date{\normalsize Preprint, version 1.0.0 \enspace$\cdot$\enspace 12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $b>1$ be real, $0<\alpha\le 1$, and let $(\theta_n)$ be any prescribed sequence of phases. For the complex series
+$W(x)=\sum_{n\ge0}b^{-\alpha n}\exp(2\pi\ii(b^n x+\theta_n))$,
+we prove that the planar image of every interval of positive length has Hausdorff dimension $\min\{2,1/\alpha\}$ and that the graph in three-space has Hausdorff dimension $\min\{3-2\alpha,1/\alpha\}$. The images of normalized length on bounded measurable sets of positive length under the two maps are exact dimensional with the same exponents. The formulas persist under locally Lipschitz perturbations. The proof first obtains scalar concentration estimates on a common restriction for all directions. These estimates control a frequency strip whose direction depends on a pair of Taylor coefficients in the planar argument. We also construct compact time sets for which both dimension formulas proposed for arbitrary Borel sets in Conjecture~6.1 of Lai, Lau and Zhang fail.
+\end{abstract}
+
+\section{Images and graphs}\label{sec:intro}
+
+Write $\T=\R/\Z$, $e(u)=\exp(2\pi\ii u)$ and identify $\C$ with $\R^2$. Fix a real number $b>1$, an exponent $\alpha>0$ and phases $\theta=(\theta_n)_{n\ge0}$ in $\T$. Put $\lambda=b^{-\alpha}$ and define
+\begin{equation}\label{eq:series}
+ W_\theta(x)=\sum_{n=0}^\infty \lambda^n e(b^n x+\theta_n),\qquad x\in\R .
+\end{equation}
+The series converges uniformly. The frequencies are ordinary real powers. For a non-integral base, iterating the map $x\mapsto bx\bmod 1$ can change the series.
+
+For a map $f$ on $\R$ and a set $E\subset\R$ write $\Gr_E f=\{(x,f(x)):x\in E\}$. The planar range $f(E)$ forgets the time coordinate of $\Gr_E f$. Write $\ell_E$ for normalized Lebesgue measure on a measurable set of positive finite length. A probability measure $\nu$ is \emph{exact dimensional} of dimension $s$ if $\log\nu(B(z,r))/\log r\to s$ as $r\downarrow0$ for $\nu$-almost every $z$. We use $\hd$ for Hausdorff dimension and $\bd$ for box dimension when the upper and lower dimensions agree.
+
+\begin{mainresult}\label{thm:main}
+Let $b>1$, $\alpha>0$ and $\theta$ be arbitrary, and let $E\subset\R$ be bounded and Lebesgue measurable with positive length. Put $f=W_\theta+g$ with $g:\R\to\C$ locally Lipschitz. If $0<\alpha\le1$, then
+\begin{equation}\label{eq:formula}
+\begin{aligned}
+ \hd f(E)&=\bd f(E)=t_*=\min\{2,1/\alpha\},\\
+ \hd\Gr_E f&=\bd\Gr_E f=s_*=\min\{3-2\alpha,1/\alpha\}.
+\end{aligned}
+\end{equation}
+In this range the measures $f_*\ell_E$ and $(\Id,f)_*\ell_E$ are exact dimensional of dimensions $t_*$ and $s_*$, respectively. If $\alpha>1$ and $g=0$, all four set dimensions and both measure dimensions are one.
+\end{mainresult}
+
+The Hausdorff dimension conclusions extend to unbounded sets of positive length by countable stability. The packing dimensions for bounded sets follow by sandwiching between Hausdorff and upper box dimension. At $\alpha=1/2$ both exponents in \eqref{eq:formula} equal two. Below this value the image has dimension two while the graph has strictly larger dimension. For instance, for $b=3/2$ and $\alpha=1/3$ the two dimensions are $2$ and $7/3$, irrespective of the phases.
+
+\subsection{Restrictions to sets of times}
+Lai, Lau and Zhang~\cite[Conjecture~6.1]{LLZ} ask about the deterministic series
+\[
+ W^+(x)=\sum_{n=1}^{\infty} b^{-\alpha n} e(b^n x)=\lambda W_0(bx).
+\]
+Their parameters $(\beta,\lambda)$ correspond to $(\alpha,b)$ here. For a Borel set of dimension $u$ the proposed Hausdorff dimensions are $\min\{2,u/\alpha\}$ and $\min\{u/\alpha,u+2-2\alpha\}$. Theorem~\ref{thm:main} proves the two dimension formulas and their box analogues on sets of positive length. The quantifier over Borel sets changes the answer.
+
+\begin{mainresult}\label{thm:section}
+For each $b>1$ and $0<\alpha<1/2$ there is a compact $E\subset[0,1]$ for which
+\begin{align*}
+ \hd E&=\bd E=1-\alpha,\\
+ \hd W^+(E)&=\bd W^+(E)=\hd\Gr_E W^+=\bd\Gr_E W^+=2-2\alpha.
+\end{align*}
+In particular, at $\alpha=1/4$ a single compact set contradicts all three parts of \cite[Conjecture~6.1]{LLZ}.
+\end{mainresult}
+
+We prove Theorem~\ref{thm:section} by slicing in Section~\ref{sec:slicing}. For an interval, the question of interior points below $\alpha=1/2$ is distinct from the dimension problem. Dimension two by itself gives no positive lower bound for planar Lebesgue measure.
+
+\subsection{Earlier work}
+Bara\'nski~\cite[Theorem~1.1]{Baranski} proved that for integral $b\ge2$ and $\lambda$ sufficiently close to one the zero-phase image of a full period contains a disc. Ren and Shen~\cite[Corollary~1.1]{RS} proved the graph formula in \eqref{eq:formula} for integer bases, zero phases and $0<\alpha<1$, as an application of their theorem for vector-valued analytic profiles. Their exact-dimensional graph measure also yields the corresponding range formula by a short argument given in Proposition~\ref{prop:range}. Lai, Lau and Zhang~\cite{LLZ} obtain almost sure results on images and graphs for random series. In \eqref{eq:series} the phases may be chosen at every scale with no probability law.
+
+For real-valued cosine graphs, Shen~\cite{Shen} proved the integer-base zero-phase formula. The real-base argument of~\cite{IuzW} treats prescribed phases. The related work~\cite{IuzT} studies the tent and piecewise linear profiles. Liu~\cite{Liu} proves a dimension dichotomy for real-valued analytic periodic profiles at real bases. The return formula and transfer argument build on~\cite[Appendix A]{IuzW} and~\cite[Section 2]{IuzT}. The magnification and variance arguments extend those of~\cite[Section 3 and Appendix D]{IuzT}. For the arithmetic division of cases and the use of contracting conjugates see~\cite[Sections 2--6 and Appendix B]{IuzW} and~\cite[Sections 5--6]{Liu}. Here we keep the Taylor coefficients of the conjugate translation as extra coordinates of the graph. Their variation on the scale of a height increment is negligible, yet they distinguish points within a magnification. We give the scalar estimates required here as part of the proof. In particular, we need control of every projection direction on a \emph{single} large restriction. Separate dimension statements for each direction would allow the restriction to vary with the direction.
+
+\subsection{Proof strategy}
+For $0<\alpha<1$ we work successively with the scalar cosine and the planar exponential. At a stationary phase law let $t$ denote the dimension of the distribution of a two-sided increment. The graph measure then has dimension $1+(1-\alpha)t$. A deficit $t<\min\{d,1/\alpha\}$ in output dimension $d$ leaves two strict inequalities,
+\[
+                 t<1+(1-\alpha)t,\qquad t<d .
+\]
+In a typical magnification the conditional height at fixed horizontal coordinates has dimension $t$. The first inequality then forces the horizontal marginal to have positive dimension on a set of magnifications of positive probability. The second leaves room for a strict increase of projected entropy. The same projections arise by varying the phases within a compact group, giving an upper bound that rules out the increase.
+
+Sections~\ref{sec:stationary} and~\ref{sec:transfer} establish the stationary formula and transfer it to prescribed phases. Sections~\ref{sec:zoom}--\ref{sec:entropy} produce the conditional measures and the entropy bound. Section~\ref{sec:gain} proves the strict gain criteria. In the planar case one pair of coefficients may single out any direction as exceptional for oscillatory cancellation. The scalar estimate on a common restriction controls the integral in that direction. Sections~\ref{sec:past}--\ref{sec:critical} construct the phase variations, including the case of equal rates of contraction. Sections~\ref{sec:conclude} and~\ref{sec:endpoints} complete the two passes and treat the boundary and smooth cases.
+\section{Stationary phases and small returns}\label{sec:stationary}
+
+Until Section~\ref{sec:endpoints}, assume $0<\alpha<1$. Use either of the profiles
+\[
+  f_1(u)=\cos(2\pi u),\qquad f_2(u)=(\cos(2\pi u),\sin(2\pi u))
+\]
+and write $d\in\{1,2\}$ for the output dimension. Put
+\[
+ A=\log_2 b,\quad B=\log_2(1/\lambda)=\alpha A,\quad
+ q=(b\lambda)^{-1},\quad t_d=\min\{d,1/\alpha\},\quad s_d=1+(1-\alpha)t_d .
+\]
+Information and entropy are measured in bits. We use closed balls, with the maximum norm for returns and cubes and Euclidean norms in Fourier estimates. Changing between these norms preserves all dimension statements. Measures are Borel measures on standard Borel spaces. We use disintegration, the differentiation theorem for finite measures in Euclidean space and the pointwise ergodic theorem in their usual forms~\cite{Kallenberg,Mattila,Walters}. In particular, if $\nu'\ll\nu$ then at $\nu'$-almost every point the ratio of the two ball masses tends to a finite strictly positive number. Thus local dimensions, including lower and upper ones, pass from $\nu$ to $\nu'$ at those points.
+
+\subsection{Two-sided increments}
+Let $X=\T^\Z$ with the product topology, $(SV)_j=V_{j+1}$, $h(u)_j=b^ju\bmod 1$, and $H=\overline{h(\R)}$. Then $Sh(u)=h(bu)$ and $SH=H$. For $V\in X$ define
+\[
+ F_V(x)=\sum_{j\in\Z}\lambda^j\left[f_d(V_j+b^jx)-f_d(V_j)\right].
+\]
+The term with index $-k$, $k\ge1$, has Lipschitz constant at most $2\pi q^k$ and vanishes at zero. Thus $F_V(x)$ is continuous jointly in $V,x$, by local uniform convergence. The negative part is uniformly Lipschitz. Splitting the sum of bounds $C\lambda^j\min(1,b^j|x-y|)$ where $b^j|x-y|$ crosses one gives
+$\|F_V(x)-F_V(y)\|\le C_{b,\alpha}|x-y|^\alpha$. Direct reindexing gives
+\begin{equation}\label{eq:cocycle}
+ F_{V+h(x)}(u)=F_V(x+u)-F_V(x),\quad
+ F_V(x)=\lambda F_{SV}(bx).
+\end{equation}
+
+Write $\cM$ for the compact set of probabilities on $X$ invariant under $S$ and every translation by an element of $H$. It contains Haar probability on $H$. Ergodicity of a law in $\cM$ always refers to $S$. We shall prove that for every ergodic $P\in\cM$ the exponent $t$ in the following lemma satisfies
+\begin{equation}\label{eq:target}
+                               t=t_d .
+\end{equation}
+
+\begin{lemma}\label{lem:return}
+Let $P\in\cM$ be ergodic. There is a number $0\le t\le t_d$ such that for $P$-almost every $V$ and every bounded interval $I$ of positive length the measures $(F_V)_*\ell_I$ and $(\Id,F_V)_*\ell_I$ are exact dimensional of dimensions $t$ and $1+(1-\alpha)t$, respectively. Moreover, for $P$-almost every $V$,
+\begin{equation}\label{eq:unweighted}
+ L_V^0(r):=\Leb^1\{u\in[-1,1]:\|F_V(u)\|\le r\}=r^{t+o(1)}
+       \quad(r\downarrow0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $\varphi(u)=(1-|u|)_+$ and
+\[
+ L_V(r)=\int\varphi(u)\one_{\{\|F_V(u)\|\le r\}}\,du,\quad
+ p_V(r)=\frac{\int\varphi(bu)\one_{\{\|F_V(u)\|\le r\}}\,du}{L_V(r)}.
+\]
+Both quantities are positive for $r>0$ by continuity at zero, and $p_V(r)\le1$. By \eqref{eq:cocycle},
+\begin{equation}\label{eq:telescope}
+                 L_{SV}(r/\lambda)=b\,p_V(r)L_V(r).
+\end{equation}
+
+\emph{Differentiation at a random centre.}
+We prove that $p_V(r)$ has a positive limit as $r\downarrow0$ almost surely and that for every fixed $R>0$,
+\begin{equation}\label{eq:envelope}
+                   \sup_{n\ge1}|\log_2 p_V(R\lambda^n)|\in L^1(P).
+\end{equation}
+Choose $V\sim P$ and independently $x$ uniform on $[0,1]$. The translated phase $V+h(x)$ has law $P$. Fix $V$, write $J=[-1,2]$, let $\nu$ be the image of length on $J$ under $F_V$, and disintegrate that length over $\nu$ into probabilities $K_y$. For $\nu$-almost every $y$, normalized length on $J\cap F_V^{-1}B(y,r)$ tends weakly to $K_y$. This follows by differentiation for a countable dense family of continuous tests on $J$. We may consequently use continuous tests depending on $x$ at any such $y$.
+
+For almost every $x\in[0,1]$, $y=F_V(x)$ is such a centre and $x\in\supp K_y$, by disintegration. After division by $\nu(B(y,r))$ the numerator and denominator of $p_{V+h(x)}(r)$ tend to the integrals of $\varphi(b(z-x))$ and $\varphi(z-x)$ against $K_y$. Both limits are positive. We also obtain
+\begin{equation}\label{eq:compare}
+ L_{V+h(x)}(r)\asymp_{V,x}\nu(B(y,r))\asymp_{V,x}L^0_{V+h(x)}(r)
+\end{equation}
+for small $r$, since the unweighted length is between the other two quantities.
+
+Partition $[0,1]$ into finitely many intervals $J_i$ of length at most $1/(2b)$ and let $\nu_i$ be the image of length on $J_i$. For $x\in J_i$ we have
+\[
+             p_{V+h(x)}(r)\ \ge\ \frac{\nu_i(B(y,r))}{2\nu(B(y,r))}.
+\]
+The $\nu_i$-measure of the set of centres at which this last ratio is less than $\delta$ for some $r=R\lambda^n$ is at most $C_d\delta\nu(\R^d)$. Indeed, apply the Besicovitch covering theorem to a choice of one witnessing ball at each centre and sum the inequalities using bounded overlap. The conclusion also follows by first allowing finitely many radii and then taking their union in increasing order. Summing over $i$ and averaging over $V$ gives an exponential tail in \eqref{eq:envelope}.
+
+\emph{A triangular ergodic average.}
+Take $R$ larger than all heights on $[-1,1]$, so that $L_V(R)=1$. Set
+$g_m(V)=\log_2 b+\log_2 p_V(R\lambda^m)$ and $g_\infty=\lim_m g_m$. Iterating \eqref{eq:telescope} gives
+\[
+ \frac{-\log_2 L_V(R\lambda^n)}n
+    =\frac1n\sum_{j=0}^{n-1}g_{n-j}(S^jV)
+    \ \longrightarrow\ \int g_\infty\,dP\quad\text{almost surely}.
+\]
+For clarity, replacing $g_{n-j}$ by $g_\infty$ in all but the last $M$ terms incurs a limiting upper error bounded by the integral of $\sup_{m\ge M}|g_m-g_\infty|$, by Birkhoff's theorem. This integral tends to zero by \eqref{eq:envelope}. For each of the remaining terms, an integrable envelope evaluated at $S^{n-j}V$ for fixed $j$, divided by $n$, tends to zero almost surely by the summable tail bound for an integrable random variable and Borel--Cantelli. Apply Birkhoff's theorem to $g_\infty$. This argument works for any measure-preserving ergodic process with pointwise convergence and an integrable supremum.
+
+Put $t=B^{-1}\int g_\infty\,dP$. Monotonicity fills the intervals between consecutive radii. By \eqref{eq:compare}, translation invariance and Fubini, we have \eqref{eq:unweighted}, and the image of length on $[0,1]$ has exact dimension $t$ for almost every $V$. Here we use absolute continuity of the image of restricted length relative to $\nu$. Integer translates follow by \eqref{eq:cocycle} and invariance under $H$. Take the countable intersection of these phase sets. Finite sums of measures exact dimensional of the same dimension are exact dimensional of that dimension, by differentiation of each summand relative to their sum. Restriction then gives the assertion for all bounded intervals at once. The H\"older bound and the ambient dimension give $t\le t_d$.
+
+\emph{The graph.}
+For an interior $x$ of $I$ and $n$ sufficiently large, the graph mass in the ball of radius $b^{-n}$ about $(x,F_V(x))$ is exactly
+\[
+          |I|^{-1}b^{-n} L^0_{S^n(V+h(x))}(q^n).
+\]
+For each tolerance $\epsilon>0$, \eqref{eq:unweighted} supplies a set of phases of positive $P$-measure on which $|\log L^0_T(q^n)/\log(q^n)-t|<\epsilon$ for all $n$ beyond a common threshold. By ergodicity the successive visits $n_j$ of a typical $V+h(x)$ to this set have positive asymptotic frequency, so $n_{j+1}/n_j\to1$. On those visits the displayed formula gives exponent $1+(1-\alpha)t$ to within $(1-\alpha)\epsilon+o(1)$. Monotonicity of ball masses fills the gaps. Use countably many tolerances, Fubini and the same restriction argument as above.
+\end{proof}
+\section{Transfer to a prescribed phase}\label{sec:transfer}
+
+The argument applies even to phases whose shift orbit has no limiting distribution. Uniformity under a common rotation of all phases will be used before any direction is selected.
+
+\begin{lemma}\label{lem:transfer}
+Suppose for a given $d$ that $t\ge t_0>0$ in Lemma~\ref{lem:return} for every ergodic $P\in\cM$. For every $V\in X$ and every Lipschitz $g:[0,1]\to\R^d$, the images of $\ell_{[0,1]}$ by $F_V+g$ and by $(\Id,F_V+g)$ have lower local dimensions at least $t_0$ and $1+(1-\alpha)t_0$, respectively, almost everywhere.
+
+For $d=1$ and $0<a_0<t_0$ there are Borel sets $E_j\subset X\times[0,1]$ whose sections $E_j(V)$ increase to a set of full length for every $V$, and finite constants $C_j$ independent of $V$, such that
+\begin{equation}\label{eq:simultaneous}
+ \Leb^1\{x\in E_j(V):|F_{V+\tau{\bf1}}(x)-z|\le r\}
+        \le C_jr^{a_0}
+ \quad(\tau\in\T,\ z\in\R,\ 0<r\le1).
+\end{equation}
+Here $\tau{\bf1}$ indicates a constant sequence.
+\end{lemma}
+
+\begin{proof}
+\emph{The phase laws seen in windows.}
+Each character of $X$ has the form $\chi(V)=e(\sum m_jV_j)$ for finitely supported integer coefficients. Put $\xi=\sum m_j b^j$, so $\chi(h(u))=e(\xi u)$. When $\xi\ne0$, the functions $\chi\circ S^n$, $n\ge0$, are pairwise orthogonal in $L^2(P)$ for $P\in\cM$ by translation invariance. Their averages converge in $L^2$ to zero. The ergodic theorem and ergodic decomposition therefore give integral zero for $\chi$ on almost every ergodic component. Since the characters are countable, and those with $\xi=0$ are trivial on $H$, uniqueness of Fourier coefficients implies that almost every component is itself in $\cM$.
+
+Now fix $V$ and write $\Theta_n(x)=S^n V+h(b^n x)$. For $\xi\ne0$ the mean square with respect to $x\in[0,1]$ of $N^{-1}\sum_{n<N}\chi(\Theta_n(x))$ is $O_{b,\xi}(1/N)$. Indeed the off-diagonal integral for $n>j$ has modulus at most $1/(\pi|\xi|(b^n-b^j))$, and $\sum_n n b^{-n}<\infty$. Borel--Cantelli along squares and interpolation using bounded summands give convergence to zero almost everywhere. Subtracting initial sums shows that for almost every $x$ all weak limits of the empirical laws of $\Theta_n(x)$ over windows
+$cK\le n\le c'K$, $0\le c<c'$, belong to $\cM$. Shift invariance follows by telescoping, and translation invariance follows from the countable character tests.
+
+\emph{A finite choice of scales.}
+Choose $0<a<t_0$ and $0<\epsilon<1/4$. Let $C_0$ be a H\"older constant of order $\alpha$ for $F_V+g$ uniform in $V$, and put $C=2+C_0$. For $m\ge1$ set
+\[
+             G_m=\{T:2L_T^0(C\lambda^m)<\lambda^{ma}\}.
+\]
+These sets are open by upper semicontinuity of the integral of a closed sublevel indicator. For every $P\in\cM$, $P(G_m)\to1$ by \eqref{eq:unweighted} and the preceding component argument. The open conditions $P(G_m)>1-\epsilon$ cover the compact set $\cM$, so a finite list $\mathcal M_0$ of indices suffices.
+
+Use the integer windows
+\[
+        [0,K/B]\quad\text{for the image},\qquad
+        [K/A,K/B]\quad\text{for the graph}.
+\]
+For almost every $x$, the empirical law on each window eventually belongs to the union of the chosen conditions. This holds simultaneously for the phases $V+\tau{\bf1}$, $\tau\in\T$. Otherwise, pass to a subsequence along which the failing shifts converge and the original empirical laws converge. Translation by the limiting constant sequence commutes with $S$ and with the $H$ action, so the translated limiting law still lies in $\cM$. The translating sequence itself need not belong to $H$. The translated empirical laws would converge to a member of the open union while remaining outside it.
+
+Choose an integer $K_*$ with $K_*(1/B-1/A)>1$, so that both windows are nonempty for $K\ge K_*$. Let $E_j$ consist of pairs $(V,x)$ where these conditions hold in both windows for every integer $K\ge \max\{j,K_*\}$ and every $\tau$. The index $m$ may depend on the window, the shift and the point. For fixed $K$ the condition is open in $(V,x)$, by continuity of the translated empirical laws and compactness of the rotation parameter. This proves measurability and exhaustion for every $V$. For \eqref{eq:simultaneous} we use $g=0$ throughout, so all choices are independent of $V$.
+
+\emph{Counting inside a cell.}
+Fix $V$, absorbing a selected rotation into it, and $K\ge\max\{j,K_*\}$. Work in one window and discard the bounded initial range where $\Lip(g)q^n>\lambda^m$ for some $m\in\mathcal M_0$. For every $x$ in the restriction choose an admissible $m$ and a residue class modulo $m$ with at least a fraction $1-2\epsilon$ of good steps. More explicitly, on each residue class remove its last time and call a remaining time $n$ good if $\Theta_n(x)\in G_m$. Removing the initial range and the last times costs $O(1)$ indices uniformly in $K$. Averaging over the classes gives the claimed fraction for all sufficiently large $K$, since the original good fraction exceeds $1-\epsilon$. Ties may be settled in a fixed order. The selected times including the last are $n_0,\ldots,n_J$ with spacing $m$, and
+\[
+ mJ=K/B+O(1)\quad\text{or}\quad mJ=K/B-K/A+O(1)
+\]
+for the image or graph respectively.
+
+Fix the choices of $m$ and residue class and one output dyadic cube of side $2^{-K}$, including a time cell for the graph. Retain at each depth $k_n=\lceil nA\rceil$ the dyadic time intervals containing a witness, meaning a point of the restriction in this class whose output lies in the cube. Use half-open intervals, ignoring endpoints of zero length. In the graph case all roots lie within the prescribed time cell since $k_{n_0}\ge K$. If a parent at depth $k_n$ contains a witness $x$ good at $n$, then for \emph{every} $y$ of every retained child at depth $k_{n+m}$, the witness in that child gives
+\[
+ \|(F_V+g)(y)-(F_V+g)(x)\|
+ \le 2^{-K}+ C_0 2^{-\alpha k_{n+m}}
+ \le (1+C_0)\lambda^{n+m}.
+\]
+Since $|y-x|\le b^{-n}$, \eqref{eq:cocycle} and the initial cutoff give
+$\|F_{\Theta_n(x)}(b^n(y-x))\|\le C\lambda^m$. As $y$ ranges uniformly over the parent, the argument $b^n(y-x)$ lies in $[-1,1]$ with density at most two. The retained fraction of its length is therefore at most $\lambda^{ma}$. The bound also covers coinciding depths, for which a retained parent cannot have a good witness.
+
+Give each root its length as weight and divide each weight equally between the retained children. Along any leaf's path, a single witness in the leaf witnesses every ancestor. Different leaves may use different good times. We have partitioned only by the finitely many pairs of an index and a residue class. At each of its good steps the ratio of weight to length increases by at least $\lambda^{-ma}$, and it never decreases. Thus the sum of leaf lengths is at most the sum of root lengths times $\lambda^{ma(1-2\epsilon)J}$. Root lengths sum to at most one for the image and $2^{-K}$ for the graph. Summing over the finite choices bounds the restricted mass of each cube by a constant times
+\[
+       2^{-Ka(1-2\epsilon)}
+       \quad\text{or}\quad
+       2^{-K[1+(1-\alpha)a(1-2\epsilon)]},
+\]
+respectively. The constants can absorb the finitely many small $K$ and $K<j$.
+
+A ball meets boundedly many cells of comparable size. Taking $a(1-2\epsilon)>a_0$ gives \eqref{eq:simultaneous} with one restriction for all rotations. For the local dimension assertions, differentiate each restricted image measure relative to the full one, exhaust by $E_j(V)$, and take countable limits $a\uparrow t_0$, $\epsilon\downarrow0$.
+\end{proof}
+\section{Dyadic magnifications and conditional dimensions}\label{sec:zoom}
+
+Fix an ergodic $P\in\cM$ and let $t$ be the exponent of Lemma~\ref{lem:return}. Suppose, for a contradiction, that
+\begin{equation}\label{eq:gap}
+ t<t_d,\qquad g_0:=1+(1-\alpha)t>t .
+\end{equation}
+The second inequality follows from $\alpha t<1$. We shall first prove \eqref{eq:target} for $d=1$ and all such $P$. In the argument for $d=2$ we may therefore invoke \eqref{eq:simultaneous} with $t_0=1$. Indeed, for each unit vector $v$ there is a $\tau\in\T$ such that $v\cdot f_2(s)=f_1(s+\tau)$ for every $s$. Thus, given $0<\epsilon<1$, for every $V$ there are increasing sets $E_j(V)$ of asymptotically full length in $[0,1]$ satisfying
+\begin{equation}\label{eq:strip}
+ \Leb^1\{x\in E_j(V): |v\cdot F_V(x)-z|\le r\}
+ \le C_j r^{1-\epsilon}
+ \qquad (|v|=1,\ z\in\R,\ 0<r\le1).
+\end{equation}
+The same sets work for every direction. They are Borel in $(V,x)$, and the constants are independent of $V$. The scalar argument makes no use of \eqref{eq:strip}.
+
+\subsection{The distribution of the magnifications}
+Write
+\[
+ Z_V(x)=(U_V(x),Y_V(x)),\qquad U_V(x)=(x,D_V(x)),\qquad
+ Y_V(x)=F_V(x),\qquad \mu_V=(Z_V)_*\ell_{[0,1]} .
+\]
+The auxiliary vector $D_V(x)$ may be empty. We require that $U_V$ be measurable in $V$, uniformly bounded and uniformly $\beta$-H\"older on $[0,1]$ for some $\beta>\alpha$. Sections~\ref{sec:past} and~\ref{sec:conjugates} specify these coordinates for the different bases. The construction below is made with the chosen coordinates fixed throughout.
+
+In $\R^{p_Z}$, where $p_Z$ is the number of coordinates of $Z$, let $\cD_k^a$ be the partition into cubes
+\[
+ a+2^{-k}(j+[0,1)^{p_Z}),\qquad j\in\Z^{p_Z} .
+\]
+Choose $V\sim P$, $x\sim\ell_{[0,1]}$ and $a$ uniform on $[0,1]^{p_Z}$ independently, using the same $a$ at every depth. Restrict $\mu_V$ to the cell containing $Z_V(x)$, divide by the cell mass and map the cell onto $[0,1)^{p_Z}$ by translation and dilation. Denote the resulting measure and transformed point by $\eta_k,z_k$. We retain the mark $T=V+h(x)$ as well.
+
+Let $K=[0,1]^{p_Z}$ and let $\mathcal P(K)$ be the space of Borel probabilities on $K$ with the weak topology. By compactness, along a subsequence,
+\[
+ Q_N:=\frac1N\sum_{k=0}^{N-1}\law(\eta_k,z_k,T)
+ \ \longrightarrow\ Q
+ \quad\text{on }\mathcal P(K)\times K\times X.
+\]
+Let $Q^\circ$ denote the marginal law of $(\eta,z)$ under $Q$. This is a dyadic CP-distribution in the sense of the magnification process of \cite{Furstenberg,Hochman}. For local entropy averages and applications to projections see~\cite{HS}. We give the properties we need and their proofs.
+
+First, the conditional law of $z$ given $\eta$ is $\eta$. At finite depth the conditional law of $z_k$ given $V,a$ and the selected cell is $\eta_k$. The identity
+$\E[\phi(\eta)\psi(z)]=\E[\phi(\eta)\int\psi\dd\eta]$
+passes to the limit for continuous $\phi,\psi$, proving the assertion. This property is called adaptation.
+
+Second, let $\mathcal S$ send a measure and a point to the normalized restriction and the point rescaled in its first dyadic child, using the unshifted grid. Set $\mathcal S$ arbitrarily and measurably on exceptional pairs where the operation is undefined. Then $Q^\circ$ is $\mathcal S$-invariant. Indeed, conditionally on $V,x$, the vector $z_k$ is uniform by the random shift, being the coordinatewise fractional part of $2^k(Z_V(x)-a)$. Thus $z$ avoids all dyadic boundaries, and by adaptation $\eta$ gives them zero mass almost surely. The selected child has positive mass almost surely. These facts give continuity of $\mathcal S$ at almost every limiting pair, since restriction to a continuity set of positive mass followed by normalization is continuous there. At finite depth $\mathcal S(\eta_k,z_k)=(\eta_{k+1},z_{k+1})$ almost surely. Telescoping the averages proves invariance. Both properties concern the unmarked pair. In particular we have made no assertion about the law of $z$ given $(\eta,T)$.
+
+\subsection{Adaptation on ergodic components}
+For an invariant event $E$ of the pair, write $p_E(\eta)=\PP(E\mid\eta)$. Start the process at $(\eta_0,z_0)\sim Q^\circ$, using subscripts here for iterates of $\mathcal S$, and let $J_i$ be the first full dyadic digit of $z_i$. Given $\mathcal F_n=\sigma(\eta_0,J_0,\ldots,J_{n-1})$, the law of $z_n$ is $\eta_n$ by successive restriction. By invariance of $E$,
+\[
+ \E[\one_E\mid\mathcal F_n]=p_E(\eta_n).
+\]
+The right hand side is a bounded martingale with constant second moment by stationarity. Its increments therefore vanish. The digits determine $z_0$, so martingale convergence gives $\one_E=p_E(\eta_0)$ almost surely. Hence the invariant $\sigma$-field is contained in $\sigma(\eta_0)$ modulo null sets. In the ergodic decomposition this implies adaptation on almost every component, by conditioning first on $\eta_0$ and testing against a countable determining family of continuous functions of $z_0$.
+
+\subsection{Dimension from conditional information}
+For a compactly supported probability $\xi$ on $\R^m$ write
+\[
+ H_n^a(\xi)=-\sum_{C\in\cD_n^a}\xi(C)\log_2\xi(C),
+ \qquad H_n=H_n^0 ,
+\]
+where $0\log_2 0=0$. We record two elementary facts. For a fixed shift, the pointwise exponential rates for masses of cells and of balls of radii $2^{-n}$ agree almost surely whenever either exists. Indeed, the probability of a cell having a neighbor of mass more than $2^{\delta n}$ times its own is at most $3^m2^{-\delta n}$, by summing first over the heavier neighbors. The ball of radius $2^{-n}$ about the sampled point in the maximum norm contains its cell and is covered by that cell and its neighbors. The assertion follows by Borel--Cantelli with $\delta\downarrow0$ and monotonicity between successive radii. Moreover, for an exact dimensional $\xi$ of dimension $s$,
+\[
+ \lim_{n\to\infty} n^{-1}H_n^a(\xi)=s.
+\]
+In fact the probability of a cell of mass below $2^{-nM}$ is at most $C2^{n(m-M)}$ by compactness, so the information divided by $n$ is uniformly integrable.
+
+Fix an ergodic component on which adaptation holds. All probabilities and conditional entropies in the next calculation refer to this component. Put $J=J_0$, the full first digit of $z$. For disjoint coordinate sets $M,L$, the conditional laws below are almost surely exact dimensional with common dimension
+\begin{equation}\label{eq:dimension}
+ \dm\law(z_L\mid\eta,z_M)
+ =H(J\mid\eta,z_M)-H(J\mid\eta,z_M,z_L).
+\end{equation}
+Here $H(J\mid s)$ denotes the mean information in the realized digit given the state $s$, that is, the expectation of the entropy of its conditional distribution. To prove the formula, let $s=(\eta,z_M)$, let $C_n=[z_L]_n$ be the realized unshifted cell of depth $n$ in the $L$ coordinates, and denote by $w$ and $p_n$ the probabilities of the realized $J$ conditional on $s$ and on $(s,C_n)$, respectively. Write $c_n$ for the conditional probability of the realized $C_n$ given $s$, with $c_0=1$.
+
+Given $\eta,J$, the transformed point has law equal to the child measure. With the digit fixed, the old and new $M$ coordinates determine one another. Disintegration thus gives the conditional law of the new point given $s,J$ by slicing the child measure at the new $M$ coordinates. To make the choice of versions explicit, use a Borel kernel giving the conditional distribution of a point with law $\eta$ given its $M$ coordinates, for almost every such coordinate value. At the child, the distribution before fixing the new $M$ coordinates is the child measure even with the parent and $J$ given. Thus the same kernel can be evaluated at the child measure and new $M$ coordinates. Stationarity ensures that the exceptional states for that kernel have zero probability at every step. As $J$ also specifies the first $L$ digit, Bayes' formula gives $p_n c_n=w(c_{n-1}\circ\mathcal S)$ almost surely. Iteration yields
+\[
+ -\log_2 c_n
+ =\sum_{j=0}^{n-1}(-\log_2 w+\log_2 p_{n-j})\circ\mathcal S^j .
+\]
+The conditional probability of each digit given $(s,C_n)$ converges by the martingale theorem to its probability given $(s,z_L)$. For any fixed digit $i$, stop at the first $n$ for which its conditional probability falls below $\delta$. The event that this occurs at $n$ is measurable given $(s,C_n)$, so summing over the disjoint stopping events gives probability at most $\delta$ that the stop occurs and $J=i$. Consequently
+\[
+ \PP\{\inf_{n\ge1}p_n<\delta\}\le 2^{p_Z}\delta,
+ \qquad \sup_{n\ge1}|\log_2 p_n|\in L^1.
+\]
+Also $-\log_2 w$ is integrable since the digit alphabet is finite. If $p_\infty$ is the limiting probability, the ergodic averages of $\sup_{m\ge M}|\log_2 p_m-\log_2 p_\infty|$ converge to expectations tending to zero as $M\to\infty$. For each fixed $M$, the last $M$ terms of the sum divided by $n$ tend to zero almost surely, as do the corresponding terms with $p_\infty$ in place of $p_{n-j}$. Indeed $f\circ\mathcal S^n/n\to0$ almost surely for each integrable $f$, by stationarity and Borel--Cantelli. Thus the ergodic theorem gives the right hand side of \eqref{eq:dimension} as the limit of $-n^{-1}\log_2 c_n$. Disintegrating and applying the cell comparison to each conditional measure proves \eqref{eq:dimension}.
+
+Write $z=(u,y)$, $u=(x,D)$, and disintegrate
+$\eta(du,dy)=\sigma(du)\gamma_u(dy)$.
+Let $g,h,h_x,v$ be the respective dimensions of $\eta$, $\sigma$, its $x$ marginal and the conditional measure $\gamma_u$ for typical $u$. These are component constants by \eqref{eq:dimension}. They may also be read as measurable functions of $\eta$ almost surely, since the invariant factor is determined by $\eta$. We have
+\begin{equation}\label{eq:split}
+ g=h+v,\qquad \dm\law(D\mid\eta,x)=h-h_x,\qquad
+ \E_Q g\ge g_0>t .
+\end{equation}
+The identities follow by telescoping the conditional entropies in \eqref{eq:dimension}, using $H(J\mid\eta,z)=0$. In particular $g=H(J\mid\eta)$ on each component. By adaptation the component average of this last quantity is $\int H_1(\eta)\dd Q$. The integrand is bounded and continuous at measures charging no first-level boundary. The entropy chain rule now gives, along the chosen subsequence,
+\[
+ \E_Q g=\lim_{N\to\infty}\frac1N
+       \E\big[H_N^a(\mu_V)-H_0^a(\mu_V)\big].
+\]
+The initial entropy is uniformly bounded. Projection to $(x,Y)$ can only decrease the grid entropy, with the corresponding projected shift. For almost every $V$ the projected measure is exact dimensional of dimension $g_0$ by Lemma~\ref{lem:return}. The entropy limit above for exact dimensional measures and Fatou's lemma prove the inequality in \eqref{eq:split}.
+
+\section{Vertical conditional measures}\label{sec:fibres}
+
+We next show that each typical vertical conditional measure is built from distributions of the original height. The strict inequality $\beta>\alpha$ ensures that a suitable rescaling of the input produces a vertical fiber in the limit.
+
+\begin{lemma}\label{lem:fibres}
+Let $\nu_W=(F_W)_*\ell_{[0,1]}$ and $A_{c,r}(y)=c+ry$. For $Q$-almost every $\eta$ and $\sigma$-almost every $u$, the measure $\gamma_u$ is a mixture of probabilities $\kappa$ satisfying
+\begin{equation}\label{eq:domination}
+ p\kappa\le (A_{c,r})_*\nu_W,\qquad 0<p\le1,\quad 1\le r\le2^B .
+\end{equation}
+The mixing laws of $(W,c,r,p,\kappa)$ can be chosen measurably in $(\eta,u)$. Their average over $(\eta,u)$ has $W$ marginal $P$.
+\end{lemma}
+
+\begin{proof}
+At depth $k$ put $n=\lfloor k/B\rfloor$. Subdivide $[0,1]$ into intervals of length $b^{-n}$ and a possible final remainder. The probability of the remainder is at most $b^{-n}$. On a full interval with left endpoint $l$ write $x=l+b^{-n}s$. Before the grid cell is selected, $s$ is uniform on $[0,1]$ conditionally on the interval and $V,a$. Let $(u_0,c)$ be the coordinates of $Z_V(l)$ in the affine chart of the selected cell, which we extend to all of $\R^{p_Z}$. By \eqref{eq:cocycle}, the vertical coordinate in this chart is
+\[
+ c+rF_W(s),\qquad W=S^n(V+h(l)),\qquad r=2^k\lambda^n\in[1,2^B].
+\]
+The horizontal coordinate is within $C2^k b^{-\beta n}=o(1)$ of $u_0$, uniformly in the interval and the phase. The entire interval has bounded image diameter in these coordinates, so it meets at most a fixed number of grid cells and both $u_0$ and $c$ are uniformly bounded. Since the interval is selected independently of $V$, the conditional law of $W$ given any full interval is $P$ by the two invariances of $P$.
+
+For each possible cell let $p$ denote the length of the set of parameters $s\in[0,1]$ giving that cell. For the selected cell $p>0$ almost surely. Let $\kappa$ be the distribution of the rescaled height when $s$ is uniform on that set. Restricting length before taking the image gives \eqref{eq:domination}. Given $V,a$ and a full interval, the probability of choosing a cell with $p<\delta$ is at most $C\delta$, since each cell is selected with probability $p$.
+
+Enlarge the laws $Q_N$ by the variables $(u_0,W,c,r,p,\kappa)$, using fixed dummy values on the remainder. The mean probability of the remainder tends to zero as $N\to\infty$. All variables take values in compact spaces, so we may pass to a further weak limit. Its original marginal is still $Q$, its $W$ marginal is $P$ and $u_0=u$ almost surely. The bound for the open event $\{p<\delta\}$ gives $p>0$ almost surely in the limit. The inequality of measures in \eqref{eq:domination} is closed, as is seen by testing against nonnegative continuous functions and using weak continuity of $W\mapsto\nu_W$. Thus it also holds in the limit.
+
+To identify the mixture, let $G$ be a continuous function of $(\eta_k,u_0,W,c,r,p,\kappa)$ and $\psi$ a continuous test of the vertical variable. For fixed $k$ and $z_k=(u_k,y_k)$,
+\[
+ \E[G\psi(y_k)]=\E\!\left[G\int\psi\dd\kappa\right]+O_{G,\psi}(b^{-n}).
+\]
+Indeed, all arguments of $G$ are determined by $V,a$, the full input interval and the selected cell. The mark $T$ is excluded here because it may reveal additional information about $s$. Averaging over $k$ and passing to the limit gives the identity without error with $u_0=u$. Conditioning on $(\eta,u)$ and using adaptation gives $\gamma_u=\E[\kappa\mid\eta,u]$. Regular conditional probabilities on the compact metric spaces provide the stated measurable mixing laws.
+\end{proof}
+
+\begin{corollary}\label{cor:frostman}
+Almost surely $v\ge t$. For $0\le t'<t$, or $t'=0$ if $t=0$, and $0<\epsilon<1$, there are measurable submeasures $\kappa_{u,j}$ of $\gamma_u$, depending also on $\eta$, increasing to $\gamma_u$ for almost every $(\eta,u)$. For all $0<r\le1$ they satisfy
+\begin{equation}\label{eq:frostman}
+ \begin{aligned}
+ \kappa_{u,j}(B(y,r))&\le C_j r^{t'} &&(y\in\R^d),\\
+ \kappa_{u,j}\{y:|v_0\cdot y-z|\le r\}
+      &\le C_j r^{1-\epsilon} &&(d=2,\ |v_0|=1,\ z\in\R).
+ \end{aligned}
+\end{equation}
+In the second line we assume \eqref{eq:strip}. At each step the same submeasure works for every direction, and the constants are uniform in $(\eta,u)$.
+\end{corollary}
+
+\begin{proof}
+In the mixture of Lemma~\ref{lem:fibres}, almost every $\nu_W$ is exact dimensional of dimension $t$ by Lemma~\ref{lem:return}. In using this fact on ergodic components, let $N$ be a fixed $P$-null exceptional set for $W$. The conditional mixing mass of $\{W\in N\}$ is nonnegative and its average over $(\eta,u)$ is zero. It thus vanishes for almost all $(\eta,u)$ on almost every component. No absolute continuity of the phase law of an individual component is required. Each such exact dimensional measure $\nu_W$ vanishes on every Borel set of Hausdorff dimension below $t$, by the mass distribution principle applied on sets with uniform local bounds. The property is preserved by similarities, domination and mixtures. Since $\gamma_u$ is exact dimensional of dimension $v$, this proves $v\ge t$. Here we use the elementary fact that an exact dimensional probability of dimension $v$ is carried by a set of Hausdorff dimension at most $v$. Indeed, for each $\delta>0$ almost every point eventually lies at every depth $n$ in a cell of mass at least $2^{-n(v+\delta)}$. There are at most $2^{n(v+\delta)}$ such cells, giving the assertion by letting $\delta\downarrow0$.
+
+For the simultaneous estimates, form increasing sets of inputs $s$ by imposing
+\[
+ \nu_W\big(B(F_W(s),2^{-l})\big)\le j\,2^{-lt'}
+ \qquad(l=0,1,\ldots)
+\]
+and, if $d=2$, also requiring $s\in E_j(W)$ from \eqref{eq:strip}. These conditions are Borel in $(W,s)$ and exhaust almost all inputs for $P$-almost every $W$. Write $\nu_{W,j}$ for the image of the restricted length under $F_W$. To estimate a ball of arbitrary center meeting the restricted image, center a ball of twice the radius at a point of the intersection, then round the radius up to the nearest dyadic scale. For large radii use the total mass bound. This proves the first estimate in \eqref{eq:frostman} for $\nu_{W,j}$, and the second follows directly from \eqref{eq:strip}.
+
+For each tuple in \eqref{eq:domination} take the common part
+\[
+ \kappa_j=\one_{\{p\ge1/j\}}
+ \left(\kappa\wedge p^{-1}(A_{c,r})_*\nu_{W,j}\right).
+\]
+The common part of two finite measures is the measure whose density with respect to their sum is the minimum of their two densities. This operation is measurable in the measures. For instance, on each cell of a refining dyadic partition use the ratios of the cell masses to their sum, with zero ratio for a zero denominator. Martingale convergence gives the two densities almost everywhere, and bounded convergence recovers the common part on each Borel test set. Using $\kappa+p^{-1}(A_{c,r})_*\nu_W$ as a common reference measure, monotone convergence of the densities and \eqref{eq:domination} show that $\kappa_j\uparrow\kappa$ almost surely. Since $r\ge1$ in the similarity, $\kappa_j$ satisfies both applicable bounds with constants depending only on the step and the fixed exponents. The conditional averages $\kappa_{u,j}=\E[\kappa_j\mid\eta,u]$ inherit these bounds and increase to $\gamma_u$.
+\end{proof}
+
+We may work on a single full measure set for any prescribed countable choices $t'\uparrow t$ and $\epsilon\downarrow0$, keeping $t'=0$ when $t=0$. In particular, after restricting $\sigma$ to any set of positive mass, a single step $j$ suffices to retain positive total mass on that set.
+
+\section{An entropy bound for the projections}\label{sec:entropy}
+
+Let $w$ have law $\omega$ on a compact metric parameter space, independently of all variables above. We shall construct continuous maps $w\mapsto h_w\in H$ and representations
+\begin{equation}\label{eq:perturb}
+ \begin{aligned}
+ F_{V+h_w}(x)&=Y_V(x)+P_w(D_V(x))+R_V(x,w),\\
+ \partial_x R_V(x,w)&=a_{V+h(x)}(w).
+ \end{aligned}
+\end{equation}
+Here $P_w$ is linear in the vector $D$ with coefficients continuous in $w$, and $(T,w)\mapsto a_T(w)$ is continuous. The term $P_w(D)$ is zero when the auxiliary block is empty. Define
+\[
+ \Pi_{T,w}(u,y)=y+L_{T,w}u,\qquad L_{T,w}u=P_w(D)+a_T(w)x,\qquad u=(x,D).
+\]
+The inclusion of $x$ and $D$ among the coordinates permits linearization on a cell even when $D_V$ is nowhere differentiable.
+
+For measures on $\R^d$ let $\overline H_l$ be the average of $H_l^a$ over $a$ uniform on $[0,2^{-l}]^d$. It is translation invariant, and any two shifts change entropy by at most $d$ bits since each cell of either grid meets at most $2^d$ cells of the other. On probabilities supported in a fixed compact set, $\overline H_l$ is continuous for weak convergence. For almost every shift the limiting measure gives the grid boundaries zero mass, and only boundedly many cells occur, so this follows from bounded convergence.
+
+\begin{lemma}\label{lem:entropy}
+With \eqref{eq:perturb}, for every integer $l\ge1$ we have
+\begin{equation}\label{eq:upper}
+ \iint\overline H_l\big((\Pi_{T,w})_*\eta\big)
+           \dd\omega(w)\dd Q(\eta,z,T)\le lt+C,
+\end{equation}
+where $C$ is independent of $l$.
+\end{lemma}
+
+\begin{proof}
+Fix $V,w$ and write $Y'=F_{V+h_w}(x)$ for uniform $x\in[0,1]$. Let $B_k$ be its unshifted depth $k$ cell and $J_k=H(B_k)$. Invariance of $P$ under $H$, Lemma~\ref{lem:return} and the entropy limit in Section~\ref{sec:zoom} give $J_k=tk+o(k)$ for $P\otimes\omega$-almost all $(V,w)$.
+
+For fixed grid shift $a$ let $C_k$ be the depth $k$ cell of $Z_V(x)$. On any such cell, $Y'$ has diameter at most $C_0 2^{-k}$ by \eqref{eq:perturb}, since $P_w$ and the derivative of the remainder are uniformly bounded in operator norm. Thus $H(B_k\mid C_k)=O(1)$ uniformly, and nesting gives
+\[
+ H(B_{k+l}\mid C_k)
+ =H(B_k\mid C_k)+H(B_{k+l}\mid B_k,C_k)
+ \le O(1)+J_{k+l}-J_k .
+\]
+For each cell, rescale its conditional output by $2^k$ and translate it by any constant. Its averaged depth $l$ entropy differs from the original conditional depth $k+l$ entropy by at most $d$ bits.
+
+We compare this output with the projection of $\eta_k$. For any chosen $x$ with $Z_V(x)$ in the cell use $T=V+h(x)$ and let $x'$ vary over the whole conditional input in this cell. After subtracting the value at $x$ from each of the two rescaled outputs, their difference equals
+\[
+ 2^k\big(R_V(x',w)-R_V(x,w)-a_T(w)(x'-x)\big).
+\]
+Its norm is $o(1)$ uniformly, by $|x'-x|\le2^{-k}$ and uniform continuity of the derivative in \eqref{eq:perturb}. Both centered output laws are supported in a fixed compact set. Their coupling by $x'$ and uniform continuity of $\overline H_l$ on that space of measures give an error tending to zero for each fixed $l$. The center $x$ may now be sampled inside the cell. The comparison for each center has used the entire conditional law of $x'$ in the same cell. Consequently, with $V,w,a$ fixed,
+\[
+ \E_x\,\overline H_l\big((\Pi_{V+h(x),w})_*\eta_k\big)
+ \le J_{k+l}-J_k+C+o_{k\to\infty}(1),
+\]
+where the vanishing term may depend on $l$.
+
+At fixed $l$, the average over $0\le k<N$ of $J_{k+l}-J_k$ tends to $lt$ by telescoping. Each difference is at most $dl$, so we may integrate over $V,w,a$. On the left the integrand is continuous in $(\eta,T,w)$ by the compact support bound and continuity of the family of projections. Passing along the defining subsequence of $Q_N$ gives \eqref{eq:upper}, with the independent parameter still of law $\omega$.
+\end{proof}
+
+\subsection{The strict inequality that suffices}
+For a typical $\eta$ and every fixed $T,w$, the projected law conditional on $u$ is a translate of $\gamma_u$. Concavity, translation invariance of the averaged entropy and Fatou's lemma yield
+\[
+ \liminf_{l\to\infty}\frac{\overline H_l((\Pi_{T,w})_*\eta)}{l}
+ \ \ge\ \int\liminf_{l\to\infty}\frac{\overline H_l(\gamma_u)}{l}\dd\sigma(u)
+ \ = v\ \ge t ,
+\]
+where the equality follows from exact dimensionality and the final bound from Corollary~\ref{cor:frostman}. Applying Fatou's lemma to \eqref{eq:upper} divided by $l$ shows that $v=t$ almost surely and that the left hand side equals $t$ for $Q\otimes\omega$-almost all data. By \eqref{eq:split}, $\E_Q h\ge g_0-t>0$.
+
+On almost every component with $h>0$, take a full set of measures $\eta$ on which the dimension identities and the countably many exhaustions hold. This set is chosen independently of $T$. It suffices to show for every such $\eta$ and every fixed $T$ that
+\begin{equation}\label{eq:gain}
+ \liminf_{l\to\infty}\frac{\overline H_l((\Pi_{T,w})_*\eta)}{l}>t
+ \qquad\text{for }\omega\text{-almost every }w .
+\end{equation}
+Indeed, the assertion about the lower limit is measurable by continuity at each finite scale. It would hold on a set of positive $Q\otimes\omega$ measure, a contradiction. This argument allows the exceptional set of parameters to depend on $(\eta,T)$ and requires no uniform size of the gain. The argument applies even when the mark depends on both $\eta$ and the sampled point.
+\section{Three criteria for strict entropy gain}\label{sec:gain}
+
+Fix the mark $T$ and suppress it in the notation. Write
+$\Pi_w(u,y)=y+L_wu$, where $L_w$ is linear and depends measurably on
+$w$ of law $\omega$. Set
+\[
+ \widehat\mu(\xi)=\int e(-\xi\cdot y)\,d\mu(y),\qquad
+ M(\xi,z)=\left|\int e(\xi\cdot L_wz)\,d\omega(w)\right|.
+\]
+For $w\in[0,1]^a$ and a coefficient vector $D=(D_j)_{1\le |j|\le m}$,
+indexed by multi-indices $j\in\Z_{\ge0}^a$ with $D_j\in\R^d$, write
+$P_w(D)=\sum_{1\le |j|\le m} w^jD_j$.
+
+\begin{proposition}\label{prop:gain}
+Let $\eta(du,dy)=\sigma(du)\gamma_u(dy)$ be a probability on a unit
+cube with $y\in\R^d$, $d=1,2$. Suppose that for $\sigma$-almost every
+$u$ the measure $\gamma_u$ is exact dimensional of dimension $t<d$.
+Assume the measurable exhaustion by submeasures in
+Corollary~\ref{cor:frostman}, with the strip bound in
+\eqref{eq:frostman} required only in \textup{(ii)} for $d=2$.
+Each of the following conditions implies \eqref{eq:gain}.
+In each condition the specified marginal is exact dimensional of
+some dimension $h_0>0$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item The input is $u=x\in\R$ with marginal $\sigma$, and
+$L_wx=a(w)x$. For $\nu=\law(a(w))$ and every $0<\rho_0<d$ there
+exist $2\le p<\infty$ and $C$ such that
+\begin{equation}\label{eq:moment}
+ \int_{|\xi|\le R}|\widehat\nu(\xi)|^p\,d\xi\le C R^{\rho_0}
+ \qquad(R\ge1).
+\end{equation}
+\item The input $u$ is the entire coefficient vector with marginal
+$\sigma$, and $L_wu=P_w(u)$ for $m\ge1$ and $w$ uniform on
+$[0,1]^a$, $a=1,2$. No independence of coefficients is required.
+\item The input is $u=(x,D)$ with $x\in\R$ and the specified
+marginal is that of $x$. We have $L_wu=a(w)x+P_w(D)$.
+For some $\delta,\kappa>0$ and all $R\ge1$,
+\begin{equation}\label{eq:osc}
+ M(\xi,u-u')\le C R^{-\kappa}
+ \quad\text{if}\quad |x-x'|\ge R^{-\delta},\qquad
+ R^{1/2}\le|\xi|\le R
+\end{equation}
+uniformly for inputs in the cube.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Denote the specified coordinate projection by $\mathrm{pr}$ and fix
+$0<h'<h_0$. There is a restriction $\sigma_0$ of $\sigma$ of
+positive mass such that
+\[
+ (\mathrm{pr}_*\sigma_0)(B(z,r))\le C r^{h'}\qquad\text{for all }z\text{ and }r>0.
+\]
+Indeed, for $\mathrm{pr}_*\sigma$-almost every center the bound with constant
+one holds at all sufficiently small dyadic radii. Take the preimage
+of a set of positive mass with a common threshold. A ball
+meeting that set is contained in a ball about such a center with
+at most twice the radius, which can then be rounded up to a dyadic
+radius. Large radii cost a fixed constant.
+
+Take $t'<t$ arbitrarily close to $t$, or $t'=0$ when $t=0$.
+The estimates below will determine how close to take the exponent. In case
+\textup{(ii)} with $d=2$ we also take $\epsilon>0$ sufficiently small.
+It suffices to use the countable sequences of exponents in
+Section~\ref{sec:fibres}. A common step of the exhaustion gives
+\[
+  0\ne\zeta(du,dy)=\sigma_0(du)\kappa_u(dy)\le\eta
+\]
+with uniform constants in the required bounds of \eqref{eq:frostman}.
+Indeed, the masses of these submeasures increase to the mass of
+$\sigma_0$. We will keep this choice of $\zeta$ fixed for all
+frequencies and pairs of inputs.
+
+\smallskip
+\noindent\emph{The Fourier estimate.}
+If a complex measure $\mu$ on $\R^p$ has total variation at most
+one and $|\mu|(B(z,r))\le C r^\tau$, then for $R\ge1$,
+\begin{equation}\label{eq:fourierball}
+ \int_{|\xi|\le R}|\widehat\mu(\xi)|^2\,d\xi
+ \le C_p R^p\iint \exp(-\pi R^2|y-y'|^2)\,d|\mu|(y)\,d|\mu|(y')
+ \le C'R^{p-\tau}.
+\end{equation}
+For the first inequality majorize the ball indicator by
+$\exp(\pi-\pi|\xi|^2/R^2)$ and take the Fourier transform of the
+Gaussian. For the second, the inner integral over the ball of
+radius $R^{-1}$ costs $O(R^{-\tau})$. On successive annuli with
+radii $2^j/R$ and $2^{j+1}/R$, $j\ge0$, the additional factors
+$2^{(j+1)\tau}\exp(-\pi 4^j)$ are summable.
+
+Write $\zeta_w=(\Pi_w)_*\zeta$. Expanding the square and integrating
+in $w$ gives
+\begin{align*}
+ I_R&:=R^{-d}\int_{|\xi|\le R}\int|\widehat{\zeta_w}(\xi)|^2
+                 \,d\omega(w)\,d\xi
+ \le\iint J_R(u,u')\,d\sigma_0(u)\,d\sigma_0(u'),\\
+ J_R(u,u')&:=R^{-d}\int_{|\xi|\le R}
+   |\widehat\kappa_u(\xi)\widehat\kappa_{u'}(\xi)|
+                M(\xi,u-u')\,d\xi .
+\end{align*}
+Cauchy--Schwarz and \eqref{eq:fourierball} give $J_R\le CR^{-t'}$
+even with $M$ replaced by one. In particular, pairs satisfying
+$|\mathrm{pr}\,u-\mathrm{pr}\,u'|<R^{-\delta}$ contribute $O(R^{-t'-\delta h'})$
+to $I_R$. Our aim in each case is $I_R\le C R^{-s}$ for some $s>t$.
+
+\smallskip
+\noindent\emph{Case \textup{(i)}.}
+Here $M=|\widehat\nu((x-x')\xi)|$. Choose $\rho_0<d-t$ and increase
+$p$ in \eqref{eq:moment} until $a_0=(d-\rho_0)/p<h'$, using
+$|\widehat\nu|\le1$. For $x\ne x'$ a change of variables gives
+\[
+ \int_{|\xi|\le R} M(\xi,x-x')^p\,d\xi
+ \le C R^{\rho_0}|x-x'|^{-(d-\rho_0)}.
+\]
+When $R|x-x'|<1$ the same bound follows from $M\le1$. The product
+of the two Fourier moduli in $J_R$ is at most one, so its
+$p/(p-1)$ power has integral at most $C R^{d-t'}$ by the preceding
+Cauchy--Schwarz estimate. H\"older's inequality now yields
+\[
+ J_R(x,x')\le C |x-x'|^{-a_0}R^{-s},
+ \qquad s=t'+(d-t'-\rho_0)/p.
+\]
+The diagonal has zero mass. Summing over dyadic annuli gives a
+finite integral of $|x-x'|^{-a_0}$ since $a_0<h'$. We have $s>t$
+for $t'$ sufficiently close to $t$.
+
+\smallskip
+\noindent\emph{Case \textup{(ii)}.}
+Take $\epsilon=0$ in dimension one and choose $\delta>0$ and, in
+dimension two, $\epsilon>0$ so that $2\delta+\epsilon<d-t$.
+For $|u-u'|\ge R^{-\delta}$ some coefficient $v=u_j-u'_j$ has
+$|v|\ge c R^{-\delta}$. Put $e_1=v/|v|$. On the associated frequency
+slab we claim
+\begin{equation}\label{eq:slab}
+ R^{-d}\int_{\substack{|\xi|\le R\\|\xi\cdot e_1|\le R^{2\delta}}}
+  |\widehat\kappa_u(\xi)\widehat\kappa_{u'}(\xi)|\,d\xi
+ \le C R^{-d+2\delta+\epsilon}.
+\end{equation}
+For $d=1$ the length of the interval suffices. For $d=2$ choose a
+unit vector $e_2\perp e_1$. As a function of $r$,
+$\widehat\kappa_u(s e_1+r e_2)$ is the Fourier transform of the
+projection onto $e_2$ of the complex measure
+$e(-s e_1\cdot y)\kappa_u(dy)$. The total variation of this projection is
+bounded by the projection of $\kappa_u$. The strip bound in
+\eqref{eq:frostman} and \eqref{eq:fourierball} in dimension one
+therefore give
+\[
+ \int_{-R}^R|\widehat\kappa_u(s e_1+r e_2)|^2\,dr\le C R^\epsilon
+\]
+uniformly in $s$ and in the direction determined by the pair.
+Cauchy--Schwarz in $r$ and integration in $s$ prove \eqref{eq:slab}.
+This is where the same submeasure must work in every direction.
+
+Outside the slab one nonconstant coefficient of the scalar polynomial
+$w\mapsto \xi\cdot P_w(u-u')$ has modulus at least $c R^\delta$.
+We give details of the resulting oscillatory integral bound. For a
+real polynomial $P$ of degree at most $m$ on the parameter cube,
+let $K$ be the maximum modulus of its nonconstant coefficients.
+Then
+\begin{equation}\label{eq:polynomialosc}
+ \left|\int_{[0,1]^a}e(P(w))\,dw\right|\le C_{a,m} K^{-1/m}
+ \qquad(K\ge1).
+\end{equation}
+Subtract the constant term and divide by $K$. These normalized
+polynomials form a compact family. At each point some directional
+derivative of order $1\le l\le m$ is nonzero, since otherwise the
+Taylor polynomial there would be constant. Compactness of the
+family times the cube gives a uniform positive lower bound on
+the maximum over orders and unit directions. Uniform continuity
+of the derivatives allows a fixed finite subdivision into cubes.
+On each cube one choice of $l$ and direction gives a lower bound
+$cK$ in modulus for that derivative of $P$ throughout the cube.
+
+For completeness, on any line segment in this direction the
+one-variable restriction $p$ satisfies
+$\left|\int e(p(s))\,ds\right|\le C_m A^{-1/l}$ if
+$|p^{(l)}|\ge A>0$. For $l=1$, split into at most $m$ intervals
+of monotonicity of $p'$ using the zeros of $p''$, with one interval
+if $p'$ is constant. Integration by parts on each interval bounds
+the endpoint terms and the variation of $1/p'$ by $O(A^{-1})$.
+For $l\ge2$ the function $p^{(l-1)}$ is monotone with slope of
+modulus at least $A$. The set where its modulus is at most
+$A^{(l-1)/l}$ is an interval of length at most $2A^{-1/l}$.
+On the at most two remaining intervals apply induction at order
+$l-1$. Integrating the line estimates with $A=cK$ over the bounded
+transverse projections and summing the cubes proves
+\eqref{eq:polynomialosc}.
+
+Thus $M\le C R^{-\delta/m}$ outside the slab, enlarging the
+constant for bounded $R$. Combining the three contributions gives
+\[
+ s=\min\{t'+\delta h',\,d-2\delta-\epsilon,\,t'+\delta/m\}>t
+\]
+once $t'$ is sufficiently close to $t$.
+
+\smallskip
+\noindent\emph{Case \textup{(iii)}.}
+Use the estimate for close pairs with $\mathrm{pr}\,u=x$. For the other
+pairs, frequencies $|\xi|\le R^{1/2}$ contribute at most
+$C R^{-d}R^{(d-t')/2}$ by \eqref{eq:fourierball}. On the remaining
+annulus \eqref{eq:osc} saves a factor $C R^{-\kappa}$. Hence we
+can take
+\[
+ s=\min\{t'+\delta h',\,(d+t')/2,\,t'+\kappa\}>t
+\]
+for a suitable $t'$. In all three cases $t'=0$ works when $t=0$.
+
+\smallskip
+\noindent\emph{From the averaged square to entropy.}
+A useful nonnegative majorant of $\one_{[-1,1]^d}$ is
+\[
+ \Psi(z)=(\pi/2)^{2d}\prod_{i=1}^d
+ \left(\frac{\sin(\pi z_i/2)}{\pi z_i/2}\right)^2 ,
+\]
+where the ratio at zero is one. Its Fourier transform is bounded
+and supported on $[-1/2,1/2]^d$ by convolution of interval
+indicators. Integrating $\Psi(R(y-y'))$ against
+$\zeta_w(dy)\zeta_w(dy')$ and using Fourier inversion gives
+\[
+ \int(\zeta_w\otimes\zeta_w)\{\|y-y'\|_\infty\le R^{-1}\}
+                \,d\omega(w)
+ \le C I_{C'R}\le C''R^{-s}
+\]
+with $C'\ge1$. Fix $t<s'<s$. Markov's inequality and
+Borel--Cantelli at $R=2^l$ show that for almost every $w$ this pair
+mass is eventually at most $2^{-ls'}$. It bounds the sum of squared
+cell masses simultaneously for every grid shift. If $p_0=\|\zeta\|$
+is the mass of $\zeta$, Jensen's inequality for $-\log_2$ gives
+\[
+ \overline H_l(\zeta_w/p_0)\ge ls'+2\log_2 p_0
+\]
+for all sufficiently large $l$.
+
+When $p_0<1$, disintegrate $(\eta-\zeta)/(1-p_0)$ over its own
+input marginal. Its conditional probabilities are almost surely
+absolutely continuous with respect to the corresponding $\gamma_u$,
+by disintegrating the density relative to $\eta$. At almost every
+point of each such probability the ratio of its ball mass to the
+$\gamma_u$-mass tends to a finite positive value by differentiation.
+Its local dimension is thus $t$. For any fixed $w$ the conditional
+projection is a translate, so concavity and Fatou's lemma as in
+Section~\ref{sec:entropy} give a lower limit of at least $t$ for
+the projected residual entropy divided by $l$. By concavity the lower limit for
+the full projection is at least $p_0s'+(1-p_0)t$. This is strictly greater
+than $t$, also when $p_0=1$, proving \eqref{eq:gain}.
+\end{proof}
+
+\section{Perturbations supported on the past}\label{sec:past}
+
+We first give a probabilistic criterion for \eqref{eq:moment}.
+The idea is to add sufficiently many independent copies. A fixed
+decrease of scale then gives a concentration estimate with an
+exponent as close to $d$ as desired.
+
+\begin{lemma}\label{lem:covariance}
+Let $Z$ be a bounded random vector in $\R^d$ and let
+$(\mathcal F_k)_{k\ge0}$ be a filtration. Suppose that for constants
+$0<r<1$, $D<\infty$ and $c>0$, almost surely for every $k$, the
+conditional law of $Z$ given $\mathcal F_k$ has support of diameter
+at most $Dr^k$ and
+\[
+ \Cov(Z\mid\mathcal F_k)\ge c r^{2k}\Id .
+\]
+Then $\nu=\law(Z)$ satisfies \eqref{eq:moment} for every
+$0<\rho_0<d$.
+\end{lemma}
+
+\begin{proof}
+For $n$ independent copies with their filtrations let $S_n=\sum_{i=1}^nZ_i$,
+$R_k=\sqrt n\,r^k$ and
+$\mathcal Q(s)=\sup_z\PP(|S_n-z|\le s)$. We claim that for every
+integer $L\ge1$ and every even $n\ge C_{D,d}r^{-2L}$,
+\begin{equation}\label{eq:concentrate}
+ \mathcal Q(R_{k+L})\le C_{D,c,d}r^{dL}\mathcal Q(R_k)
+ \qquad(k\ge0).
+\end{equation}
+The constant on the right is independent of $L$ and $n$.
+
+Condition on the joint information $\mathcal G_k$ of all $n$
+copies of $\mathcal F_k$. Under the conditional law the vectors
+\[
+ X_i=r^{-k}(Z_i-\E[Z_i\mid\mathcal G_k])
+\]
+are independent and centered with $|X_i|\le D$ and
+$\Cov(X_i)\ge c\Id$. Indeed, the conditional law is the product
+of the individual conditional laws, as is seen by testing on
+rectangles. The bound follows by averaging distances to other
+points of the same conditional support. For an independent copy
+$X_i'$ under this law, the quadratic bound for the cosine near
+zero gives, with conditional expectations understood,
+\[
+ |\E e(\xi\cdot X_i)|^2
+  =\E\cos(2\pi\xi\cdot(X_i-X_i'))
+  \le 1-c_1|\xi|^2\qquad (|\xi|\le c_D).
+\]
+Here $\E|\xi\cdot(X_i-X_i')|^2\ge2c|\xi|^2$.
+Thus the characteristic function of the sum $U$ over either
+half of the indices has modulus at most $\exp(-c_2 n|\xi|^2)$
+on this ball. Let $s=\sqrt n\,r^L$. Applying Fourier inversion
+to the majorant $\Psi((U-z)/s)$ from Section~\ref{sec:gain} gives
+\[
+ \sup_z\PP(|U-z|\le s\mid\mathcal G_k)
+ \le C s^d\int_{|\xi|\le C_d/s}\exp(-c_2 n|\xi|^2)\,d\xi
+ \le C' r^{dL}.
+\]
+The lower bound on $n$ ensures $C_d/s\le c_D$. We also have
+\[
+ \PP(|U|\ge j\sqrt n\mid\mathcal G_k)\le C\exp(-c_3j^2)
+ \qquad(j\ge0).
+\]
+Indeed, for each centered coordinate $Y$ of a summand, convexity
+on $[-D,D]$ gives $\E\exp(tY)\le\cosh(tD)\le\exp(t^2D^2/2)$.
+Multiply these estimates, optimize the exponential Markov bound
+for each sign at threshold $j\sqrt{n/d}$ and sum over coordinates.
+
+Fix a target center $z$ and put $m_k=\E[S_n\mid\mathcal G_k]$.
+On $jR_k\le|m_k-z|<(j+1)R_k$ with $j\ge3$, a hit in $B(z,R_{k+L})$
+forces at least one of the two centered half sums to have norm
+at least $(j-1)\sqrt n/2$ in the $X_i$ coordinates. For each
+choice of that half, condition on its value and apply the small
+ball estimate to the other half. Independence and the tail bound
+give a conditional probability of a hit at most
+$C r^{dL}\exp(-c_4j^2)$. This also holds for $j=0,1,2$ by the
+small ball estimate alone after increasing $C$.
+
+Finally $\E[|S_n-m_k|^2\mid\mathcal G_k]\le D^2 R_k^2$.
+Conditionally, $S_n$ therefore belongs to $B(m_k,2DR_k)$ with
+probability at least $1/2$. If $m_k\in B(z,(j+1)R_k)$ this ball
+lies in $B(z,(j+1+2D)R_k)$. Covering the latter by balls of
+radius $R_k$ gives
+\[
+ \PP(|m_k-z|\le(j+1)R_k)\le C_{D,d}(j+1)^d \mathcal Q(R_k).
+\]
+Multiply by the conditional estimate on each shell, sum over
+$j\ge0$ and take the supremum in $z$ to obtain \eqref{eq:concentrate}.
+
+Choose $L$ so large that $C_{D,c,d}r^{dL}\le r^{L(d-\rho_0)}$,
+then fix an admissible even $n$. Iteration gives
+$\mathcal Q(R_{jL})\le r^{jL(d-\rho_0)}$. By monotonicity between
+successive radii, $\mathcal Q(s)\le C s^{d-\rho_0}$ for $0<s\le1$.
+Applying \eqref{eq:fourierball} to the law of $S_n$, whose Fourier
+transform is $\widehat\nu^{\,n}$, proves \eqref{eq:moment} with $p=2n$.
+\end{proof}
+
+\subsection{Characters of the phase group}
+
+For a finitely supported integer sequence $n=(n_j)_{j\in\Z}$ let
+$\chi_n(w)=e(\sum_j n_jw_j)$ on $X$ and $\beta_n=\sum_j n_jb^j$.
+Since $\chi_n(h(x))=e(\beta_n x)$ and $h(\R)$ is dense in $H$,
+the restriction of $\chi_n$ to $H$ is trivial precisely when
+$\beta_n=0$. In particular,
+\begin{equation}\label{eq:membership}
+ w\in H\quad\Longleftrightarrow\quad
+ \chi_n(w)=1\ \text{for every finitely supported }n
+                 \text{ with }\beta_n=0 .
+\end{equation}
+For sufficiency let $m_H$ be normalized Haar measure on $H$.
+Its integral of $\chi_n$ is one for $\beta_n=0$ and zero otherwise
+by translation invariance. The proposed condition implies that
+the translate of $m_H$ by $w$ has identical integrals. Finite
+linear combinations of the $\chi_n$ are dense in $C(X)$ by
+Stone--Weierstrass, so the two measures coincide. Their supports
+are $H$ and $w+H$, which proves $w\in H$.
+
+Define the compact group
+\[
+ G=\{w\in H:w_j=0\text{ for all }j\ge0\}.
+\]
+The restriction of $\chi_n$ to $G$ is trivial exactly when
+$\beta_n\in\Z[b]$. Indeed, a frequency in this ring is represented
+by a character involving only nonnegative coordinates. It agrees
+with $\chi_n$ on $h(\R)$ and hence on $H$. Conversely, if $\chi_n$
+is trivial on $G$, it factors continuously through the projection
+of $H$ onto its nonnegative coordinates, since the kernel is $G$
+and the projection is a quotient map by compactness. On the image
+group the coordinate monomials with integer powers span a dense
+subspace of continuous functions by Stone--Weierstrass. Distinct
+characters are orthogonal for Haar measure, so the factored
+character must equal one of the monomials. Restriction back to
+$h(\R)$ gives $\beta_n\in\Z[b]$.
+
+\subsection{A single frequency of full covariance}
+
+Assume $b$ is transcendental or is algebraic with
+$|P_b(0)|\ge2$, where $P_b\in\Z[X]$ denotes the primitive minimal
+polynomial with positive leading coefficient. We need the two facts
+\begin{equation}\label{eq:ringpast}
+ 1\notin b\Z[b],\qquad
+ 2\notin b^{k_0}\Z[b]\quad\text{for some }k_0\ge1 .
+\end{equation}
+For transcendental $b$ both follow by comparing constant terms,
+with $k_0=1$. For algebraic $b$, if $a=b^k U(b)$ with $a\in\Z$,
+$k\ge1$ and $U\in\Z[X]$, then
+\[
+ a=X^k U(X)+P_b(X)V(X),\qquad V\in\Z[X].
+\]
+Indeed, divisibility over $\mathbb Q$ follows from minimality.
+If the least common denominator of $V$ exceeded one, clearing
+denominators and reducing modulo a prime dividing that denominator
+would force the cleared quotient to vanish modulo the prime,
+since $P_b$ is primitive. This contradicts minimality of the
+denominator. Hence $P_b(0)$ divides $a$, proving the first fact
+and also the second for $|P_b(0)|>2$. If $|P_b(0)|=2$, take
+$k_0=1+\deg P_b$. An identity with $a=2$ and $k=k_0$ would have
+$V(0)=\pm1$. Modulo two the polynomial $P_b$ is nonzero and its
+lowest nonzero term has degree less than $k_0$. Multiplication by
+$V$ preserves that degree modulo two, contradicting divisibility
+of $P_b V$ by $X^{k_0}$ modulo two. This proves \eqref{eq:ringpast}.
+
+With $\omega$ normalized Haar measure on $G$ put $\psi_k(w)=e(w_{-k})$
+for $k\ge1$. By \eqref{eq:ringpast} and the preceding character
+calculation all $\psi_k$ are nontrivial. For $l>k$, equality of
+$\psi_l$ with $\psi_k$ or $\overline{\psi_k}$ would imply
+$b^{-l}\mp b^{-k}\in\Z[b]$, hence $1\mp b^{l-k}\in b\Z[b]$,
+which is impossible. Moreover $\psi_{k_0}^2$ is nontrivial.
+
+Take $h_w=w$ and $u=x$, without auxiliary coordinates. Only
+negative indices change in $F_{V+w}-F_V$, so \eqref{eq:perturb}
+holds with $Y_V=F_V$ and the derivative
+\[
+ a_T(w)=\sum_{k\ge1}q^k
+   \big[f_d'(T_{-k}+w_{-k})-f_d'(T_{-k})\big].
+\]
+The derivative series converges uniformly and is continuous in
+$(T,w)$. For every unit vector $v\in\R^d$, $v\cdot f_d'$ is a
+sinusoid of amplitude $2\pi$, also for $d=1$. Thus the centered
+$k$th summand of $v\cdot a_T$ is $2\pi q^k$ times the real part
+of a unimodular constant times $\psi_k$. These real parts are
+pairwise orthogonal by the distinctness up to inversion. For
+$k=k_0$ the squared real part has integral $1/2$ since
+$\int\psi_{k_0}^2\,d\omega=0$. Consequently
+\[
+ \Var_\omega(v\cdot a_T)\ge (2\pi)^2 q^{2k_0}/2
+\]
+uniformly in $v$ and $T$.
+
+Reveal $w_{-1},\ldots,w_{-k}$ and let $\mathcal F_k$ be the
+resulting $\sigma$-field. The kernel of this projection on $G$
+is $S^kG$ since $SH=H$. The conditional law is Haar measure on
+the given coset. Indeed, averaging any continuous test over
+translates by this kernel gives a function constant on the
+fibers, and Haar invariance gives its conditional expectation
+identity against every test of the revealed coordinates.
+For a representative $w^*$ of the coset we may thus use
+$w=w^*+S^k w'$ with $w'$ Haar on $G$. Reindexing the tail gives
+\[
+ a_T(w^*+S^k w')=a_T(w^*)+q^k a_{S^{-k}(T+w^*)}(w').
+\]
+It follows that the conditional diameter is $O(q^k)$ and the
+conditional covariance is bounded below by
+$\tfrac12(2\pi)^2q^{2k_0}q^{2k}\Id$. Lemma~\ref{lem:covariance}
+with $r=q$ proves \eqref{eq:moment} for every fixed $T$. Since
+$u=x$, Proposition~\ref{prop:gain}(i) proves \eqref{eq:gain}
+whenever $h>0$.
+\section{Perturbations from a contracting conjugate}\label{sec:conjugates}
+
+Suppose now that $b$ is algebraic and $|P_b(0)|=1$. The product of the
+moduli of all roots of $P_b$ is the reciprocal of the absolute value of
+its leading coefficient. Since this product is at most one and $b>1$,
+some conjugate $c$ satisfies $0<\rho=|c|<1$. Set
+\[
+ (a,v_j)=
+ \begin{cases}
+ (1,c^j),& c\in\R,\\
+ (2,(\Re c^j,-\Im c^j)),& c\notin\R .
+ \end{cases}
+\]
+Thus $|v_j|=\rho^j$ for all $j\in\Z$. Use a uniform parameter $w$ in
+$[0,1]^a$ and put $(h_w)_j=v_j\cdot w\bmod 1$. Every finite integer
+relation among the $b^j$ also holds among the $c^j$. Indeed, clearing
+negative powers gives a polynomial divisible over $\mathbb Q$ by $P_b$.
+Taking real and imaginary parts gives the relation among the $v_j$.
+Thus $h_w\in H$ by \eqref{eq:membership}, and $w\mapsto h_w$ is continuous.
+
+\subsection{Polynomial coordinates and the remaining slope}
+
+Let $m$ be the least nonnegative integer such that $\rho^{m+1}<q$.
+With $f=f_d$, take $D_V(x)$ to be the vector of all nonconstant
+monomial coefficients of the polynomial
+\[
+ P_w(D_V(x))=
+ \sum_{l=1}^m\sum_{j\ge0}
+       \lambda^j f^{(l)}(V_j+b^jx)\frac{(v_j\cdot w)^l}{l!}.
+\]
+In other words, $P_w(D)=\sum_{1\le|\nu|\le m} w^\nu D_\nu$ in
+multi-index notation, with $D_\nu\in\R^d$. For $m=0$ the block is empty.
+Each coefficient is continuous in $(V,x)$ and uniformly bounded.
+For any
+\[
+ \alpha<\beta<\min\{1,\alpha+\log_b(1/\rho)\}
+\]
+the variation of each coefficient between $x$ and $x'$ is at most
+\[
+ C\sum_{j\ge0}(\lambda\rho)^j\min\{1,b^j|x-x'|\}
+ \le C|x-x'|^\beta\sum_{j\ge0}(\lambda\rho b^\beta)^j.
+\]
+Thus $U_V(x)=(x,D_V(x))$ has the regularity required in
+Section~\ref{sec:zoom}.
+
+Define $R_V(x,w)=F_{V+h_w}(x)-F_V(x)-P_w(D_V(x))$, including in it all
+terms independent of $x$ from the centering of the series. For each
+index $j\ge0$, first subtract the Taylor polynomial
+in the phase increment $v_j\cdot w$. Differentiating the resulting
+remainder in $x$ gives $\partial_xR_V(x,w)=a_{V+h(x)}(w)$, where
+\begin{equation}\label{eq:slope}
+ \begin{aligned}
+ a_T(w)
+ &=\sum_{k\ge1}q^k\big[f'(T_{-k}+v_{-k}\cdot w)-f'(T_{-k})\big]+G_T(w),\\
+ G_T(w)
+ &=\sum_{j\ge0}q^{-j}
+ \left[f'(T_j+v_j\cdot w)-
+       \sum_{l=0}^m f^{(l+1)}(T_j)\frac{(v_j\cdot w)^l}{l!}\right].
+ \end{aligned}
+\end{equation}
+Indeed, on each bounded parameter cube, the bracket in $G_T$ and all
+its derivatives of any fixed order $p$ in $w$ are
+$O_p(\rho^{j(m+1)})$. For $p\le m$ this follows by Taylor's theorem
+after factoring out $p$ components of $v_j$, and for $p>m$ the
+polynomial vanishes upon differentiation. The geometric ratio
+$\rho^{m+1}/q<1$ gives uniform convergence for every such derivative.
+The negative-index terms in $a_T$ are bounded by $Cq^k$. This proves
+the asserted termwise differentiation in $x$ and joint continuity of
+the bounded derivative. Hence \eqref{eq:perturb} and
+Lemma~\ref{lem:entropy} apply.
+
+\subsection{Conditioning on time when its dimension vanishes}
+\label{subsec:condition-time}
+
+Fix a typical measure $\eta$ on a component with $h>0$ and fix any
+mark $T$. If $h_x=0$, disintegrate $\eta$ over its $x$-marginal.
+By \eqref{eq:split} the conditional $D$-marginal has exact dimension
+$h-h_x=h>0$ almost surely. In particular $m\ge1$ in this case.
+On almost every such slice the conditional height measures given $D$
+are precisely $\gamma_{(x,D)}$ by iterated disintegration. They retain
+the properties of Corollary~\ref{cor:frostman} and have exact dimension
+$t$. The term $a_T(w)x$ is constant on the slice for fixed $w$.
+Proposition~\ref{prop:gain}(ii) therefore gives the strict inequality
+\eqref{eq:gain} on almost every slice for almost every $w$.
+By Fubini, for almost every $w$ this holds on a set of slices of full
+measure. Concavity of the averaged entropies followed by Fatou's lemma
+bounds the lower entropy dimension of the full projection from below
+by the integral of the slice lower entropy dimensions. This integral
+is strictly larger than $t$, proving \eqref{eq:gain}.
+
+\subsection{Uniform separation from polynomials}
+
+We need a local estimate for scalar and vector trigonometric series.
+The frequencies can change direction at every step.
+
+\begin{lemma}\label{lem:escape}
+Fix $0<r,\rho<1$, dimensions $a,p\ge1$, and an integer $J_0\ge0$.
+On a unit cube in $\R^a$ consider
+\[
+ H_0(w)=G(w)+\sum_{k\ge1}r^k A_k\cos(2\pi \xi_k\cdot w+\varphi_k),
+ \qquad |\xi_k|=\rho^{-k},
+\]
+where $A_k\in\R^p$ satisfy $0<c_*\le |A_k|\le C_*$ and $G$ is
+smooth with prescribed uniform bounds
+on its derivatives of each order. For every subcube $K$ of side
+$\rho^{n+1}<\ell\le\rho^n$, $n\ge0$, and every $\R^p$-valued
+polynomial $P_0$ of degree at most $J_0$, one has
+\[
+ \left(\frac1{|K|}\int_K|H_0+P_0|^2\,dw\right)^{1/2}\ge c_1 r^n.
+\]
+Moreover, some subcube of $K$ of side $c_2\ell$ satisfies
+$|H_0+P_0|\ge c_1 r^n$ throughout. The positive constants are uniform
+in the phases, frequency directions, polynomials and cubes.
+\end{lemma}
+
+\begin{proof}
+Use coordinates $w=w_0+\ell z$ with $z\in[0,1]^a$, and choose an
+integer $J\ge J_0$ so large that $\rho^{J+1}<r$. From
+$r^{-n}H_0(w_0+\ell z)$ subtract the degree $J$ Taylor polynomials at
+$z=0$ of the rescaled smooth term and all rescaled terms with $k\le n$.
+Write the remainder as $L(z)+U(z)$, where $L$ consists of these
+Taylor remainders and $U$ is the untouched sum over $k>n$.
+
+For $k=n-j\ge1$ with $j\ge0$, the rescaled amplitude is bounded by
+$C_*r^{-j}$ and the frequency has length at most $\rho^j$.
+The corresponding Taylor remainder has $C^s$ norm at most
+$C_s(\rho^{J+1}/r)^j$ for each integer $s\ge0$. For derivatives of
+order at most $J$ apply the Taylor remainder formula to the derivative.
+Higher derivatives already contain at least $J+1$ frequency factors.
+For the smooth term the same bound holds with $j=n$ by the chain rule.
+Consequently the family of $L$ is bounded in every $C^s$ and relatively
+compact in each of these spaces. The terms of $U$ indexed by $k=n+j$,
+$j\ge1$, have amplitude at most $C_*r^j$ and frequency length
+$\ell\rho^{-n}\rho^{-j}$. Their tails converge uniformly and each fixed
+term ranges over a relatively compact family. Hence the remainders
+$L+U$ are relatively compact in the uniform norm.
+
+Every limit of the remainders has, by passing to a diagonal subsequence,
+the form
+\[
+ L_\infty(z)+\sum_{j\ge1}
+ \big[B_j e(\zeta_j\cdot z)+\overline{B_j}e(-\zeta_j\cdot z)\big],
+\]
+where $L_\infty$ is smooth, $B_j\in\C^p$ and
+\[
+ |\zeta_j|=\sigma\rho^{-j},\qquad
+ \tfrac12 c_* r^j\le |B_j|\le \tfrac12 C_* r^j
+\]
+for a common $\sigma\in[\rho,1]$. Suppose this limit agrees with
+a polynomial on an open subcube. Subtract the polynomial and multiply
+by a smooth function $\psi$ of integral one supported compactly in
+that subcube. At frequency $\zeta_j$ the Fourier transform of the
+resulting zero function is
+\[
+ 0=B_j+O_M(|\zeta_j|^{-M})\qquad\text{for every } M\ge1.
+\]
+Indeed, the smooth part after localization has rapidly decreasing
+transform. All other frequencies, including $-\zeta_j$, are at least
+$(1-\rho)|\zeta_j|$ from $\zeta_j$, and their coefficients are absolutely
+summable, so rapid decay of $\widehat\psi$ gives the same bound for
+their combined contribution. Choosing $M$ with $\rho^M<r$ contradicts
+the lower bound on $|B_j|$.
+
+The compact closure of the remainders is therefore disjoint in $L^2$
+from the closed finite-dimensional space of polynomials of degree at
+most $J$. Equality almost everywhere would imply equality everywhere
+by continuity. The positive distance between these sets gives the
+first assertion after rescaling, since the discarded Taylor terms and
+the rescaled $P_0$ all belong to this polynomial space.
+
+For the second assertion add any polynomial in this space to a
+remainder and divide by the supremum norm of the sum. The resulting
+family is relatively compact in the uniform norm. In fact, the
+denominator is bounded below by the $L^2$ distance just proved, so
+the normalized remainder ranges over a relatively compact family.
+The normalized polynomial has bounded supremum norm and belongs to a
+fixed finite-dimensional space. By uniform equicontinuity, around a
+point of maximum norm there is a subcube of uniformly positive side
+within $[0,1]^a$ where the normalized function has norm at least $1/2$.
+Rescaling and decreasing $c_1$ if necessary gives the result.
+\end{proof}
+
+\subsection{The two unequal rates}
+
+For any unit $v\in\R^d$, $v\cdot f$ is a translate of the cosine.
+Consequently \eqref{eq:slope} gives series of the type in
+Lemma~\ref{lem:escape}, with frequencies $v_{-k}$ and uniform bounds
+independent of $T$ and $v$. The smooth terms include the constants
+subtracted in the negative-index sum.
+
+\smallskip
+\noindent\emph{The case $q>\rho$.}
+Here $m=0$, so $u=x$ and $h_x=h>0$. Use $H_0=v\cdot a_T$,
+$r=q$, $A_k=2\pi$ and $J_0=0$ in Lemma~\ref{lem:escape}, absorbing
+phase shifts into $\varphi_k$. On every cube $K$ of side
+$\rho^{n+1}<\ell\le\rho^n$, subtracting the mean over $K$ gives
+\[
+ \Var_K(v\cdot a_T)\ge c q^{2n}.
+\]
+The diameter of $a_T(K)$ is at most
+\[
+ C\left(\ell+\ell\sum_{k=1}^n(q/\rho)^k+\sum_{k>n}q^k\right)
+ \le C' q^n.
+\]
+For the filtration generated by the dyadic cubes of $w$ at depths
+$k\ge0$, one has $q^n\asymp (2^{-\log q/\log\rho})^k$ when
+$\ell=2^{-k}$. Conditional laws of $w$ are uniform on the respective
+cubes. The variance bound in every direction and the diameter bound
+thus give the hypotheses of Lemma~\ref{lem:covariance}. It yields
+\eqref{eq:moment} for the law of $a_T(w)$, and
+Proposition~\ref{prop:gain}(i) proves \eqref{eq:gain}.
+
+\smallskip
+\noindent\emph{The case $q<\rho$.}
+We may assume $h_x>0$ by Section~\ref{subsec:condition-time}.
+Put $r=q/\rho<1$. The series for $a_T$ can now be differentiated in
+$w$ since $\sum_{k\ge1}q^k |v_{-k}|<\infty$. The function
+$H_0=\nabla_w(v\cdot a_T)$ has the form in Lemma~\ref{lem:escape}
+with $A_k=(2\pi)^2\rho^k v_{-k}$, after a shift of the phases.
+In particular $|A_k|=(2\pi)^2$. For any real polynomial $P_0$ of
+degree at most $m$, the lemma applied with the polynomial $\nabla P_0$
+gives a power bound
+\begin{equation}\label{eq:small-gradient}
+ \Leb^a\{w\in[0,1]^a:|\nabla(v\cdot a_T+P_0)(w)|\le z\}
+       \le C z^{\eta_0} \qquad (0<z<1)
+\end{equation}
+for some $\eta_0>0$, with no dependence on the coefficients of $P_0$.
+To see this, write $\theta=\log r/\log\rho>0$. On a dyadic cube of
+depth $k$ the lemma gives a subcube of fixed relative side on which
+the gradient has norm at least $c 2^{-k\theta}$. This subcube contains
+a dyadic descendant of depth $k+L$ for a fixed integer $L\ge1$.
+Whenever $z<c2^{-k\theta}$, at most $2^{aL}-1$ of the descendants at
+that depth can meet the set in \eqref{eq:small-gradient}. Iterating
+at $k=0,L,2L,\ldots$ for
+$\log_2(1/z)/(L\theta)+O(1)$ steps bounds its volume by the
+corresponding power of $1-2^{-aL}$, as required.
+
+For every $0<\gamma<\min\{1,\theta\}$ the $C^{1,\gamma}$ norms of the
+slopes $a_T$ are uniformly bounded. Indeed the variation of the
+negative-index part of the gradient is at most
+\[
+ C\sum_{k\ge1} r^k\min\{1,\rho^{-k}|w-w'|\}
+ \le C|w-w'|^\gamma\sum_{k\ge1}(r\rho^{-\gamma})^k.
+\]
+For $R^{1/2}\le|\xi|\le R$ write $N=|\xi|$, $v=\xi/N$ and
+\[
+ \Phi(w)=v\cdot\big[(x-x')a_T(w)+P_w(D-D')\big].
+\]
+The coefficients here are differences of coordinates in the unit
+cube, so $\Phi$ has a uniform $C^{1,\gamma}$ bound. Choose
+\[
+ \frac1{1+\gamma}<\tau<1,\qquad
+ 0<4\delta<\min\{\tau\gamma,1-\tau\}.
+\]
+For $|x-x'|\ge R^{-\delta}$ divide $\Phi$ by $x-x'$ and apply
+\eqref{eq:small-gradient} to obtain
+\[
+ \Leb^a\{w\in[0,1]^a:|\nabla\Phi(w)|\le2R^{-2\delta}\}
+       \le C R^{-\delta\eta_0}
+\]
+for all sufficiently large $R$.
+
+Partition the parameter cube into congruent cubes of side
+$\asymp N^{-\tau}$. On each cube the gradient varies by
+$O(N^{-\tau\gamma})=o(R^{-2\delta})$. Thus all cubes meeting
+$\{|\nabla\Phi|\le R^{-2\delta}\}$ together have volume
+$O(R^{-\delta\eta_0})$. On each remaining cube replace $\Phi$ by its
+affine approximation at the center. In the integral of $e(N\Phi)$
+the total error is $O(N^{1-\tau(1+\gamma)})$ by the Taylor remainder
+bound. Some coordinate derivative of the affine phase before
+multiplication by $N$ has modulus at least $R^{-2\delta}/\sqrt a$.
+Integrating in this coordinate bounds the modulus of the average of
+the affine exponential over the cube by $C R^{2\delta}N^{\tau-1}$.
+Consequently
+\[
+ \left|\int_{[0,1]^a}e(N\Phi(w))\,dw\right|
+ \le C\big(R^{-\delta\eta_0}+N^{1-\tau(1+\gamma)}
+                         +R^{2\delta}N^{\tau-1}\big).
+\]
+In particular the sum is $O(R^{-\kappa})$ for
+\[
+ \kappa=\min\{\delta\eta_0,\ (\tau(1+\gamma)-1)/2,\ (1-\tau)/2-2\delta\}>0 .
+\]
+This proves
+\eqref{eq:osc}, so Proposition~\ref{prop:gain}(iii) yields
+\eqref{eq:gain}.
+
+In particular, when $q=\rho^j$ with an integer $j\ge2$ the strict
+inequality in the definition of $m$ gives $m=j$. The highest-order
+coefficient still satisfies the required H\"older estimate, and
+$r=\rho^{j-1}<1$ still gives a H\"older continuous derivative of $a_T$.
+Only the equality $q=\rho$ remains.
+
+\section{The critical rate}\label{sec:critical}
+
+We first prove a limit theorem for the phase coordinates. It will
+also be used at the endpoint $\alpha=1$.
+
+\begin{lemma}\label{lem:clt}
+Fix $b>1$. Let $T$ have any $H$-invariant law on $X$. For real
+weights $|w_j|\le1$ with $s_n^2=\sum_{j=0}^{n-1} w_j^2\ge c_0n$,
+$c_0>0$, the variables
+\[
+ Z_n=s_n^{-1}\sum_{j=0}^{n-1}w_j e(T_j)
+\]
+converge in law to the complex Gaussian with density
+$\pi^{-1}\exp(-|z|^2)$ relative to planar Lebesgue measure. Both the
+law of $T$ and the weights may vary with $n$, with the same $c_0$.
+\end{lemma}
+
+\begin{proof}
+Expand $\E Z_n^p\overline{Z_n}^{\,l}$ for nonnegative integers $p,l$
+with $p+l>0$. Under translation by $h(u)$ the phase factor of a
+tuple $(j_1,\ldots,j_{p+l})$ is multiplied by
+$e(u\sum_i\varepsilon_i b^{j_i})$, where the first $p$ signs are
+positive and the other $l$ negative. Invariance for every $u$ forces
+its expectation to vanish unless
+\[
+ \sum_{i=1}^{p+l}\varepsilon_i b^{j_i}=0.
+\]
+
+For each fixed number of terms, every inclusion-minimal nonempty
+vanishing subsum has index span bounded in terms of that number and
+$b$. Otherwise take a sequence of minimal relations with spans
+tending to infinity. Order their indices and pass to a subsequence
+with the same signs in this order and each consecutive gap either
+constant or tending to infinity. At least one gap tends to infinity.
+Above the last such gap, all indices have fixed offsets from the
+largest one. Dividing by the largest power of $b$ and passing to the
+limit shows that the sum of those signed powers with fixed offsets
+is exactly zero. Hence the upper group is already a proper vanishing
+subsum in each relation of the subsequence, a contradiction.
+
+Every vanishing relation can be partitioned into minimal blocks by
+successively removing such subsums. Each block has at least two
+positions and permits $O_{b,p,l}(n)$ assignments of indices, by
+choosing its minimum and then the bounded offsets. A two-term block
+pairs opposite signs at an equal index. Any tuple that cannot be
+fully paired in this way requires some block of size at least three,
+hence at most $(p+l-1)/2$ blocks. There are only finitely many
+partitions of the positions, so all these tuples together contribute
+$O_{b,p,l,c_0}(n^{-1/2})$ after division by $s_n^{p+l}$, since weights
+and phase factors have modulus at most one.
+
+Fully paired tuples occur only for $p=l$ and have phase factor one.
+When $p=l\ge1$, each choice of distinct indices on the positive side
+admits $p!$ permutations on the negative side. Choices with a repeated
+index number $O_p(n^{p-1})$, with at most $p!$ permutations each.
+The unnormalized paired contribution is therefore
+\[
+ p!\sum_{0\le j_1,\ldots,j_p<n} w_{j_1}^2\cdots w_{j_p}^2+O_p(n^{p-1})
+ =p!s_n^{2p}+O_p(n^{p-1}).
+\]
+The limiting mixed moments are
+$\one_{\{p=l\}}p!$, those of the stated Gaussian by polar integration.
+
+For completeness, for each fixed $u\in\R^2$ expand
+$\exp(\ii u\cdot Z_n)$ through degree $2L-1$ using $\C=\R^2$.
+The expectation of the polynomial converges by the mixed moments.
+The upper limit of the absolute expected remainder is at most
+$|u|^{2L}L!/(2L)!$ by the moment of $|Z_n|^{2L}$, and the same bound
+applies to the Gaussian. This tends to zero as $L\to\infty$, proving
+convergence of characteristic functions and hence convergence in law.
+\end{proof}
+
+\subsection{Collapse of the time coordinate}
+
+Assume $q=\rho$, so $m=1$ and $\lambda\rho=b^{-1}$. Write
+$\vartheta=\arg c$. In both the real and nonreal cases the coefficient
+of the first parameter coordinate in $P_w(D_V(x))$ is the vector
+\[
+ D_*(x)=\sum_{j\ge0} b^{-j}\cos(j\vartheta) f_d'(V_j+b^jx).
+\]
+For a cell at depth $k$ set $n=\lfloor k/A\rfloor$ and $T=V+h(x)$.
+For $|\Delta|\le2^{-k}$ we have
+\[
+ \begin{aligned}
+ D_*(x+\Delta)-D_*(x)&=\Delta S_n(T)+O(2^{-k}),\\
+ S_n(T)&=\sum_{j=0}^{n-1}\cos(j\vartheta)f_d''(T_j).
+ \end{aligned}
+\]
+Indeed, Taylor's theorem bounds the error for $j<n$ by
+$C\Delta^2\sum_{j<n} b^j$, and the tail difference is $O(b^{-n})$.
+Both bounds are $O(2^{-k})$ since $b^n\le 2^k<b^{n+1}$. If
+$Z_V(x+\Delta)$ and $Z_V(x)$ are in the same depth $k$ cell, then
+$|\Delta|\le2^{-k}$ and each component of the $D_*$ difference is
+bounded by $2^{-k}$. Hence
+\begin{equation}\label{eq:collapse}
+           2^k|\Delta|\,\|S_n(T)\|\le C .
+\end{equation}
+
+The squared weights $\cos^2(j\vartheta)$ sum to $n$ if
+$\vartheta\in\pi\Z$ and to $n/2+O_\vartheta(1)$ otherwise, by the
+geometric sum formula. As $T$ has law $P$ and $f_d''=-(2\pi)^2 f_d$,
+Lemma~\ref{lem:clt} gives a nondegenerate Gaussian limit for
+$S_n(T)$ divided by the square root of that sum, taking the real
+part for $d=1$. The limit gives zero mass to the origin, so
+$\|S_n(T)\|\to\infty$ in probability. Indeed, for any fixed bound
+on $\|S_n(T)\|$ the normalized event eventually lies inside every
+fixed closed ball about zero, whose limiting Gaussian mass tends
+to zero with its radius.
+
+To pass to the weak limit of the zooms, use the bounded continuous
+functional on probability measures on the closed unit cube
+\[
+ \mathcal V(\eta)=
+ \iint |x(z)-x(z')|^2\,d\eta(z)\,d\eta(z'),
+\]
+where $x(z)$ is the time coordinate. For the selected point at
+depth $k$, \eqref{eq:collapse} bounds the normalized time difference
+from that point for $\eta_k$-almost every other point. Thus
+$\mathcal V(\eta_k)\le\min\{1,4C^2/\|S_n(T)\|^2\}$, interpreting the
+fraction as infinity at zero. Its expectation tends to zero, as do
+the Ces\`aro averages. Continuity now yields
+$\int\mathcal V(\eta)\,dQ=0$. Since $\mathcal V$ is twice the time
+variance, the $x$-marginal is a point mass for $Q$-almost every $\eta$.
+In particular $h_x=0$ almost surely. On every typical component with
+$h>0$, the conditioning argument of
+Section~\ref{subsec:condition-time} proves \eqref{eq:gain} for each
+fixed mark $T$ in this last case as well.
+\section{Completion of the two dimension arguments}\label{sec:conclude}
+
+We now discharge the hypothesis of Lemma~\ref{lem:transfer} without using any scalar conclusion in its own proof.
+
+\begin{proposition}\label{prop:stationary}
+For every $b>1$, $0<\alpha<1$, $d=1,2$ and ergodic $P\in\cM$ the conclusion \eqref{eq:target} holds.
+\end{proposition}
+
+\begin{proof}
+First take $d=1$ and suppose that $t<1$. Choose the auxiliary coordinates and variation of phases according to the base. This choice is made before taking any limit of magnifications. The cases are exhaustive. A transcendental base or an algebraic base with $|P_b(0)|\ge2$ is treated in Section~\ref{sec:past}. If $|P_b(0)|=1$, choose a contracting conjugate of modulus $\rho$. For $q>\rho$ no additional coordinates are required. For $q<\rho$ the argument in Section~\ref{sec:conjugates} uses either the time marginal of positive dimension or the conditional distribution of the polynomial coefficients at fixed time. Section~\ref{sec:critical} treats equality. In every case the conclusion is \eqref{eq:gain} on the components with $h>0$. In the scalar version of Proposition~\ref{prop:gain}(ii) the length of an interval bounds the exceptional frequency integral. Thus the scalar argument uses only the ball estimate of Corollary~\ref{cor:frostman}. By Section~\ref{sec:entropy} the gain contradicts \eqref{eq:upper}.
+
+Now apply Lemma~\ref{lem:transfer} with $d=1,t_0=1$ to obtain \eqref{eq:simultaneous}. This supplies \eqref{eq:strip} on a common restriction before any planar magnification is chosen. If $d=2$ and $t<t_2$, the second bound of \eqref{eq:frostman} is therefore available, and in particular the estimate \eqref{eq:slab} holds for directions chosen from the coefficients. The same exhaustion of bases gives \eqref{eq:gain}, again a contradiction.
+\end{proof}
+
+\begin{remark}[Examples of the arithmetic alternatives]
+For $b=3/2$ the polynomial $2X-3$ gives the case of Section~\ref{sec:past}. For the golden ratio the other root has modulus $b^{-1}<q$ throughout $0<\alpha<1$. For the real root $b>1$ of $X^3-X-1$ both critical points of the polynomial have negative values, so the two other roots are nonreal. The polynomial is irreducible by the rational root test. The complex conjugate roots have common modulus $\rho=b^{-1/2}$ by the product formula. Thus the cases $q<\rho$, $q=\rho$ and $q>\rho$ occur at this one base, according as $\alpha$ is below, equal to or above $1/2$. In general the rate transition $q=\rho$ need not coincide with saturation of the image dimension.
+\end{remark}
+
+\subsection{Theorem~\ref{thm:main} for $0<\alpha<1$}
+Extend the prescribed sequence arbitrarily to negative indices. On $[0,1]$ the difference between $W_\theta$ and $F_V$ for this extension is a constant plus a Lipschitz function. Proposition~\ref{prop:stationary} and Lemma~\ref{lem:transfer} give the lower local dimension bounds $t_2,s_2$ for the image and graph measures of $W_\theta+g$. Translating the time variable changes the nonnegative phases by $b^n$ times the translation, which is allowed. Hence we have the same bounds on every bounded interval by restriction and finite sums.
+
+For the upper bounds, a piece of time of length $r^{1/\alpha}$ has image and graph of diameter $O(r)$, giving upper box exponent at most $1/\alpha$. The image also has upper box exponent at most two. Over a time interval of length $r$ the height oscillation is $O(r^\alpha)$ in both coordinates, so the graph requires $O(r^{-2(1-\alpha)})$ cubes of side $r$ above that interval. This gives the other graph bound $3-2\alpha$. The two minima are exactly $t_2$ and $s_2$.
+
+For any probability supported on a bounded set meeting $2^{ks+o(k)}$ or fewer dyadic cubes of side $2^{-k}$, the total mass in cubes of mass below $2^{-k(s+\epsilon)}$ is summable in $k$. Borel--Cantelli gives upper local dimension at most $s$ almost everywhere, by containing each cube in a comparable ball about any of its points. Thus the preceding bounds give exact dimensionality. The corresponding lower bounds for Hausdorff dimension follow from the mass distribution principle. The argument for $d=1$ with one height coordinate gives the scalar exponents $1,2-\alpha$.
+
+In particular the statement also covers the complex two-sided function of Weierstrass--Mandelbrot type~\cite{BL}. For arbitrary real $\phi_j$ and $V_j=\phi_j/(2\pi)\bmod1$,
+\[
+ \sum_{j\in\Z}b^{-\alpha j}\big(1-\exp(\ii b^j x)\big)\exp(\ii\phi_j)
+                       =-F_V\big(x/(2\pi)\big).
+\]
+The reflection and linear change of time preserve the dimensions.
+
+\section{The boundary and smooth cases}\label{sec:endpoints}
+
+\subsection{The case of reciprocal amplitude}
+Let $\alpha=1$ and $f=W_\theta+g$ on $[0,1]$. Splitting the sum at $b^jr\simeq1$ bounds the modulus of continuity by $Cr(1+|\log r|)$ for $0<r<1/2$. This gives upper box dimension at most one for both sets and the same upper local bound for the measures. Projection onto time gives the lower bound for the graph measure. We prove the remaining image estimate.
+
+Set $T_j(x)=b^jx+\theta_j\bmod 1$ and $S_n(x)=\sum_{j=0}^{n-1}e(T_j(x))$. We claim that for almost every $x$ and all $M<\infty$,
+\begin{equation}\label{eq:density}
+      \lim_{N\to\infty}N^{-1}\#\{0\le n<N:|S_n(x)|\le M\}=0 .
+\end{equation}
+Extend the phases to an element $V$ of $X$. The character argument at the start of Section~\ref{sec:transfer} is independent of the amplitude. Fix $x$ such that every limit of the empirical distributions of $\Theta_n(x)$ lies in $\cM$. Write $a_n=\one_{\{|S_n(x)|\le M\}}$. For each $j\ge1$,
+\[
+ a_n a_{n+j}\le
+ \one_{\{|\sum_{i=0}^{j-1} e((\Theta_n(x))_i)|\le 2M\}} .
+\]
+The set of phases defining the indicator is closed. Hence the upper limit of the averages of $a_na_{n+j}$ is bounded by
+\[
+ p_j=\sup_{P\in\cM}P\left\{T:\left|\sum_{i=0}^{j-1}e(T_i)\right|\le 2M\right\},
+       \qquad p_j\longrightarrow0.
+\]
+The convergence follows by applying Lemma~\ref{lem:clt} to any sequence of laws approaching these suprema and using that the limiting law has no atom at zero. Replacing $a_n$ in the average by $L^{-1}\sum_{i=0}^{L-1}a_{n+i}$ costs $O(L/N)$. Squaring and using Cauchy--Schwarz gives
+\[
+ \left(\limsup_N N^{-1}\sum_{n<N}a_n\right)^2
+ \le L^{-1}+2L^{-2}\sum_{j=1}^{L-1}(L-j)p_j\longrightarrow0
+ \qquad(L\to\infty).
+\]
+This proves \eqref{eq:density} for integer $M$, hence for all $M$.
+
+For $|\Delta|\le b^{-n}$ with both times in the interval, Taylor expansion up to index $n-1$ gives
+\[
+ f(x+\Delta)-f(x)=2\pi\ii\Delta S_n(x)+O(b^{-n}).
+\]
+Indeed $\Delta^2\sum_{j<n} b^j=O(b^{-n})$, the tail is $O(b^{-n})$, and the added function is Lipschitz. Fix a large integer $m$ and use depths $k_n=\lceil nA\rceil$ for $n=0,m,\ldots,Jm$, $J=\lfloor K/(mA)\rfloor$. For a fixed output cell of side $2^{-K}$ retain time intervals as in Section~\ref{sec:transfer}. At any step $n<Jm$ where a witness $x$ has $|S_n(x)|>b^m$, every other witness in the parent lies within $Cb^{-n-m}$ of $x$ by the expansion and $2^{-K}\le b^{-n}$. Thus at most a bounded number of children remain, a fraction at most $C'b^{-m}$, with $C'$ independent of $m$.
+
+For fixed $m$ the proportion of such good steps tends to one almost everywhere by \eqref{eq:density}, since multiples of $m$ have positive density. Restrict to points for which the proportion is at least $1-\epsilon$ for all $K$ beyond a common threshold. The leaf weight argument now gives mass at most $(C'b^{-m})^{(1-\epsilon)J}$ in each output cell, taking $m$ large enough that $C'b^{-m}<1$. Exhaust by thresholds and differentiate restrictions. The lower local dimension is at least
+$(1-\epsilon)(1-(\log_2 C')/(mA))$. Let $\epsilon\downarrow0$ and $m\to\infty$.
+
+\subsection{The differentiable range}
+When $\alpha>1$ and $g=0$ the derivative is continuous and
+\[
+ W_\theta'(x)=2\pi\ii\sum_{j\ge0} r^j e(b^jx+\theta_j),
+                          \qquad r=b^{1-\alpha}<1 .
+\]
+The real part of the series after division by $2\pi\ii$ satisfies Lemma~\ref{lem:escape} on each unit interval with $\rho=1/b$, absorbing the zero-index term into $G$. In every subinterval there is a subinterval of uniformly positive relative length on which that real part is nonzero. Its zero set thus has no density points. In particular $W_\theta'$ is nonzero almost everywhere. At each such point a real coordinate has derivative of constant sign bounded away from zero in a neighborhood. The curve is bi-Lipschitz there. Taking a countable subcover and differentiating the images of restrictions yields exact dimension one. The graph measure has dimension one by the bi-Lipschitz time parametrization. The restriction $g=0$ here matters, since $-W_\theta$ itself is Lipschitz.
+
+\subsection{Positive length sets}
+The interval arguments extend by time translation and restriction as above. For measurable $E\subset I$ of positive length, the image of $\ell_E$ by either map is absolutely continuous relative to the corresponding image of $\ell_I$, so it has the same exact dimension. To obtain the Hausdorff lower bound for a possibly non-Borel image, first take a compact subset of $E$ of positive length. The upper box bounds follow by inclusion. This completes the proof of Theorem~\ref{thm:main}.
+\section{Graphs, ranges and exceptional time sets}\label{sec:slicing}
+
+We give two consequences of exact dimensionality of a graph measure. They also allow a separate check of the integer-base case using~\cite{RS}.
+
+\begin{proposition}\label{prop:range}
+Suppose $f:[0,1]\to\R^d$ is $\alpha$-H\"older, $0<\alpha<1$. Write $\mu=(\Id,f)_*\ell_{[0,1]}$ and $\nu=f_*\ell_{[0,1]}$. If the lower local dimension of $\mu$ is at least $s>1$ almost everywhere, then
+\[
+        \loc_\nu(y)\ge\frac{s-1}{1-\alpha}
+                   \qquad\text{for }\nu\text{-almost all }y,
+\]
+where $\loc$ denotes lower local dimension.
+\end{proposition}
+\begin{proof}
+Fix $1<s'<s$ and exhaust a full length set by sets $E_m$ on which
+$\mu(B((x,f(x)),r))\le m r^{s'}$ for all $0<r<1$. Denote the image of the restricted length by $\nu_m$. Discard the null endpoint $1$. For dyadic $r$, each time interval of the grid of length $r$ containing a witness $x\in E_m$ with $f(x)\in B(y,r)$ lies in $f^{-1}B(y,Cr^\alpha)$. At most $r^{-1}\nu(B(y,Cr^\alpha))$ such intervals occur. Within each one the times mapped into $B(y,r)$ contribute at most $m(3r)^{s'}$ for small $r$, by the graph ball about the witness. Therefore
+\[
+       \nu_m(B(y,r))\le C_m r^{s'-1}\nu(B(y,Cr^\alpha)).
+\]
+At $\nu_m$-almost every $y$ the left hand side is comparable to $\nu(B(y,r))$ as $r\downarrow0$. Taking lower limits of the information divided by $\log(1/r)$ gives $D\ge s'-1+\alpha D$ for $D=\loc_\nu(y)$. The use of dyadic radii is immaterial by monotonicity. Exhaust in $m$ and let $s'\uparrow s$.
+\end{proof}
+
+For the zero-phase integer-base series the graph measure has dimension $s_*$ by \cite[Theorems~3.1 and A$'$, proof of Corollary~1.1]{RS}. Proposition~\ref{prop:range} gives the lower bound $t_*$ for its range measure. The upper bound follows from the H\"older estimate and the dimension of the plane. Starting at index one amounts to scaling and taking the interval $[0,b]$, which for integer $b$ is a union of translates of a full period.
+
+\subsection{Slicing the space graph}
+\begin{proof}[Proof of Theorem~\ref{thm:section}]
+Set $f(x)=W^+(x)=W_0(x)-e(x)$, a Lipschitz perturbation of the zero-phase series, and let $\mu=(\Id,f)_*\ell_{[0,1]}$. By Theorem~\ref{thm:main}, $\mu$ is exact dimensional of dimension $s=3-2\alpha$. This is the only input beyond H\"older continuity about the series. In particular, when $b=2$ one may instead use the graph measure result of~\cite{RS} just recalled.
+
+For $\omega=(a,v)\in S^2$ put $p_\omega(z)=\omega\cdot z$. We first show that for almost every $\omega$ there is a positive length set of levels $u$ on which the slice of the graph by $p_\omega=u$ has Hausdorff dimension at least $s-1$. We include the details to avoid assumptions on Hausdorff measure at the critical exponent.
+
+For each rational $1<s'<s$ exhaust $\mu$ by increasing restrictions $\nu$ of finite $s'$-energy
+$I_{s'}(\nu)=\iint |z-z'|^{-s'}d\nu(z)d\nu(z')$. Indeed one may impose a common ball bound with exponent strictly between $s'$ and $s$ at points of restriction and sum over dyadic annuli. Put
+\[
+ \nu_{\omega,u,r}=(2r)^{-1}\nu\big|_{\{|p_\omega(z)-u|\le r\}} .
+\]
+With $d\omega$ normalized area on the sphere one has
+\[
+ \iint I_{s'-1}(\nu_{\omega,u,r})\,du\,d\omega
+                  \le C I_{s'}(\nu).
+\]
+The two intervals of admissible $u$ for $z,z'$ overlap in length at most $2r$, and only for a proportion at most $C r/|z-z'|$ of directions. The same computation for the squared total mass gives a bound by $C I_1(\nu)$, finite by compact support. Thus the measures $d\omega\,(p_\omega)_*\nu(du)$ have densities relative to $d\omega\,du$, by weak compactness in $L^2$ of the averaged densities as $r\downarrow0$. Disintegration gives absolute continuity of the projections for almost every $\omega$, also for $\mu$ by exhaustion.
+
+For such directions, differentiate the projections of a countable dense family of continuous tests times $\nu$ with respect to $du$. For almost every $u$ this gives weak convergence of $\nu_{\omega,u,r}$ to a measure on the slice with mass the projection density. Lower semicontinuity of energy and Fatou's lemma along dyadic radii give finite $(s'-1)$-energy for almost every pair $(\omega,u)$. The exhaustions are countable. For almost every $\omega$, at almost every $u$ where the projection density of $\mu$ is positive, each $s'$ has a restriction with nonzero limiting slice mass, by monotone convergence of the densities. Such levels have positive length. The energy criterion for Hausdorff dimension~\cite{Mattila} and $s'\uparrow s$ give the claimed bound.
+
+Choose such a normal with $a\ne0$ and $v\ne0$. Let
+\[
+                    E_u=\{x\in[0,1]: ax+v\cdot f(x)=u\}.
+\]
+For dyadic $r$, the integral over $u$ of the number of grid intervals of length $r$ meeting $E_u$ is at most $Cr^{\alpha-1}$, by summing the oscillations of $ax+v\cdot f(x)$. Markov's inequality and Borel--Cantelli applied with thresholds $r^{\alpha-1-\epsilon}$ give upper box dimension at most $1-\alpha$ for almost every $u$, taking a countable sequence $\epsilon\downarrow0$. Fix a level satisfying both estimates and set $E=E_u$, a compact set.
+
+On the slice, $x=(u-v\cdot f(x))/a$ is recovered by a Lipschitz function of the height. Hence the projection of the slice to $f(E)$ is bi-Lipschitz. Above a time interval of length $r$, the component of $f$ parallel to $v$ varies by $O(r)$ on $E$ and the remaining component by $O(r^\alpha)$. At most $C r^{\alpha-1}$ cubes of side $r$ cover that part of the graph. The upper box bound for $E$ thus gives upper box dimension at most $2-2\alpha$ for the slice. The same estimate for covers by intervals of varying lengths gives
+$\hd\Gr_E f\le\hd E+1-\alpha$, by summing the costs at any exponent above the right hand side. Since $s-1=2-2\alpha$, the slicing lower bound forces all claimed equalities.
+
+At $\alpha=1/4$ this gives $\hd E=\bd E=3/4$ and both image and graph dimensions $3/2$. The predictions in parts (i) and (iii) of \cite[Conjecture~6.1]{LLZ} are $2$ and $9/4$, respectively for the image and the graph, for both notions of dimension. Part (ii) would imply nonempty interior since $2\alpha<\hd E$, whereas $\hd f(E)<2$.
+\end{proof}
+
+\begin{remark}
+Even on compact sets of positive length, interior is a stronger requirement than the dimension assertions in Theorem~\ref{thm:main}. For any continuous $f:[0,1]\to\R^2$, choose a countable dense subset of the plane avoiding the at most countably many atoms of $f_*\ell_{[0,1]}$. Its preimage has length zero. The complement contains compact sets of length arbitrarily close to one, and their images have empty interior. This argument makes no assertion about the image of the entire interval.
+\end{remark}
+\section*{Acknowledgement of assistance}
+OpenAI's GPT models were used extensively to develop arguments, draft the text and check the proofs. The checks included separate model reviews and discussion of objections. This version has no accompanying formal proof.
+
+\begin{thebibliography}{99}
+\bibitem{Baranski}
+K.~Bara\'nski,
+\href{https://www.acadsci.fi/mathematica/Vol27/baranski.pdf}{On the complexification of the Weierstrass non-differentiable function},
+\emph{Ann. Acad. Sci. Fenn. Math.} \textbf{27} (2002), 325--339.
+\bibitem{BL}
+M.~V. Berry and Z.~V. Lewis,
+\href{https://doi.org/10.1098/rspa.1980.0044}{On the Weierstrass--Mandelbrot fractal function},
+\emph{Proc. Roy. Soc. London Ser. A} \textbf{370} (1980), 459--484.
+\bibitem{Furstenberg}
+H.~Furstenberg, Ergodic fractal measures and dimension conservation,
+\emph{Ergodic Theory Dynam. Systems} \textbf{28} (2008), 405--422.
+\bibitem{Hochman}
+M.~Hochman, Dynamics on fractals and fractal distributions, preprint,
+\href{https://arxiv.org/abs/1008.3731}{arXiv:1008.3731}.
+\bibitem{HS}
+M.~Hochman and P.~Shmerkin,
+\href{https://doi.org/10.4007/annals.2012.175.3.1}{Local entropy averages and projections of fractal measures},
+\emph{Ann. of Math.} (2) \textbf{175} (2012), 1001--1059.
+\bibitem{IuzW}
+T.~Iuzhakov,
+\href{https://github.com/ppadfoot/weierstrass-real-bases}{Hausdorff dimension of Weierstrass cosine graphs for real bases},
+preprint, version 1.1.0, 2026.
+\href{https://doi.org/10.5281/zenodo.24395193}{doi:10.5281/zenodo.24395193}.
+\bibitem{IuzT}
+T.~Iuzhakov,
+\href{https://github.com/ppadfoot/takagi-real-bases}{Hausdorff dimension of Takagi graphs for real bases},
+preprint, version 1.1.0, 2026.
+\href{https://doi.org/10.5281/zenodo.24990650}{doi:10.5281/zenodo.24990650}.
+\bibitem{Kallenberg}
+O.~Kallenberg, \emph{Foundations of Modern Probability}, third edition, Springer, 2021.
+\bibitem{LLZ}
+C.-K.~Lai, K.-S.~Lau and P.-F.~Zhang, Hausdorff dimension of images and graphs of some random complex series, preprint, 2026.
+\href{https://arxiv.org/abs/2603.05986v2}{arXiv:2603.05986v2}.
+\bibitem{Liu}
+P.~Liu, Hausdorff dimension of graphs of Weierstrass-type functions, preprint, 2026.
+\href{https://arxiv.org/abs/2612.15169}{arXiv:2612.15169}.
+\bibitem{Mattila}
+P.~Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Cambridge Studies in Advanced Mathematics 44, Cambridge University Press, 1995.
+\bibitem{RS}
+H.~Ren and W.~Shen, The high-dimensional Weierstrass functions, preprint, 2024.
+\href{https://arxiv.org/abs/2404.06778}{\mbox{arXiv:2404.06778}}.
+\bibitem{Shen}
+W.~Shen, Hausdorff dimension of the graphs of the classical Weierstrass functions,
+\emph{Math. Z.} \textbf{289} (2018), 223--266.
+\href{https://arxiv.org/abs/1505.03986}{arXiv:1505.03986}.
+\bibitem{Walters}
+P.~Walters, \emph{An Introduction to Ergodic Theory}, Graduate Texts in Mathematics 79, Springer, 1982.
+\end{thebibliography}
+\end{document}
