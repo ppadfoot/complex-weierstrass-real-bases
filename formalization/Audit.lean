@@ -167,6 +167,24 @@ run_cmd do
 #print axioms ComplexWeierstrass.Return.graph_rate
 #print axioms ComplexWeierstrass.Return.exact_graph
 
+#print axioms ComplexWeierstrass.Noise.uniform_gaussian
+#print axioms ComplexWeierstrass.Shear.single_scale
+#print axioms ComplexWeierstrass.Past.vector_bounds
+#print axioms ComplexWeierstrass.Past.vector_deriv
+#print axioms ComplexWeierstrass.Past.taylor
+#print axioms ComplexWeierstrass.Past.delayed_error
+#print axioms ComplexWeierstrass.Past.match_bound
+#print axioms ComplexWeierstrass.Past.nearPairs_measurable
+#print axioms ComplexWeierstrass.Past.finite_gain
+
+#print axioms ComplexWeierstrass.Past.large_ball_cover
+#print axioms ComplexWeierstrass.Past.cover_pairs
+#print axioms ComplexWeierstrass.Past.mass_forces_pairs
+#print axioms ComplexWeierstrass.Past.local_pairs
+#print axioms ComplexWeierstrass.Past.perturbation_size
+#print axioms ComplexWeierstrass.Past.coarse_fine
+#print axioms ComplexWeierstrass.Past.mass_gain
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput

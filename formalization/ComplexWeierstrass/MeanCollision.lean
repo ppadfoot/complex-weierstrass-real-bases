@@ -34,9 +34,10 @@ variable {X : Type*} [MeasurableSpace X] [TopologicalSpace X] [BorelSpace X]
     [SecondCountableTopology X] {ω : Measure X} [IsProbabilityMeasure ω]
     {Z : X → Plane}
 
-theorem averaged_rate (hZ : Continuous Z) (hR : 1 ≤ R)
+theorem single_scale (hZ : Continuous Z) (hR : 1 ≤ R)
     (rates : Rates p β t h) (hb : 0 < β) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C)
-    (M : MomentAt ω Z β p C) (htime : TimeBound σ A h)
+    (M : MomentAt ω Z β p C) (hmass : σ univ ≤ 1)
+    (ha : (σ.prod σ).real (close (R^(-rates.δ))) ≤ A*(R^(-rates.δ))^h)
     (hf : ∀ x, bound (κ x) R (B*R^(-rates.τ))) :
     (∫ w, collisions (σ ⊗ₘ κ) R (Z w) ∂ω) ≤
       (cost B + C + A * cost B) * R^(-rates.s) := by
@@ -44,15 +45,12 @@ theorem averaged_rate (hZ : Continuous Z) (hR : 1 ≤ R)
   let L := cost B * R^(-rates.τ)
   let U := (cost B + C) * R^(-rates.s)
   have hR' := zero_lt_one.trans_le hR
-  have hr : 0 < r := by unfold r;positivity
-  have hr' : r ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hR (neg_nonpos.mpr rates.δpos.le)
   have hK : 0 < cost B := by unfold cost;positivity
   have hL : 0 < L := by unfold L;positivity
   have hU : 0 < U := by unfold U;positivity
-  have ha := close_bound hA htime hr hr'
   have hu : (σ.prod σ).real univ ≤ 1 := by
     have bd : σ.real univ ≤ 1 :=
-      (ENNReal.toReal_mono ENNReal.one_ne_top htime.1).trans_eq ENNReal.toReal_one
+      (ENNReal.toReal_mono ENNReal.one_ne_top hmass).trans_eq ENNReal.toReal_one
     rw [← univ_prod_univ,measureReal_prod_prod]
     exact mul_le_one₀ bd measureReal_nonneg bd
   have hI : Integrable ((close r).indicator (fun _ => L)) (σ.prod σ) :=
@@ -81,5 +79,16 @@ theorem averaged_rate (hZ : Continuous Z) (hR : 1 ≤ R)
   rw [eq]
   exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hR
     (neg_le_neg rates.near)) (by positivity)
+
+theorem averaged_rate (hZ : Continuous Z) (hR : 1 ≤ R)
+    (rates : Rates p β t h) (hb : 0 < β) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C)
+    (M : MomentAt ω Z β p C) (htime : TimeBound σ A h)
+    (hf : ∀ x, bound (κ x) R (B*R^(-rates.τ))) :
+    (∫ w, collisions (σ ⊗ₘ κ) R (Z w) ∂ω) ≤
+      (cost B + C + A * cost B) * R^(-rates.s) := by
+  have hp := zero_lt_one.trans_le hR
+  exact single_scale hZ hR rates hb hA hB hC M htime.1
+    (close_bound hA htime (by positivity)
+      (Real.rpow_le_one_of_one_le_of_nonpos hR (neg_nonpos.mpr rates.δpos.le))) hf
 
 end ComplexWeierstrass.Shear

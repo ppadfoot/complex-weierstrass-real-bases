@@ -28,16 +28,17 @@ def GaussianMoment (μ : Measure X) (Z : X → Plane) (β : ℝ) :=
   ∃ p : ℕ, 2 ≤ p ∧ ∃ C : ℝ, 0 < C ∧ ∀ R : ℝ, 1 ≤ R →
     ∫ v, ‖spectrum μ Z (R • v)‖^p ∂gaussian ≤ C / R^β
 
-theorem gaussian_moment (H : branching μ q D c Z)
+theorem uniform_gaussian (μ : Measure X) [IsProbabilityMeasure μ] [Measure.IsAddLeftInvariant μ]
     (hq : 0 < q) (hq' : q < 1) (hd : 0 ≤ D) (hc : 0 < c) (hb : β < 2) :
-    GaussianMoment μ Z β := by
+    ∃ p : ℕ, 2 ≤ p ∧ ∃ C : ℝ, 0 < C ∧ ∀ Z : X → Plane, branching μ q D c Z →
+      ∀ R : ℝ, 1 ≤ R → ∫ v, ‖spectrum μ Z (R • v)‖^p ∂gaussian ≤ C / R^β := by
   have hρ := sub_pos.mpr hb
   obtain ⟨L,m,n,hL,hn,large,cover,small⟩ := parameters hq hq' D c hρ
   let r := q^L
   have hr : 0 < r := by unfold r;positivity
   have hr' : r < 1 := pow_lt_one₀ hq.le hq' hL.ne'
   refine ⟨(n+n)*2,by omega,2*Real.exp 1*Real.pi*r⁻¹^2,by positivity,?_⟩
-  intro R hR
+  intro Z H R hR
   have hR' := zero_lt_one.trans_le hR
   obtain ⟨k,hk,hk'⟩ := exists_nat_pow_near_of_lt_one (inv_pos.mpr hR')
     (inv_le_one_of_one_le₀ hR) hr hr'
@@ -56,5 +57,11 @@ theorem gaussian_moment (H : branching μ q D c Z)
   refine est.trans ?_
   convert mul_le_mul_of_nonneg_left hpow
     (by positivity : 0 ≤ 2*Real.exp 1*Real.pi) using 1 <;> ring
+
+theorem gaussian_moment (H : branching μ q D c Z)
+    (hq : 0 < q) (hq' : q < 1) (hd : 0 ≤ D) (hc : 0 < c) (hb : β < 2) :
+    GaussianMoment μ Z β := by
+  obtain ⟨p,hp,C,hC,M⟩ := uniform_gaussian μ hq hq' hd hc hb
+  exact ⟨p,hp,C,hC,M Z H⟩
 
 end ComplexWeierstrass.Noise

@@ -1,4 +1,5 @@
 import Takagi
+import ComplexWeierstrass.ActualPairs
 import ComplexWeierstrass.BallRestriction
 import ComplexWeierstrass.Bounds
 import ComplexWeierstrass.Box
@@ -14,6 +15,7 @@ import ComplexWeierstrass.Covers
 import ComplexWeierstrass.Critical
 import ComplexWeierstrass.Cubes
 import ComplexWeierstrass.Curve
+import ComplexWeierstrass.DelayedHeight
 import ComplexWeierstrass.Derivative
 import ComplexWeierstrass.Difference
 import ComplexWeierstrass.Dimension
@@ -21,6 +23,7 @@ import ComplexWeierstrass.Directions
 import ComplexWeierstrass.Empirical
 import ComplexWeierstrass.ErgodicStationary
 import ComplexWeierstrass.Escape
+import ComplexWeierstrass.FiniteGain
 import ComplexWeierstrass.FreeAngles
 import ComplexWeierstrass.Gain
 import ComplexWeierstrass.GainRates
@@ -29,10 +32,13 @@ import ComplexWeierstrass.GaussianProbe
 import ComplexWeierstrass.IndependentSum
 import ComplexWeierstrass.Isolation
 import ComplexWeierstrass.Joint
+import ComplexWeierstrass.LargeBalls
 import ComplexWeierstrass.LiftDensity
 import ComplexWeierstrass.Local
 import ComplexWeierstrass.LocalFourier
+import ComplexWeierstrass.LocalPairs
 import ComplexWeierstrass.Mass
+import ComplexWeierstrass.MassGain
 import ComplexWeierstrass.MeanCollision
 import ComplexWeierstrass.Mixture
 import ComplexWeierstrass.MomentGain
@@ -50,6 +56,7 @@ import ComplexWeierstrass.PastFourier
 import ComplexWeierstrass.PastGroup
 import ComplexWeierstrass.PastHarmonics
 import ComplexWeierstrass.PastMoment
+import ComplexWeierstrass.PastTaylor
 import ComplexWeierstrass.PastVariance
 import ComplexWeierstrass.Paths
 import ComplexWeierstrass.Physical

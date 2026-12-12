@@ -231,6 +231,27 @@ $$
 
 [StationaryGraph.lean](ComplexWeierstrass/StationaryGraph.lean) takes $q=b^{-1}/\lambda$. In this case the two radii are equal. Differentiation against the locally finite graph law of length on the whole line gives the asserted exponent for every finite time law absolutely continuous with respect to length.
 
+## A finite-scale comparison for the actual series
+
+Suppose $|P_b(0)|\ge 2$. Put $q=(b\lambda)^{-1}$ and $V=S^n U$. For $z$ Haar distributed on the past group let $g_z=F_{S^n(U+z)}$ and $f=F_V$. The derivative of the height change at zero before the shift is $Z(z)$. [PastTaylor.lean](ComplexWeierstrass/PastTaylor.lean) bounds the derivative in norm by $D=4\pi q/(1-q)$ and its Lipschitz constant by $C=2\pi D$. [DelayedHeight.lean](ComplexWeierstrass/DelayedHeight.lean) proves
+
+$$
+\sup_{0\le x\le 1}\|g_z(x)-f(x)-q^n x Z(z)\|_\infty\le q^n C b^{-n}.
+$$
+
+Let $R\ge1$ and round time by a measurable map $a$ with $D|x-a(x)|\le 1/(8R)$ on the unit interval. Require $C b^{-n}\le 1/(8R)$. For a finite time measure $\mu$, factor the distribution of $(a(x),q^{-n}f(x))$ as $\sigma(du)\kappa_u(dy)$ with $\sigma$ and the kernels of mass at most one. For each $0<t<2$, $h>0$ and fixed $A,B>0$, [FiniteGain.lean](ComplexWeierstrass/FiniteGain.lean) chooses $0<\delta<1$, $0\le\tau<t$, $v>t$ and a constant $K$, uniformly in $U,n,R$. Assume
+
+$$
+(\sigma\times\sigma)\{|u-u'|<R^{-\delta}\}\le A R^{-\delta h},
+\qquad \sup_{u,y}\kappa_u(y+[-1/R,1/R]^2)\le B R^{-\tau}.
+$$
+
+The Haar mean of the $\mu\times\mu$ mass of pairs of times in the unit interval with $\|g_z(x)-g_z(x')\|_\infty\le q^n/(2R)$ is at most $KR^{-v}$. [ActualPairs.lean](ComplexWeierstrass/ActualPairs.lean) bounds that mass by the Gaussian test for the linear projection. The Gaussian moment order and constant are now uniform over phases and observation times.
+
+Conversely, let $r=q^n/(8R)$, and fix a coarse ball of radius $d$ about $y$. For a given $z$, let $G_z$ consist of times in $[0,1]$ with $f(x)$ in the coarse ball and with the image of unit-interval length under $g_z$ having mass at least $m$ in the closed ball of radius $r$ at $g_z(x)$. Suppose the image of unit-interval length under $f$ gives mass at most $M$ to the ball of radius $d+2q^n(D+1)+r$ about $y$. A maximal separated set in $g_z(G_z)$ has at most $M/m$ centres at separation greater than $2r$. Disjointizing its doubled cover and applying Cauchy–Schwarz gives a lower bound for the same pair count. This uses two measures, namely length for the packing and $\mu$ for the pairs. See [LargeBalls.lean](ComplexWeierstrass/LargeBalls.lean) and [LocalPairs.lean](ComplexWeierstrass/LocalPairs.lean).
+
+If $\mu(G_z)\ge 1/2$ for a set of perturbations of Haar measure at least $1/2$, the two bounds imply $m\le 8MK R^{-v}$. [MassGain.lean](ComplexWeierstrass/MassGain.lean) absorbs the fixed loss, obtaining $m\le MR^{-s}$ for some $s>t$ at all sufficiently large $R$. To deduce the target equality by this route, one still needs to construct the rounded laws and the coarse ball with all the stated bounds for typical phases under the assumption $t<\min(2,1/\alpha)$. The estimate alone does not assert such existence.
+
 ## What the other verified lemmas require
 
 | Code | Proven implication | Needed to apply it to the curve |

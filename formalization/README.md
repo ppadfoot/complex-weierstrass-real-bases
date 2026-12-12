@@ -79,6 +79,10 @@ The formal proof uses second moments and an inverse square kernel. The general [
 
 To conclude the dimension theorem one still needs to construct the magnification laws and prove the complementary upper entropy bound. The branch $|P_b(0)|=1$ requires other perturbations.
 
+## A finite-scale alternative for the past perturbation
+
+[Past.mass_gain](ComplexWeierstrass/MassGain.lean) gives a strict power saving for the actual perturbed series under two single-scale bounds. The first is a collision bound for rounded times. The second is a uniform box bound for the corresponding conditional heights. Only one time scale and one height scale are tested. [Past.delayed_error](ComplexWeierstrass/DelayedHeight.lean) gives the uniform approximation error, and [Past.coarse_fine](ComplexWeierstrass/LocalPairs.lean) converts large fine-scale masses to a lower bound for close pairs. [ProofGuide.md](ProofGuide.md) lists the precise normalization and the missing application to typical phases. The hypotheses on the rounded law still have to be established.
+
 ## Compact sections
 
 [compact_section](ComplexWeierstrass/Slicing.lean) is a general slicing theorem for a complex-valued $\alpha$-Hölder function. Given a lower local dimension of at least $3-2\alpha$ for its graph measure, it constructs a compact set of times of Hausdorff and box dimension $1-\alpha$. Its image and space graph both have Hausdorff and box dimension $2-2\alpha$. The construction uses the same level for every exponent and all three sets.
