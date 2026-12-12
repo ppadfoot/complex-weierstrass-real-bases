@@ -1,6 +1,6 @@
 # Complex Weierstrass curves in Lean 4
 
-**Partial formalization of [the preprint](../iuzhakov-complex-weierstrass-real-bases.pdf).** Lean verifies the smooth and critical cases in full. Lean also verifies the entire slicing argument for Theorem B. Both theorems still require the rough space graph estimate.
+**Partial formalization of [the preprint](../iuzhakov-complex-weierstrass-real-bases.pdf).** Lean verifies the smooth and critical cases in full. Lean also verifies the entire slicing argument for Theorem B. Both theorems are proved for every transcendental real base. Algebraic bases still require the rough space graph estimate.
 
 [Statements](ComplexWeierstrass/Statements.lean) · [Proof guide](ProofGuide.md) · [Audit](Audit.lean)
 
@@ -16,27 +16,34 @@ The series has arbitrary real base $b>1$ and arbitrary prescribed phases. We use
 | $\alpha\ge 1$ | All three graph conclusions for every locally Lipschitz $g$ | [graph_endpoint_dimensions](ComplexWeierstrass/Targets.lean) |
 | $\alpha=1$ | All six conclusions for every locally Lipschitz $g$, with common dimension one | [critical_dimensions](ComplexWeierstrass/Critical.lean) |
 | $\alpha=1$ | Every level of the unperturbed curve has zero length on bounded measurable time sets | [critical_level_null](ComplexWeierstrass/Isolation.lean) |
+| Transcendental $b>1$ | All of Theorem A and the compact-set conclusion of Theorem B in its stated range | [theoremA_transcendental and theoremB_transcendental](ComplexWeierstrass/Transcendental.lean) |
 | $0<\alpha<1$ | Both sharp upper bounds for Hausdorff dimension, upper box dimension, and upper local dimension | [upper_bounds](ComplexWeierstrass/Bounds.lean), [curve_covers](ComplexWeierstrass/Covers.lean), [local_upper](ComplexWeierstrass/Local.lean) |
 | $0<\alpha<1$ | Image lower bound $1$ and graph lower bound $2-\alpha$, including lower mass exponents | [projection_bounds](ComplexWeierstrass/Projection.lean), [graph_lower](ComplexWeierstrass/Bounds.lean) |
 | $0<\alpha<1$ | A graph lower mass exponent $s>1$ implies an image lower mass exponent $(s-1)/(1-\alpha)$ | [curve_range](ComplexWeierstrass/Range.lean) |
 
-Theorems in the last three rows allow every locally Lipschitz perturbation. An upper bound described as sharp refers to the exponent in the paper. Its matching lower bound remains a separate goal.
+Theorems in the last three rows allow every locally Lipschitz perturbation. An upper bound described as sharp refers to the exponent in the paper. Its matching lower bound remains a separate goal for algebraic $b$.
 
 ## The remaining estimate
 
-[both_iff_rough_graph](ComplexWeierstrass/Slicing.lean) proves the equivalence
+[both_iff_algebraic](ComplexWeierstrass/Transcendental.lean) proves the equivalence
 
 $$
-\text{TheoremA}\land\text{TheoremB}\quad\Longleftrightarrow\quad\text{RoughGraphInput}.
+\text{TheoremA}\land\text{TheoremB}\quad\Longleftrightarrow\quad\text{AlgebraicGraphInput}.
 $$
 
-The [remaining proposition](ComplexWeierstrass/Statements.lean) concerns the unperturbed space graph with $0<\alpha<1$ on each symmetric interval $[-R,R]$ of positive radius. Write $\mu$ for the pushforward of normalized length and $d=\min(3-2\alpha,1/\alpha)$. For every $0\le t<d$ one needs $\mu(B(z,r))\le r^t$ for almost every centre $z$ and all sufficiently small $r>0$. The input is an explicit hypothesis wherever needed.
+The [remaining proposition](ComplexWeierstrass/Transcendental.lean) concerns the unperturbed space graph for algebraic $b>1$ with $0<\alpha<1$ on each symmetric interval $[-R,R]$ of positive radius. Write $\mu$ for the pushforward of normalized length and $d=\min(3-2\alpha,1/\alpha)$. For every $0\le t<d$ one needs $\mu(B(z,r))\le r^t$ for almost every centre $z$ and all sufficiently small $r>0$. The input is an explicit hypothesis wherever needed.
+
+## Transfer and free phases
+
+[Physical.lean](ComplexWeierstrass/Physical.lean) proves a sufficient condition in terms of finite-scale translated Haar averages for a pair of bilateral increments. [Simultaneous.lean](ComplexWeierstrass/Simultaneous.lean) obtains these averages from a uniform decay statement in probability for simultaneous returns. These criteria are valid at every base.
+
+For transcendental bases the phase group is the full torus. [CirclePair.lean](ComplexWeierstrass/CirclePair.lean) bounds the probability of a planar return for two freely rotating harmonics when their relative angle is regular. [FreeAngles.lean](ComplexWeierstrass/FreeAngles.lean) applies this to the whole series and bounds the probability of failing to find a regular pair. [Transcendental.lean](ComplexWeierstrass/Transcendental.lean) then proves the simultaneous bound by integration over the time offset. The independent rotations used in this argument are unavailable for general algebraic bases.
 
 ## Compact sections
 
 [compact_section](ComplexWeierstrass/Slicing.lean) is a general slicing theorem for a complex-valued $\alpha$-Hölder function. Given a lower local dimension of at least $3-2\alpha$ for its graph measure, it constructs a compact set of times of Hausdorff and box dimension $1-\alpha$. Its image and space graph both have Hausdorff and box dimension $2-2\alpha$. The construction uses the same level for every exponent and all three sets.
 
-[theoremB_of_theoremA](ComplexWeierstrass/Slicing.lean) applies this theorem to the series starting at index one. There is no separate slicing assumption or external projection theorem. An unconditional proof of Theorem B for the series would still require establishing the relevant graph estimate. See the [proof guide](ProofGuide.md) for the conditional measure and covering arguments.
+[theoremB_of_theoremA](ComplexWeierstrass/Slicing.lean) applies this theorem to the series starting at index one. There is no separate slicing assumption or external projection theorem. The missing step for general algebraic bases in this proof is the relevant graph estimate. See the [proof guide](ProofGuide.md) for the conditional measure and covering arguments.
 
 ## Reproduce the checks
 

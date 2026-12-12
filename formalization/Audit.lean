@@ -68,7 +68,19 @@ run_cmd do
 #print axioms ComplexWeierstrass.theoremB_of_theoremA
 #print axioms ComplexWeierstrass.both_iff_rough_graph
 
+#print axioms ComplexWeierstrass.Transfer.count
+#print axioms ComplexWeierstrass.Transfer.transfer
+#print axioms ComplexWeierstrass.Transfer.scores
+#print axioms ComplexWeierstrass.Transfer.main_of_simultaneous
+#print axioms ComplexWeierstrass.Pair.pair_concentration
+#print axioms ComplexWeierstrass.Pair.band
+#print axioms ComplexWeierstrass.Pair.simultaneous
+#print axioms ComplexWeierstrass.theoremA_transcendental
+#print axioms ComplexWeierstrass.theoremB_transcendental
+#print axioms ComplexWeierstrass.both_iff_algebraic
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput
 #print ComplexWeierstrass.CriticalImageInput
+#print ComplexWeierstrass.AlgebraicGraphInput

@@ -67,7 +67,34 @@ $$
 
 [local_compare](ComplexWeierstrass/Comparison.lean) is a consequence of differentiation of finite measures. It bounds $\nu(B(y,r))$ by a centre-dependent constant times $\tau(B(y,2r))$ for $\tau$-almost every $y$ at small radii. It also bounds $\sigma$ by $\nu$ in the same sense at $\nu$-typical centres. Since $\tau\ll\nu$, both comparisons apply on the restriction.
 
-If $d$ is an available lower image exponent, the argument improves it to $s-1+ad$, with strict slack at every intermediate exponent. The iteration from $d=0$ converges to $(s-1)/(1-a)$. In particular the scalar theorem for the real graph supplies $s=2-a$ and hence image exponent one. The sharp space graph input would give the full image exponent.
+If $d$ is an available lower image exponent, the argument improves it to $s-1+ad$, with strict slack at every intermediate exponent. The iteration from $d=0$ converges to $(s-1)/(1-a)$. In particular the scalar theorem for the real graph supplies $s=2-a$ and hence image exponent one. The sharp space graph input gives the full image exponent, proved here for every transcendental base.
+
+## Simultaneous returns and the physical graph
+
+At state $V$ let $L_V(r)$ be the length of times in $[-1,1]$ for which both the scalar bilateral increment and its quarter-shift have modulus at most $r$. Write $\lambda=b^{-\alpha}$. For a target exponent $u$ below the desired range dimension, [Physical.lean](ComplexWeierstrass/Physical.lean) uses a block length $q$ and continuous function $f$ with
+
+$$
+4L_V(C\lambda^q)\le e^{-f(V)},\qquad
+\int f(\omega+z)\,dH_b(z)\ge qu\log(1/\lambda)
+$$
+
+for every translate $\omega$ of the phase group with Haar probability $H_b$. [Simultaneous.lean](ComplexWeierstrass/Simultaneous.lean) constructs such a test from a uniform probability bound at a slightly larger exponent. A continuous majorant of the return indicator tapers to zero at twice the aperture. The negative logarithm is truncated from above to control its mean.
+
+[TwoCoordinates.lean](ComplexWeierstrass/TwoCoordinates.lean) compares the return times with physical times via the scalar increment estimate in each coordinate. [BranchCount.lean](ComplexWeierstrass/BranchCount.lean) integrates intervals of half the next radius around retained points. Their union has a length bound valid for every reference point in that parent. Taking the logarithm of this common length gives one bound for all paths through the parent. Integration in the opposite order controls the contribution of the children. This gives a product bound even though the retained points can see different scores at the same depth.
+
+The window comparison from the scalar development applies to the continuous test. The accumulated lower bound across the window of block indices between $K/(q\log b)$ and $K/(q\log(1/\lambda))$ gives exponent $1+(1-\alpha)u$ on the graph. The transfer only requires a fixed phase sequence before taking the almost-everywhere conclusion.
+
+## Transcendental bases
+
+Fix a nonzero time offset $w$ and select $m+1$ harmonics of magnitude at least $A=c_m |w|^\alpha$. Such a block exists by the scalar harmonic scale lemma. The full phase group permits independent rotations of these terms. Fix a reference index. If the other $m$ angles relative to that reference are all outside the regular arcs with margin $\delta$, the probability is at most $(4\delta)^m$.
+
+For a regular pair, write its sum as $e(x)(a+b'e(y))$, with the rest of the increment equal to $D$. A return of radius $r$ constrains $|a+b'e(y)|^2$ to within $2r(|D|+r)$ of $|D|^2$. The scalar regular-arc bound therefore costs at most $r(|D|+r)/(4A^2\delta)$ in $y$. The chord estimate for the common rotation costs at most $16r/(|D|+r)$ in $x$. Multiplication cancels the dependence on the remainder, including when it is small. A union bound gives
+
+$$
+\Pr\{|F_V(w)|\le r\}\le (4\delta)^m+\frac{4mr^2}{A^2\delta}.
+$$
+
+For $k<\min(2,1/\alpha)$ with $k>0$, take $m(2-k)\ge k$ and $\delta=(r/|w|^\alpha)^{2-k}$ in the nontrivial range $r\le |w|^\alpha$. This bounds the probability by a constant times $r^k |w|^{-\alpha k}$. The singularity at zero is integrable. Fubini and Markov give the probability bound for $L_V$ at every smaller exponent, uniformly over translates. Both main theorems follow for each transcendental base, with arbitrary prescribed phases in Theorem A.
 
 ## Compact sections
 
@@ -93,6 +120,6 @@ $$
 | [Slab](ComplexWeierstrass/Slab.lean) | An estimate for every oriented frequency slab follows from uniform strip bounds for positive measures. | Produce one large restriction valid for every direction. A full-measure set for each fixed direction does not supply that input. |
 | [Gain](ComplexWeierstrass/Gain.lean) | Exponential decay of mean collisions on a retained mass implies strict entropy gain when the exponent times the retained mass exceeds the proposed rate. | Derive the collision estimates for the actual conditional laws, including the covariance, oscillatory and conjugate cases. |
 | [Escape](ComplexWeierstrass/Escape.lean) | Uniform small-ball escape for complex phase blocks under a flow-invariant law, by real projection and Haar averaging. | This independent estimate is optional for the critical image proof above. |
-| [Statements](ComplexWeierstrass/Statements.lean) | The image of the term-shifted series and its graph are specified. The rough graph input implies the graph law needed for slicing. | The compact slice is proved in Slicing.lean. It remains to supply the graph bound for the series. |
+| [Statements](ComplexWeierstrass/Statements.lean) | The image of the term-shifted series and its graph are specified. The rough graph input implies the graph law needed for slicing. | The compact slice is proved in Slicing.lean. It remains to supply the graph bound for general algebraic bases. |
 
 The axiom audit verifies proofs of the displayed implications under their hypotheses. It cannot remove a hypothesis. The final criteria are unconditional terms of types `ComplexWeierstrass.TheoremA` and `ComplexWeierstrass.TheoremB`.
