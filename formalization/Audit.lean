@@ -214,6 +214,30 @@ run_cmd do
 #print axioms ComplexWeierstrass.theoremB_rational
 #print axioms ComplexWeierstrass.both_iff_reciprocal
 
+#print axioms ComplexWeierstrass.Conjugate.one_iff
+#print axioms ComplexWeierstrass.Conjugate.transverse
+#print axioms ComplexWeierstrass.Conjugate.exists_transverse
+#print axioms ComplexWeierstrass.Conjugate.orbit_preserving
+#print axioms ComplexWeierstrass.Conjugate.shift_parameter
+#print axioms ComplexWeierstrass.Past.past_perturbation
+#print axioms ComplexWeierstrass.Past.exponent_of_perturbation
+
+#print axioms ComplexWeierstrass.Conjugate.scalar_witness
+#print axioms ComplexWeierstrass.Conjugate.slope_spread
+#print axioms ComplexWeierstrass.Conjugate.branches
+#print axioms ComplexWeierstrass.Conjugate.moments
+#print axioms ComplexWeierstrass.Conjugate.delayed_error
+#print axioms ComplexWeierstrass.Conjugate.perturbation
+#print axioms ComplexWeierstrass.Conjugate.graph_fast
+#print axioms ComplexWeierstrass.Conjugate.fast_of_low
+#print axioms ComplexWeierstrass.both_iff_slow
+#print axioms ComplexWeierstrass.theoremA_covered
+#print axioms ComplexWeierstrass.theoremB_covered
+#print axioms ComplexWeierstrass.theoremA_quadratic
+#print axioms ComplexWeierstrass.theoremB_quadratic
+#print axioms ComplexWeierstrass.theoremA_golden
+#print axioms ComplexWeierstrass.theoremB_golden
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput

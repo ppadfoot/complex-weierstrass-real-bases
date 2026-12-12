@@ -9,9 +9,8 @@ open scoped ENNReal Topology ProbabilityTheory
 
 variable {b l t δ A D K e s τ h q : ℝ} {P : Measure PhaseTorus} [IsProbabilityMeasure P]
 
-theorem mesh_control (hq : 0 < q) (hq' : q < 1) {R : ℝ} (hR : 0 < R) :
-    0 < mesh q R ∧ mesh q R ≤ R⁻¹ ∧ mesh q R * speed q ≤ R⁻¹/8 := by
-  have hp := speed_pos hq hq'
+theorem mesh_control {d : ℝ} (hp : 0 < d) {R : ℝ} (hR : 0 < R) :
+    0 < mesh d R ∧ mesh d R ≤ R⁻¹ ∧ mesh d R * d ≤ R⁻¹/8 := by
   have hu := inv_pos.mpr hR
   unfold mesh
   refine ⟨by positivity,div_le_self hu.le (by linarith),?_⟩
@@ -31,7 +30,7 @@ theorem tolerance (pA : 0 < A) (pδ : 0 < δ)
   exact ⟨e,he,by linarith [h.1],by linarith [h.2.1],by linarith [h.2.2]⟩
 
 theorem no_drop (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
-    (E : PrimitiveEquation b) (hp : 2 ≤ E.p)
+    (W : Perturbation b l)
     (erg : Ergodic phaseShift P)
     (inv : ∀ w : phaseGroup b, MeasurePreserving (fun z : PhaseTorus => z+w.val) P P)
     (ht : t = exponent P b l) (ht' : t < 2)
@@ -48,7 +47,7 @@ theorem no_drop (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
   have ph : 0 < h := by unfold h;positivity
   have sh : A*h < D := by
     unfold h;rw [← mul_div_assoc,div_lt_iff₀ (by positivity)];nlinarith
-  obtain ⟨δ,τ,s,hδ,hδ',_,hτ,hs,H⟩ := finite_obstruction hb hl hl' E hp pt ht' ph
+  obtain ⟨δ,τ,s,hδ,hδ',_,hτ,hs,H⟩ := finite_obstruction hb hl hl' W pt ht' ph
   obtain ⟨e,he,e₁,e₂,e₃⟩ := tolerance pA hδ sh hτ hs
   have hb₀ := zero_lt_one.trans hb
   have h₀ := (inv_lt_iff_one_lt_mul₀' hb₀).mp hl
@@ -56,22 +55,22 @@ theorem no_drop (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
   have hq : 0 < q := inv_pos.mpr (zero_lt_one.trans h₀)
   have hq' : q < 1 := inv_lt_one_of_one_lt₀ h₀
   have pQ := neg_pos.mpr (Real.log_neg hq hq')
-  obtain ⟨k,hk⟩ := exists_nat_gt (max 1 ((-Real.log l)/(-Real.log q)))
+  have pr := neg_pos.mpr (Real.log_neg W.rp W.rs)
+  obtain ⟨k,hk⟩ := exists_nat_gt (max (A/(-Real.log W.r)) ((-Real.log l)/(-Real.log q)))
   obtain ⟨hk₁,hk₂⟩ := max_lt_iff.mp hk
   let K := -Real.log (q^k)
   let Z := K*t
   have hk' : -Real.log l < K := by
     unfold K;rw [Real.log_pow,← mul_neg]
     exact (div_lt_iff₀ pQ).mp hk₂
-  have good := dimension_tests hb hl hl' erg inv ht (A:=A) rfl (D:=D) rfl hδ hδ' he k rfl hk'
+  have good := dimension_tests W hb hl hl' erg inv ht (A:=A) rfl (D:=D) rfl hδ hδ' he k rfl hk'
   have dR : Decay (fun n : ℕ => b^n) (-A) := Decay.geom hb₀
-  have hp' : 0 < curvature q := mul_pos (speed_pos hq hq') (by positivity)
-  have dE : Decay (fun n : ℕ => curvature q * b⁻¹^(k*n)) (k*A) := by
+  have dE : Decay (fun n : ℕ => W.C * W.r^(k*n)) (k*(-Real.log W.r)) := by
     simp_rw [pow_mul]
-    exact ((Decay.geom (pow_pos (inv_pos.mpr hb₀) k)).scale hp').change
-      (by rw [Real.log_pow,Real.log_inv];unfold A;ring)
+    exact ((Decay.geom (pow_pos W.rp k)).scale W.cp).change
+      (by rw [Real.log_pow];ring)
   have err := dE.lt (dR.inv.div_const (by norm_num : (0:ℝ) < 8))
-    (by rw [neg_neg];exact lt_mul_of_one_lt_left pA hk₁)
+    (by rw [neg_neg];exact (div_lt_iff₀ pr).mp hk₁)
   let C := target (-Z-2*e)
   let w := target (D+3*e)
   let L := target (Z+e)
@@ -92,16 +91,16 @@ theorem no_drop (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
   have lim := (tendsto_pow_atTop_atTop_of_one_lt hb).eventually H
   have contra : ∀ᶠ _ : ℕ in atTop, False := by
     filter_upwards [good,err,size,cost,time,fine,gap,lim] with N g er sz co ti fi ga hN
-    obtain ⟨U,G,mg,sub,big,hg⟩ := select_checks erg inv g
-    obtain ⟨hε,hε',rnd⟩ := mesh_control hq hq' (pow_pos hb₀ N)
+    obtain ⟨U,G,mg,sub,big,hg⟩ := select_checks W erg inv g
+    obtain ⟨hε,hε',rnd⟩ := mesh_control W.pos (pow_pos hb₀ N)
     have pos (x : ℝ) : 0 < target x N := pow_pos (Real.exp_pos _) N
     exact ga.not_ge (hN U (k*N) er.le _ (L N) (M N) (a N) (B N) (J N) (m N) (w N)
       (C N) hε hε' rnd (pos _) (pos _) (pos _) (pos _) (pos _).le (pos _).le (pos _)
       sz.le co.le ti.le fi.le G mg sub big hg)
   exact contra.exists.choose_spec
 
-theorem nonunit_exponent {α : ℝ} (hb : 1 < b) (ha : 0 < α) (ha1 : α < 1)
-    (E : PrimitiveEquation b) (hp : 2 ≤ E.p)
+theorem exponent_of_perturbation {α : ℝ} (hb : 1 < b) (ha : 0 < α) (ha1 : α < 1)
+    (W : Perturbation b (b^(-α)))
     (erg : Ergodic phaseShift P)
     (inv : ∀ w : phaseGroup b, MeasurePreserving (fun z : PhaseTorus => z+w.val) P P) :
     exponent P b (b^(-α)) = min 2 (1/α) := by
@@ -109,8 +108,17 @@ theorem nonunit_exponent {α : ℝ} (hb : 1 < b) (ha : 0 < α) (ha1 : α < 1)
   refine hu.eq_or_lt.resolve_right fun h => ?_
   obtain ⟨ht,hd⟩ := lt_min_iff.mp h
   obtain ⟨hl,hl',_⟩ := subcritical_params hb ha ha1
-  refine no_drop hb hl hl' E hp erg inv rfl ht ?_
+  refine no_drop hb hl hl' W erg inv rfl ht ?_
   rw [Real.log_rpow (zero_lt_one.trans hb),neg_mul,neg_neg,← mul_assoc]
   exact sub_pos.mpr (mul_lt_of_lt_one_left (Real.log_pos hb) ((lt_div_iff₀ ha).mp hd))
+
+theorem nonunit_exponent {α : ℝ} (hb : 1 < b) (ha : 0 < α) (ha1 : α < 1)
+    (E : PrimitiveEquation b) (hp : 2 ≤ E.p)
+    (erg : Ergodic phaseShift P)
+    (inv : ∀ w : phaseGroup b, MeasurePreserving (fun z : PhaseTorus => z+w.val) P P) :
+    exponent P b (b^(-α)) = min 2 (1/α) := by
+  obtain ⟨hl,hl',_⟩ := subcritical_params hb ha ha1
+  obtain ⟨W⟩ := past_perturbation hb hl hl' E hp
+  exact exponent_of_perturbation hb ha ha1 W erg inv
 
 end ComplexWeierstrass.Past

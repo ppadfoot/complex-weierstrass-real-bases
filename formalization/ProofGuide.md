@@ -121,7 +121,7 @@ The criterion in [ErgodicStationary.lean](ComplexWeierstrass/ErgodicStationary.l
 3. [StationaryReturns.lean](ComplexWeierstrass/StationaryReturns.lean) samples a time $x$ on $[0,1]$ and translates the phase by $h(x)$. The return length is bounded by the mass of a slightly larger ball under the height law on $[-1,2]$. Local measure comparison allows centres sampled from the original unit interval law. By invariance the resulting continuous cutoff test passes eventually under each stationary law. [Select.lean](ComplexWeierstrass/Select.lean) and [Selected.lean](ComplexWeierstrass/Selected.lean) extract finitely many block lengths. Every sufficiently late physical window passes at least one test on a fraction greater than $p$ of its times.
 4. [Progression.lean](ComplexWeierstrass/Progression.lean) and [Paths.lean](ComplexWeierstrass/Paths.lean) select a residue class. For block length $m$, good steps contribute $mtB$ and bad ones cost at most $8m$, where $B=-\log\lambda$. In a window of width $N$ the guaranteed score is at least $(p(tB+8)-8)N-(2p+1)m(tB+8)$. The normalized width tends to $B^{-1}-(\log b)^{-1}$. As $p$ approaches one this gives any exponent below $t(1-\alpha)$ for the extra cost beyond the time coordinate. [ChosenCount.lean](ComplexWeierstrass/ChosenCount.lean) uses one common initial radius for the finite choices. [StationaryTransfer.lean](ComplexWeierstrass/StationaryTransfer.lean) sums the bounds and applies differentiation on the good sets.
 
-The exponent $t$ in step 4 can approach the input height exponent. This proves the passage to the graph for every prescribed phase. The remaining lower bound when $1/b$ is an algebraic integer concerns the ergodic height laws themselves.
+The exponent $t$ in step 4 can approach the input height exponent. This proves the passage to the graph for every prescribed phase. In the residual parameter range described below, the lower bound concerns the ergodic height laws themselves.
 
 ## One restriction for every direction
 
@@ -301,6 +301,54 @@ Choose $e>0$ with $3e<\delta D-A\delta h$, $6e<A(t-\tau)$ and $2e<A(s-t)$. A low
 
 [NonunitDimension.lean](ComplexWeierstrass/NonunitDimension.lean) obtains the contradiction $m\le MR^{-s}<m$. Consequently $t=\min(2,1/\alpha)$. [Reciprocal.lean](ComplexWeierstrass/Reciprocal.lean) transfers the dimension to the prescribed series. When the normalized primitive polynomial has constant term one, its reverse is monic with root $1/b$. Hence an algebraic base whose reciprocal is not an algebraic integer must belong to the branch just proved. For rational $b>1$, the reciprocal lies strictly between zero and one and cannot be a rational algebraic integer. The separate transcendental proof applies without reference to a primitive polynomial.
 
+## A transverse slope when $b\lambda |c|<1$
+
+[ConjugateGroup.lean](ComplexWeierstrass/ConjugateGroup.lean) proves $p=1$ if and only if $1/b$ is an algebraic integer. In this case a contracting conjugate exists. For every conjugate $c$, the closure of the translations
+
+$$
+T_c(u)_j=\operatorname{Re}(c^j u)\pmod 1,\qquad u\in\mathbb C,
+$$
+
+is exactly the physical phase group. Set $d=b\lambda>1$ and assume $0<|c|<1/d$. The [general perturbation argument](ComplexWeierstrass/Perturbation.lean) needs the following facts for a random phase translation and its vector of slopes $Z_U$.
+
+1. The translation belongs to the physical phase group. Its law may be singular there.
+2. At time $x\in[0,1]$, the translated and shifted height differs from the original shifted height by $d^{-n} x Z_U$ with a uniform error bounded by $C d^{-n} r^n$, where $0<r<1$. The slope is uniformly bounded.
+3. For each $\beta<2$, some common power of the Fourier transform of the slope law has Gaussian average at scale $R$ bounded by $K R^{-\beta}$ uniformly in $U$.
+
+With these hypotheses the mass comparison above applies, now choosing $k$ so that $-k\log r>\log b$ as well as $k\log d>H$. The verified conclusion is [exponent_of_perturbation](ComplexWeierstrass/NonunitDimension.lean).
+
+### A uniform choice of parameters
+
+Write $e(t)=\exp(2\pi i t)$. The real [slope series](ComplexWeierstrass/ConjugateSeries.lean) without the factor $2\pi$ is
+
+$$
+S_V(u)=\sum_{j\in\mathbb Z}d^j\operatorname{Re}\big[e(V_j)(e(T_c(u)_j)-1)\big].
+$$
+
+The two tails have ratios $d^{-1}$ and $d|c|$ on bounded parameter sets. Every unit projection of the two-coordinate derivative is $2\pi S_V(u)$ for a phase obtained by a constant rotation. For any phase $V$, [scalar_witness](ComplexWeierstrass/ConjugateWitness.lean) gives $u$ with $S_V(u)\ne0$. Indeed, if the function vanished identically, the addition identity would imply $S_{V+w}(1/2)=0$ throughout the orbit closure. Reverse the indices to integrate over the group for $1/c$. Testing against the cosine at index zero gives integral $-1$. The middle harmonic contributes $-2$ times the second moment $1/2$, and the other frequencies are orthogonal. Absolute summability justifies this test.
+
+Compactness gives one finite witness set $J$ for every phase. With alphabet $\mathbb T^J$ choose the continuous digit function
+
+$$
+D(a)=\sum_{j\in J}\tfrac12(1-\cos(2\pi a_j))j.
+$$
+
+It takes the value zero and every witness value. A Haar-distributed stream $z$ yields the bounded [code](ComplexWeierstrass/ConjugateDigits.lean) $u(z)=\sum_{i\ge0} c^i D(z_i)$. A stream with only its first digit active realizes any chosen witness. Hence the continuous slope differs from any proposed constant on a nonempty open set. [ConjugateSpread.lean](ComplexWeierstrass/ConjugateSpread.lean) minimizes the integrated squared distance to a constant over the compact phase space and a bounded interval of centres. Outside that interval the squared distance is at least one.
+
+After fixing the first $k$ digits the parameter is $u_0+c^k u(z')$. The exact identity
+
+$$
+S_V(u_0+c^k u)=S_V(u_0)+d^{-k} S_{V'}(u),\qquad V'_j=(V+T_c(u_0))_{j-k}
+$$
+
+and Haar invariance of the tail give the required diameter and lower second moment on each fibre. [ConjugateBranch.lean](ComplexWeierstrass/ConjugateBranch.lean) applies the two-dimensional Gaussian moment theorem with this stream.
+
+### Quantitative error and degree
+
+Choose $\max(b^{-1},d|c|)<r<1$. At $t=b^{-n}x$, the linear approximation for $e(b^j t)-1$ has error at most $C b^j b^{-n} r^{n-j}$. For $j\le n$ use the quadratic bound for small arguments and $b^{j-n}\le r^{n-j}$. For $j>n$ use the linear bound. Multiplication by the transverse difference gives a summable majorant with weight $(d/r)^j$ since $(d/r)|c|<1$. [ConjugateTaylor.lean](ComplexWeierstrass/ConjugateTaylor.lean) sums this bound and rescales by $\lambda^{-n}$. [FastConjugate.lean](ComplexWeierstrass/FastConjugate.lean) assembles the estimates and obtains the sharp graph bound.
+
+If $p=1$ and the primitive equation has degree $m$, the product of the other root moduli is at most $1/b$. If $d^{m-1}<b$, at least one of the corresponding $d|c|$ is strictly less than one. [DegreeBound.lean](ComplexWeierstrass/DegreeBound.lean) allows any nonzero integer annihilator giving this degree test. [Quadratic.lean](ComplexWeierstrass/Quadratic.lean) concludes both theorems at every quadratic base and explicitly at the golden ratio. The strict inequality cannot be relaxed in this summability argument. The remaining graph proposition covers the case where every available transverse multiplier satisfies $d|c|\ge1$.
+
 ## What the other verified lemmas require
 
 | Code | Proven implication | Needed to apply it to the curve |
@@ -309,6 +357,6 @@ Choose $e>0$ with $3e<\delta D-A\delta h$, $6e<A(t-\tau)$ and $2e<A(s-t)$. A low
 | [Slab](ComplexWeierstrass/Slab.lean), [Mixture](ComplexWeierstrass/Mixture.lean) | One restriction works in all directions at every base. The bound passes to dominated mixtures and controls the oriented frequency integral. | Construct the actual mixing law and establish absolute continuity of its components relative to the expanded height laws. |
 | [Gain](ComplexWeierstrass/Gain.lean) | Exponential decay of mean collisions on a retained mass implies strict entropy gain when the exponent times the retained mass exceeds the proposed rate. | Section 7(i) is verified by MomentGain. The proof for the past group bypasses the entropy upper bound. The polynomial and critical conjugate arguments are still needed. |
 | [Escape](ComplexWeierstrass/Escape.lean) | Uniform small-ball escape for complex phase blocks under a flow-invariant law, by real projection and Haar averaging. | This independent estimate is optional for the critical image proof above. |
-| [Statements](ComplexWeierstrass/Statements.lean) | The image of the term-shifted series and its graph are specified. The rough graph input implies the graph law needed for slicing. | The compact slice is proved in Slicing.lean. It remains to supply the graph bound for the reciprocal case. |
+| [Statements](ComplexWeierstrass/Statements.lean) | The image of the term-shifted series and its graph are specified. The rough graph input implies the graph law needed for slicing. | The compact slice is proved in Slicing.lean. It remains to supply the graph bound for the residual case in Quadratic.lean. |
 
 The axiom audit verifies proofs of the displayed implications under their hypotheses. It cannot remove a hypothesis. The final criteria are unconditional terms of types `ComplexWeierstrass.TheoremA` and `ComplexWeierstrass.TheoremB`.

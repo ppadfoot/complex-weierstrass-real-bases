@@ -33,31 +33,31 @@ theorem height_test_measurable (b l r : ℝ) (ν : Measure ℝ) [IsFiniteMeasure
   simp_rw [Measure.real_def,Measure.map_apply (measurable_planar ..) measurableSet_closedBall]
   exact (measurable_measure_prodMk_left (ν:=ν) E).ennreal_toReal
 
-def checks (b l δ R ε L M a B J m p : ℝ) : Set (PhaseTorus × ℝ) :=
+def checks (b l : ℝ) (W : Perturbation b l) (δ R ε L M a B J m p : ℝ) : Set (PhaseTorus × ℝ) :=
   {u | L ≤ valueMass b l u.1 u.2 p ∧
-    outerMass b l u.1 u.2 ((7+2*(speed (b*l)⁻¹+1))*p) ≤ M ∧
+    outerMass b l u.1 u.2 ((7+2*(W.D+1))*p) ≤ M ∧
     a ≤ (rectangle b l u.1 u.2 (ε/2) p).toReal ∧
     (rectangle b l u.1 u.2 (4*R^(-δ)) (4*p)).toReal ≤ B ∧
     (rectangle b l u.1 u.2 (2*ε) (2*p*R⁻¹)).toReal ≤ J ∧
     m ≤ valueMass b l u.1 u.2 (p*(R⁻¹/8))}
 
-theorem checks_meas (b l δ R ε L M a B J m p : ℝ) :
-    MeasurableSet (checks b l δ R ε L M a B J m p) := by
+theorem checks_meas (b l : ℝ) (W : Perturbation b l) (δ R ε L M a B J m p : ℝ) :
+    MeasurableSet (checks b l W δ R ε L M a B J m p) := by
   refine (measurableSet_le measurable_const (height_test_measurable b l p Fibres.length)).inter ?_
-  refine (measurableSet_le (height_test_measurable b l ((7+2*(speed (b*l)⁻¹+1))*p)
+  refine (measurableSet_le (height_test_measurable b l ((7+2*(W.D+1))*p)
     (volume.restrict (Icc (-1:ℝ) 2))) measurable_const).inter ?_
   refine (measurableSet_le measurable_const (measurable_rectangle b l (ε/2) p)).inter ?_
   refine (measurableSet_le (measurable_rectangle b l (4*R^(-δ)) (4*p)) measurable_const).inter ?_
   exact (measurableSet_le (measurable_rectangle b l (2*ε) (2*p*R⁻¹)) measurable_const).inter
     (measurableSet_le measurable_const (height_test_measurable b l (p*(R⁻¹/8)) Fibres.length))
 
-theorem select_checks (erg : Ergodic phaseShift P)
+theorem select_checks (W : Perturbation b l) (erg : Ergodic phaseShift P)
     (inv : ∀ w : phaseGroup b, MeasurePreserving (fun z : PhaseTorus => z+w.val) P P)
     {δ R ε L M a B J m : ℝ} {n : ℕ}
-    (H : 31/32 ≤ (P.prod Fibres.length).real (checks b l δ R ε L M a B J m ((b*l)⁻¹^n))) :
+    (H : 31/32 ≤ (P.prod Fibres.length).real (checks b l W δ R ε L M a B J m ((b*l)⁻¹^n))) :
     ∃ (U : PhaseTorus) (G : Set ℝ), MeasurableSet G ∧ G ⊆ Icc (0:ℝ) 1 ∧ 1/2 ≤ volume.real G ∧
-      ∀ x ∈ G, admissible b l δ R ε L M a B J m U n x := by
-  obtain ⟨U,G,mg,sub,big,h⟩ := shift_select erg inv n (checks_meas ..) H
+      ∀ x ∈ G, admissible b l W δ R ε L M a B J m U n x := by
+  obtain ⟨U,G,mg,sub,big,h⟩ := shift_select W erg inv n (checks_meas ..) H
   refine ⟨U,G,mg,sub,big,fun x hx => ?_⟩
   obtain ⟨⟨low,up,h₁,h₂,h₃,_⟩,hz⟩ := h x hx
   exact ⟨low,up,h₁,h₂,h₃,hz.trans (measureReal_mono fun _ hw => hw.2.2.2.2.2)⟩

@@ -10,13 +10,13 @@ open scoped ENNReal Topology ProbabilityTheory
 variable {b l t h A B : ℝ}
 
 theorem mass_gain (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
-    (E : PrimitiveEquation b) (hp : 2 ≤ E.p)
+    (W : Perturbation b l)
     (ht : 0 < t) (ht' : t < 2) (hh : 0 < h) (hA : 0 < A) (hB : 0 < B) :
     ∃ δ τ s : ℝ, 0 < δ ∧ δ < 1 ∧ 0 ≤ τ ∧ τ < t ∧ t < s ∧
     ∀ᶠ R : ℝ in atTop, ∀ (U : PhaseTorus) (n : ℕ),
-      curvature (b*l)⁻¹ * b⁻¹^n ≤ R⁻¹/8 →
+      W.C * W.r^n ≤ R⁻¹/8 →
     ∀ a : ℝ → ℝ, Measurable a →
-      (∀ x ∈ Icc (0:ℝ) 1, |x-a x| * speed (b*l)⁻¹ ≤ R⁻¹/8) →
+      (∀ x ∈ Icc (0:ℝ) 1, |x-a x| * W.D ≤ R⁻¹/8) →
     ∀ (μ σ : Measure ℝ) [IsFiniteMeasure μ] [IsFiniteMeasure σ]
       (κ : Kernel ℝ Plane) [IsFiniteKernel κ],
       μ.map (lifted b l U n a) = σ ⊗ₘ κ →
@@ -26,11 +26,11 @@ theorem mass_gain (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
       let q := (b*l)⁻¹
       let r := q^n * (R⁻¹/8)
       (Fibres.length.map (planar b l (phaseShift^[n] U))).real
-        (closedBall y (d+2*(q^n * (speed q+1))+r)) ≤ M →
-      1/2 ≤ (law b).real (favoured b l U n μ y d r m (1/2)) →
+        (closedBall y (d+2*(q^n * (W.D+1))+r)) ≤ M →
+      1/2 ≤ (W.ω).real (favoured b l W U n μ y d r m (1/2)) →
       m ≤ M * R^(-s) := by
   obtain ⟨δ,τ,v,K,hδ,hδ',hτ,hτ',hv,hK,H⟩ :=
-    finite_gain hb hl hl' E hp ht.le ht' hh hA hB
+    finite_gain hb hl hl' W ht.le ht' hh hA hB
   obtain ⟨s,hs,hs'⟩ := exists_between hv
   refine ⟨δ,τ,s,hδ,hδ',hτ,hτ'.resolve_right (fun k => ht.ne' k.2),hs,?_⟩
   filter_upwards [eventually_ge_atTop (1:ℝ),
@@ -42,7 +42,7 @@ theorem mass_gain (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
   have hr : 0 < r := by unfold r;positivity
   have hM := measureReal_nonneg.trans coarse
   have he := err.trans (by linarith [inv_le_one_of_one_le₀ hR] : R⁻¹/8 ≤ 1)
-  have h₁ := coarse_fine hb hl hl' U n y he hr hm (by norm_num : (0:ℝ) < 1/2) coarse (μ:=μ)
+  have h₁ := coarse_fine W hb hl hl' U n y he hr hm (by norm_num : (0:ℝ) < 1/2) coarse (μ:=μ)
   have h₂ := (mul_le_mul_of_nonneg_left many
     (by positivity : 0 ≤ (1/2:ℝ)^2*m)).trans h₁
   rw [show 4*r = (b*l)⁻¹^n * (R⁻¹/2) by unfold r q;ring] at h₂

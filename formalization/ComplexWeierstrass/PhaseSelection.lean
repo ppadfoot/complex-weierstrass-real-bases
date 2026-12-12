@@ -68,33 +68,33 @@ theorem section_choice {A : Set X} (ma : MeasurableSet A) (ha : 31/32 ≤ μ.rea
 
 variable {P : Measure PhaseTorus} [IsProbabilityMeasure P] {b : ℝ}
 
-theorem shift_select (erg : Ergodic phaseShift P)
+theorem shift_select {l : ℝ} (W : Perturbation b l) (erg : Ergodic phaseShift P)
     (inv : ∀ w : phaseGroup b, MeasurePreserving (fun z : PhaseTorus => z+w.val) P P)
     (n : ℕ) {A : Set (PhaseTorus × ℝ)} (ma : MeasurableSet A)
     (large : 31/32 ≤ (P.prod Fibres.length).real A) :
     ∃ (U : PhaseTorus) (G : Set ℝ), MeasurableSet G ∧ G ⊆ Icc (0:ℝ) 1 ∧ 1/2 ≤ volume.real G ∧
       ∀ x ∈ G, (phaseShift^[n] U,x) ∈ A ∧
-        7/8 ≤ (law b).real {z : group b | (phaseShift^[n] (U+z.val),x) ∈ A} := by
+        7/8 ≤ (W.ω).real {z : W.Ω | (phaseShift^[n] (U+W.act z),x) ∈ A} := by
   let μ := P.prod Fibres.length
   let T := phaseShift^[n]
   let B := (Prod.map T (id : ℝ → ℝ)) ⁻¹' A
-  let E := {p : (PhaseTorus × ℝ) × group b | (T (p.1.1 + p.2.val),p.1.2) ∈ A}
+  let E := {p : (PhaseTorus × ℝ) × W.Ω | (T (p.1.1 + W.act p.2),p.1.2) ∈ A}
   have ht := erg.toMeasurePreserving.iterate n
   have mp := ht.prod (MeasurePreserving.id Fibres.length)
   have mb : MeasurableSet B := mp.measurable ma
   have me : MeasurableSet E := by
-    have m : Measurable (fun p : (PhaseTorus × ℝ) × group b => p.2.val) :=
-      (continuous_subtype_val.comp continuous_snd).measurable
+    have m : Measurable (fun p : (PhaseTorus × ℝ) × W.Ω => W.act p.2) :=
+      (W.cont.comp continuous_snd).measurable
     exact ((ht.measurable.comp ((measurable_fst.comp measurable_fst).add m)).prodMk
       (measurable_snd.comp measurable_fst)) ma
-  have eq : (μ.prod (law b)).real E = μ.real A := by
-    have h (z : group b) : μ ((fun p => (p,z)) ⁻¹' E) = μ A :=
-      ((ht.comp (inv ⟨z.val,z.property.1⟩)).prod
+  have eq : (μ.prod (W.ω)).real E = μ.real A := by
+    have h (z : W.Ω) : μ ((fun p => (p,z)) ⁻¹' E) = μ A :=
+      ((ht.comp (inv ⟨_,W.mem z⟩)).prod
         (MeasurePreserving.id Fibres.length)).measure_preimage ma.nullMeasurableSet
     rw [Measure.real_def,Measure.prod_apply_symm me]
     simp_rw [h]
     simp [Measure.real_def]
-  let J := B ∩ {x | 7/8 ≤ (law b).real (Prod.mk x ⁻¹' E)}
+  let J := B ∩ {x | 7/8 ≤ (W.ω).real (Prod.mk x ⁻¹' E)}
   have mj : MeasurableSet J := mb.inter
     (measurableSet_le measurable_const (measurable_measure_prodMk_left me).ennreal_toReal)
   have hj : 1/2 < μ.real J := section_choice mb

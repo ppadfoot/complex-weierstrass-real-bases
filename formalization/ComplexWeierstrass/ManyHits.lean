@@ -69,22 +69,22 @@ theorem mass_measurable (b l r : ℝ) {V : X → PhaseTorus} {x : X → ℝ}
   simp_rw [eq]
   exact (measurable_measure_prodMk_left (ν:=Fibres.length) mg).ennreal_toReal
 
-theorem many_hits (U : PhaseTorus) (n : ℕ) (y : Plane)
+theorem many_hits (W : Perturbation b l) (U : PhaseTorus) (n : ℕ) (y : Plane)
     (times : ∀ᵐ x ∂ν₀, x ∈ Icc (0:ℝ) 1)
     (tube : ∀ᵐ x ∂ν₀, dist (planar b l (phaseShift^[n] U) x) y ≤ d)
-    (H : ∀ᵐ x ∂ν₀, 7/8 ≤ (law b).real {z : group b |
-      m ≤ valueMass b l (phaseShift^[n] (U+z.val)) x r}) :
-    1/2 ≤ (law b).real (favoured b l U n ν₀ y d r m (3/4)) := by
-  let E := {p : group b × ℝ | p.2 ∈ localHits (planar b l (phaseShift^[n] U))
-    (planar b l (phaseShift^[n] (U+p.1.val))) y d r m}
-  have mv : Measurable (fun p : group b × ℝ => phaseShift^[n] (U+p.1.val)) :=
+    (H : ∀ᵐ x ∂ν₀, 7/8 ≤ (W.ω).real {z : W.Ω |
+      m ≤ valueMass b l (phaseShift^[n] (U+W.act z)) x r}) :
+    1/2 ≤ (W.ω).real (favoured b l W U n ν₀ y d r m (3/4)) := by
+  let E := {p : W.Ω × ℝ | p.2 ∈ localHits (planar b l (phaseShift^[n] U))
+    (planar b l (phaseShift^[n] (U+W.act p.1))) y d r m}
+  have mv : Measurable (fun p : W.Ω × ℝ => phaseShift^[n] (U+W.act p.1)) :=
     ((phaseShift.continuous.iterate n).comp
-      (continuous_const.add (continuous_subtype_val.comp continuous_fst))).measurable
+      (continuous_const.add (W.cont.comp continuous_fst))).measurable
   have me : MeasurableSet E := (measurable_snd measurableSet_Icc).inter
     ((measurableSet_le (((measurable_planar ..).comp measurable_snd).dist measurable_const)
       measurable_const).inter (measurableSet_le measurable_const
         (mass_measurable b l r mv measurable_snd)))
-  apply many_sections (μ:=law b) (ν:=ν₀) me
+  apply many_sections (μ:=W.ω) (ν:=ν₀) me
   filter_upwards [times,tube,H] with x hx hy hh
   exact hh.trans (measureReal_mono fun z hz => ⟨hx,hy,hz⟩)
 

@@ -9,13 +9,9 @@ open scoped ENNReal Topology ProbabilityTheory
 
 variable {b l t δ A D K e : ℝ} {P : Measure PhaseTorus} [IsProbabilityMeasure P]
 
-def mesh (q R : ℝ) := R⁻¹/(8*(speed q+1))
+def mesh (D R : ℝ) := R⁻¹/(8*(D+1))
 
-theorem speed_pos {q : ℝ} (h : 0 < q) (h' : q < 1) : 0 < speed q := by
-  have hh := sub_pos.mpr h'
-  unfold speed;positivity
-
-theorem dimension_tests (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
+theorem dimension_tests (W : Perturbation b l) (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
     (erg : Ergodic phaseShift P)
     (inv : ∀ w : phaseGroup b, MeasurePreserving (fun z : PhaseTorus => z+w.val) P P)
     (ht : t = exponent P b l) (hA : A = Real.log b) (hD : D = A - t*(-Real.log l))
@@ -24,7 +20,7 @@ theorem dimension_tests (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
     let q := (b*l)⁻¹
     let Z := K*t
     ∀ᶠ N : ℕ in atTop,
-      31/32 ≤ (P.prod Fibres.length).real (checks b l δ (b^N) (mesh q (b^N))
+      31/32 ≤ (P.prod Fibres.length).real (checks b l W δ (b^N) (mesh W.D (b^N))
         (target (Z+e) N) (target (Z-e) N) (target (Z+D+e) N)
         (target (Z+δ*D-e) N) (target (Z+D+A*t-e) N) (target (Z+A*t+e) N) (q^(k*N))) := by
   intro q Z
@@ -33,22 +29,22 @@ theorem dimension_tests (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
   have h₀ := (inv_lt_iff_one_lt_mul₀' hb₀).mp hl
   have hq : 0 < q := inv_pos.mpr (zero_lt_one.trans h₀)
   have hq' : q < 1 := inv_lt_one_of_one_lt₀ h₀
-  have ps := speed_pos hq hq'
+  have ps := W.pos
   have pA : 0 < A := hA.symm ▸ Real.log_pos hb
   have pB := neg_pos.mpr (Real.log_neg hl₀ hl')
   have pK := pB.trans hk
   let R (N : ℕ) := b^N
   let p (N : ℕ) := q^(k*N)
-  let ε (N : ℕ) := mesh q (R N)
+  let ε (N : ℕ) := mesh W.D (R N)
   have dR : Decay R (-A) := (Decay.geom hb₀).change (by rw [hA])
   have di : Decay (fun n => (R n)⁻¹) A := dR.inv.change (neg_neg _)
   have dp : Decay p K := by
     simpa only [p,pow_mul] using (Decay.geom (pow_pos hq k)).change hK.symm
-  have dc : Decay ε A := di.div_const (by positivity : 0 < 8*(speed q+1))
+  have dc : Decay ε A := di.div_const (by positivity : 0 < 8*(W.D+1))
   have dl := height_decay hb hl hl' erg inv dp pK Fibres.length le_rfl
     Measure.restrict_le_self.absolutelyContinuous
   have dm := height_decay hb hl hl' erg inv (dp.scale
-    (by positivity : 0 < 7+2*(speed q+1))) pK (volume.restrict (Icc (-1:ℝ) 2))
+    (by positivity : 0 < 7+2*(W.D+1))) pK (volume.restrict (Icc (-1:ℝ) 2))
     (Measure.restrict_mono (Icc_subset_Icc (by norm_num) (by norm_num)) le_rfl)
     Measure.restrict_le_self.absolutelyContinuous
   have df := height_decay hb hl hl' erg inv (dp.multiply (di.div_const (by norm_num : (0:ℝ) < 8)))

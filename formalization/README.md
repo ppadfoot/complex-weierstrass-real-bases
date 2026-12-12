@@ -1,6 +1,6 @@
 # Complex Weierstrass curves in Lean 4
 
-**Partial formalization of [the preprint](../iuzhakov-complex-weierstrass-real-bases.pdf).** Lean verifies the smooth and critical cases in full. Lean also verifies the entire slicing argument for Theorem B. **Both theorems are proved for all rational bases, all transcendental bases and every $b>1$ for which $1/b$ is not an algebraic integer.** The rough graph estimate remains to be verified for $b$ with $1/b$ an algebraic integer.
+**Partial formalization of [the preprint](../iuzhakov-complex-weierstrass-real-bases.pdf).** Lean verifies the smooth and critical cases in full. Lean also verifies the entire slicing argument for Theorem B. **Both theorems are proved for all rational and quadratic bases, all transcendental bases and every $b>1$ for which $1/b$ is not an algebraic integer.** The rough graph estimate remains to be verified for some parameters at degrees three and above.
 
 [Statements](ComplexWeierstrass/Statements.lean) · [Proof guide](ProofGuide.md) · [Audit](Audit.lean)
 
@@ -16,6 +16,9 @@ The series has arbitrary real base $b>1$ and arbitrary prescribed phases. We use
 | $\alpha\ge 1$ | All three graph conclusions for every locally Lipschitz $g$ | [graph_endpoint_dimensions](ComplexWeierstrass/Targets.lean) |
 | $\alpha=1$ | All six conclusions for every locally Lipschitz $g$, with common dimension one | [critical_dimensions](ComplexWeierstrass/Critical.lean) |
 | $\alpha=1$ | Every level of the unperturbed curve has zero length on bounded measurable time sets | [critical_level_null](ComplexWeierstrass/Isolation.lean) |
+| Quadratic $b>1$, including the golden ratio | Both theorems throughout their stated ranges | [theoremA_quadratic and theoremB_quadratic](ComplexWeierstrass/Quadratic.lean) |
+| $0<\alpha<1$ and some conjugate satisfies $0< b^{1-\alpha}\lvert c\rvert <1$ | Both theorems in their stated ranges | [graph_fast](ComplexWeierstrass/FastConjugate.lean), [theoremA_covered and theoremB_covered](ComplexWeierstrass/Quadratic.lean) |
+| Algebraic degree $m$ and $(1-\alpha)(m-1)<1$ | Both theorems in their stated ranges | [fast_of_low](ComplexWeierstrass/DegreeBound.lean), [Covered.graph](ComplexWeierstrass/Quadratic.lean) |
 | Rational $b>1$, including all integers $b\ge2$ | Both theorems, including arbitrary prescribed phases in Theorem A | [theoremA_rational and theoremB_rational](ComplexWeierstrass/Reciprocal.lean) |
 | $1/b$ is not an algebraic integer | Both theorems | [theoremA_of_inverse and theoremB_of_inverse](ComplexWeierstrass/Reciprocal.lean) |
 | Transcendental $b>1$ | All of Theorem A and the compact-set conclusion of Theorem B in its stated range | [theoremA_transcendental and theoremB_transcendental](ComplexWeierstrass/Transcendental.lean) |
@@ -27,13 +30,13 @@ Theorems in the last three rows allow every locally Lipschitz perturbation. An u
 
 ## The remaining estimate
 
-[both_iff_reciprocal](ComplexWeierstrass/Reciprocal.lean) proves the equivalence
+[both_iff_slow](ComplexWeierstrass/Quadratic.lean) proves the equivalence
 
 $$
-\text{TheoremA}\land\text{TheoremB}\quad\Longleftrightarrow\quad\text{ReciprocalGraphInput}.
+\text{TheoremA}\land\text{TheoremB}\quad\Longleftrightarrow\quad\text{SlowGraphInput}.
 $$
 
-The [remaining proposition](ComplexWeierstrass/Reciprocal.lean) concerns the unperturbed space graph for $b>1$ with $1/b$ an algebraic integer with $0<\alpha<1$ on each symmetric interval $[-R,R]$ of positive radius. Write $\mu$ for the pushforward of normalized length and $d=\min(3-2\alpha,1/\alpha)$. For every $0\le t<d$ one needs $\mu(B(z,r))\le r^t$ for almost every centre $z$ and all sufficiently small $r>0$. The input is an explicit hypothesis wherever needed.
+The [remaining proposition](ComplexWeierstrass/Quadratic.lean) concerns the unperturbed space graph on each symmetric interval $[-R,R]$ of positive radius. Here $0<\alpha<1$, $b>1$, the reciprocal of $b$ is an algebraic integer and every nonzero contracting multiplier $c$ with the same phase group as $b$ satisfies $b^{1-\alpha}|c|\ge 1$. This includes the equality case. [ConjugateGroup.lean](ComplexWeierstrass/ConjugateGroup.lean) proves that a contracting conjugate exists and that every conjugate has the required group equality. Write $\mu$ for the pushforward of normalized length and $d=\min(3-2\alpha,1/\alpha)$. For every $0\le t<d$ one needs $\mu(B(z,r))\le r^t$ for almost every centre $z$ and all sufficiently small $r>0$. The input is an explicit hypothesis wherever needed.
 
 ## Transfer and free phases
 
@@ -55,7 +58,7 @@ $$
 1\le t(P,b,\lambda)\le\min(2,1/\alpha).
 $$
 
-The missing assertion on the ergodic route is equality at the upper endpoint for every such $P$ when $1/b$ is an algebraic integer. The theorem `rate_iff_ergodic` proves equivalence to the ergodic input above. [ProofGuide.md](ProofGuide.md) describes the weight used to obtain a bounded information increment.
+The missing assertion on the ergodic route is equality at the upper endpoint for every such $P$ in the parameter range of the remaining proposition. The theorem `rate_iff_ergodic` proves equivalence to the ergodic input above. [ProofGuide.md](ProofGuide.md) describes the weight used to obtain a bounded information increment.
 
 [exact_graph](ComplexWeierstrass/StationaryGraph.lean) gives exact dimension $1+(1-\alpha)t$ for the bilateral space graph under the same phase law and for all finite absolutely continuous time measures. More generally, [rectangle_rate](ComplexWeierstrass/Rectangles.lean) gives the exponential mass rate $\log b-t\log q$ for time radius $b^{-n}$ and height radius $(\lambda q)^n$, for each fixed $0<q<1$. These identities hold without the missing equality for $t$.
 
@@ -91,7 +94,7 @@ The formal proof for this class of bases now bypasses limiting magnification law
 
 [compact_section](ComplexWeierstrass/Slicing.lean) is a general slicing theorem for a complex-valued $\alpha$-Hölder function. Given a lower local dimension of at least $3-2\alpha$ for its graph measure, it constructs a compact set of times of Hausdorff and box dimension $1-\alpha$. Its image and space graph both have Hausdorff and box dimension $2-2\alpha$. The construction uses the same level for every exponent and all three sets.
 
-[theoremB_of_theoremA](ComplexWeierstrass/Slicing.lean) applies this theorem to the series starting at index one. There is no separate slicing assumption or external projection theorem. The remaining input is the graph estimate for bases with algebraic-integer reciprocal. See the [proof guide](ProofGuide.md) for the conditional measure and covering arguments.
+[theoremB_of_theoremA](ComplexWeierstrass/Slicing.lean) applies this theorem to the series starting at index one. There is no separate slicing assumption or external projection theorem. The remaining input is the restricted graph estimate above. See the [proof guide](ProofGuide.md) for the conditional measure and covering arguments.
 
 ## Reproduce the checks
 

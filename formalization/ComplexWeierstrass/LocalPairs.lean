@@ -39,50 +39,50 @@ theorem local_pairs {f g : ℝ → Plane} (mf : Measurable f) (mg : Measurable g
   exact (dist_triangle4 w (g x) (f x) y).trans
     (by linarith [mem_closedBall.mp hw,diff x hx.1,hx.2.1])
 
-theorem perturbation_size (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
-    (U : PhaseTorus) (n : ℕ) (z : group b)
-    (err : curvature (b*l)⁻¹ * b⁻¹^n ≤ 1) (x : ℝ) (hx : x ∈ Icc (0:ℝ) 1) :
+theorem perturbation_size (W : Perturbation b l) (hb : 1 < b) (hl : b⁻¹ < l) (_hl' : l < 1)
+    (U : PhaseTorus) (n : ℕ) (z : W.Ω)
+    (err : W.C * W.r^n ≤ 1) (x : ℝ) (hx : x ∈ Icc (0:ℝ) 1) :
     let q := (b*l)⁻¹
-    dist (planar b l (phaseShift^[n] (U+z.val)) x) (planar b l (phaseShift^[n] U) x) ≤
-      q^n * (speed q + 1) := by
+    dist (planar b l (phaseShift^[n] (U+W.act z)) x) (planar b l (phaseShift^[n] U) x) ≤
+      q^n * (W.D + 1) := by
   intro q
   have h₀ := (inv_lt_iff_one_lt_mul₀' (zero_lt_one.trans hb)).mp hl
   have hn := pow_pos (inv_pos.mpr (zero_lt_one.trans h₀)) n
-  let Z := vector b l U 0 z
-  have hh : ‖q^n • (x • Z)‖ ≤ q^n * speed q := by
+  let Z := W.Z U z
+  have hh : ‖q^n • (x • Z)‖ ≤ q^n * W.D := by
     rw [norm_smul,norm_smul,Real.norm_of_nonneg hn.le,Real.norm_of_nonneg hx.1]
     exact mul_le_mul_of_nonneg_left ((mul_le_of_le_one_left (norm_nonneg Z) hx.2).trans
-      (vector_bounds hb hl hl' U z 0 0).1) hn.le
-  rw [shift_delay (zero_lt_one.trans hb).ne',dist_eq_norm]
+      (W.bound U z)) hn.le
+  rw [dist_eq_norm]
   refine (norm_le_norm_sub_add _ (q^n • (x • Z))).trans ?_
-  exact (add_le_add ((delayed_error hb hl hl' U n z hx).trans
+  exact (add_le_add ((W.approx U n z hx).trans
     (mul_le_mul_of_nonneg_left err hn.le)) hh).trans_eq (by ring)
 
-def favoured (b l : ℝ) (U : PhaseTorus) (n : ℕ) (μ : Measure ℝ)
+def favoured (b l : ℝ) (W : Perturbation b l) (U : PhaseTorus) (n : ℕ) (μ : Measure ℝ)
     (y : Plane) (d r m u : ℝ) :=
-  {z : group b | u ≤ μ.real (localHits (planar b l (phaseShift^[n] U))
-    (planar b l (phaseShift^[n] (U+z.val))) y d r m)}
+  {z : W.Ω | u ≤ μ.real (localHits (planar b l (phaseShift^[n] U))
+    (planar b l (phaseShift^[n] (U+W.act z))) y d r m)}
 
-theorem coarse_fine (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
+theorem coarse_fine (W : Perturbation b l) (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
     (U : PhaseTorus) (n : ℕ) (y : Plane)
-    (err : curvature (b*l)⁻¹ * b⁻¹^n ≤ 1) (hr : 0 < r) (hm : 0 < m) (hu : 0 < u)
+    (err : W.C * W.r^n ≤ 1) (hr : 0 < r) (hm : 0 < m) (hu : 0 < u)
     (coarse : (Fibres.length.map (planar b l (phaseShift^[n] U))).real
-      (closedBall y (d+2*((b*l)⁻¹^n * (speed (b*l)⁻¹+1))+r)) ≤ M) :
-    (u^2*m) * (law b).real (favoured b l U n μ y d r m u) ≤
-      M * (∫ z : group b, (μ.prod μ).real
-        (nearPairs (planar b l (phaseShift^[n] (U+z.val))) (4*r)) ∂law b) := by
+      (closedBall y (d+2*((b*l)⁻¹^n * (W.D+1))+r)) ≤ M) :
+    (u^2*m) * (W.ω).real (favoured b l W U n μ y d r m u) ≤
+      M * (∫ z : W.Ω, (μ.prod μ).real
+        (nearPairs (planar b l (phaseShift^[n] (U+W.act z))) (4*r)) ∂W.ω) := by
   have hM := measureReal_nonneg.trans coarse
-  let F (z : group b) := (μ.prod μ).real (nearPairs (planar b l (phaseShift^[n] (U+z.val))) (4*r))
-  have hi : Integrable F (law b) := Integrable.of_bound
-    (nearPairs_measurable b l U n (4*r) μ).aestronglyMeasurable ((μ.prod μ).real univ)
+  let F (z : W.Ω) := (μ.prod μ).real (nearPairs (planar b l (phaseShift^[n] (U+W.act z))) (4*r))
+  have hi : Integrable F (W.ω) := Integrable.of_bound
+    (nearPairs_measurable b l W U n (4*r) μ).aestronglyMeasurable ((μ.prod μ).real univ)
       (ae_of_all _ fun z => by
         rw [Real.norm_of_nonneg measureReal_nonneg]
         exact measureReal_mono (subset_univ _))
-  have hs : favoured b l U n μ y d r m u ⊆ {z | u^2*m ≤ M*F z} := by
+  have hs : favoured b l W U n μ y d r m u ⊆ {z | u^2*m ≤ M*F z} := by
     intro z hz
     refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hu.le hz 2) hm.le).trans ?_
     exact (local_pairs (μ:=μ) (measurable_planar ..) (measurable_planar ..) hr hm
-      (perturbation_size hb hl hl' U n z err)).trans (mul_le_mul_of_nonneg_right coarse measureReal_nonneg)
+      (perturbation_size W hb hl hl' U n z err)).trans (mul_le_mul_of_nonneg_right coarse measureReal_nonneg)
   have h := mul_meas_ge_le_integral_of_nonneg (ae_of_all _ fun _ =>
     mul_nonneg hM measureReal_nonneg) (hi.const_mul M) (u^2*m)
   rw [integral_const_mul] at h
