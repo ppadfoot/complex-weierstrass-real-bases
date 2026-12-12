@@ -1,5 +1,5 @@
 # Count the Lean 4 proof sources in the repository language statistics.
-*.lean linguist-language=lean4 linguist-detectable
+*.lean linguist-language=Lean linguist-detectable
 # The manuscript, citation metadata and verification wrapper accompany the proof.
 *.tex -linguist-detectable
 *.bib -linguist-detectable
