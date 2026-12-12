@@ -421,6 +421,22 @@ If a second admissible step $\gamma'>\gamma$ exists, the fast argument proves th
 
 The single boundary estimate remains open in this Lean development. At $b\lambda |c|=1$, the negative-index majorant for the parameter derivative stops being summable and the positive-index majorant for the fast-conjugate slope has the same problem. Neither of the two strict arguments covers equality.
 
+## A finite approximation at equality
+
+Suppose $\rho=|c|\in(0,1)$ and $b\lambda\rho=1$. The [critical shear theorem](ComplexWeierstrass/BoundaryShear.lean) gives the following statement for every $\delta>0$. There are $d,D>0$ such that for every $\varepsilon>0$ and all sufficiently large $m$ one can choose a continuous parameter map $A:[1,2]^2\to H$ and a measurable set $G$ of phases of probability at least $1-\delta$ under **every** $H$-invariant law. For $V\in G$ there is $Z_V$ with $d\le\|Z_V\|\le D$ and, uniformly over $w\in[1,2]^2$ and $0\le x\le1$,
+
+$$
+\|F_{V+A(w)}(x)-F_V(x)-\lambda^m w_1 x Z_V\|\le\varepsilon \lambda^m.
+$$
+
+Here $H$ is the physical phase group. Neither ergodicity nor an entropy assumption is needed for this statement.
+
+1. For a unit direction $u$, put $a_j=\operatorname{Re}(c^j u)/\rho^j$. The linear part of the change for parameter $\rho^n u$ is $\rho^n x$ times $-(2\pi)^2\sum_{-n\le j<0} a_j e(V_j)$. [BoundaryEnds.lean](ComplexWeierstrass/BoundaryEnds.lean) bounds the errors after division by $\rho^n$ by two geometric sequences centred at $j=0$ and $j=-n$. [BoundaryApprox.lean](ComplexWeierstrass/BoundaryApprox.lean) sums them uniformly.
+2. Either $u=1$ or $u=i$ gives $\sum a_j^2\ge n/2$. [BoundaryBand.lean](ComplexWeierstrass/BoundaryBand.lean) adapts the normalized moment argument from the real project to bound both tails of the absolute normalized real drift, including a small interval about zero. Applying the upper bound also to the quarter rotation in [BoundarySize.lean](ComplexWeierstrass/BoundarySize.lean) controls both coordinates.
+3. [BoundaryScale.lean](ComplexWeierstrass/BoundaryScale.lean) chooses $n$ such that $\rho\lambda^m\le\rho^n\sqrt n\le\lambda^m$ and the uniform remainder is at most $\varepsilon\lambda^m$. Take $A(w)=T_c(\rho^n(w_1/2)u)$. The [normalized coefficient](ComplexWeierstrass/BoundaryNorm.lean) has both required bounds.
+
+The order of quantifiers matters. The theorem permits taking $m$ arbitrarily large after fixing $\varepsilon$. It does not assert an error exponentially small in $m$. Applying this result to a dimension estimate still requires a comparison of masses at nearby scales with this order of limits.
+
 ## What the other verified lemmas require
 
 | Code | Proven implication | Needed to apply it to the curve |

@@ -48,6 +48,8 @@ $$
 
 The [remaining proposition](ComplexWeierstrass/ResponseRange.lean) concerns $b>1$ with $1/b$ an algebraic integer and a unique admissible $\gamma$ in the sense above, satisfying $\gamma<1$. At $\alpha=1-\gamma$, write $\mu$ for the pushforward of normalized length on $[-R,R]$, $R>0$, by the unperturbed space graph with arbitrary phases. For $0\le t<\min(3-2\alpha,1/\alpha)$ one needs $\mu(B(z,r))\le r^t$ for almost every centre $z$ and all sufficiently small $r>0$. This estimate has yet to be verified. The [proof guide](ProofGuide.md#differentiation-in-the-transverse-parameter) explains the finite-scale argument and its boundary.
 
+At this boundary, [critical_shear](ComplexWeierstrass/BoundaryShear.lean) proves a uniform approximation by a nonzero linear shear on phases of arbitrarily high probability. Its error can be made arbitrarily small relative to the coarse height scale. The [proof guide](ProofGuide.md#a-finite-approximation-at-equality) gives the precise quantifiers and explains the outstanding mass comparison.
+
 ## Transfer and free phases
 
 [Physical.lean](ComplexWeierstrass/Physical.lean) proves a sufficient condition in terms of finite-scale translated Haar averages for a pair of bilateral increments. [Simultaneous.lean](ComplexWeierstrass/Simultaneous.lean) obtains these averages from a uniform decay statement in probability for simultaneous returns. These criteria are valid at every base.

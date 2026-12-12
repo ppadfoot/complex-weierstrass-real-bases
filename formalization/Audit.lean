@@ -281,6 +281,17 @@ run_cmd do
 #print axioms ComplexWeierstrass.Response.finite_per_base
 #print axioms ComplexWeierstrass.Response.both_outside_countable
 
+#print axioms ComplexWeierstrass.Boundary.linear_error
+#print axioms ComplexWeierstrass.Boundary.term_control
+#print axioms ComplexWeierstrass.Boundary.approximate
+#print axioms ComplexWeierstrass.Boundary.normalized_band
+#print axioms ComplexWeierstrass.Boundary.good_mass
+#print axioms ComplexWeierstrass.Boundary.direction
+#print axioms ComplexWeierstrass.Boundary.sigma_bounds
+#print axioms ComplexWeierstrass.Boundary.scale_selection
+#print axioms ComplexWeierstrass.Boundary.vector_bounds
+#print axioms ComplexWeierstrass.Boundary.critical_shear
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput

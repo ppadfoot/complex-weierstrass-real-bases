@@ -1,6 +1,15 @@
 import Takagi
 import ComplexWeierstrass.ActualPairs
 import ComplexWeierstrass.BallRestriction
+import ComplexWeierstrass.BoundaryApprox
+import ComplexWeierstrass.BoundaryBand
+import ComplexWeierstrass.BoundaryDirection
+import ComplexWeierstrass.BoundaryDrift
+import ComplexWeierstrass.BoundaryEnds
+import ComplexWeierstrass.BoundaryNorm
+import ComplexWeierstrass.BoundaryScale
+import ComplexWeierstrass.BoundaryShear
+import ComplexWeierstrass.BoundarySize
 import ComplexWeierstrass.Bounds
 import ComplexWeierstrass.Box
 import ComplexWeierstrass.BranchCount
