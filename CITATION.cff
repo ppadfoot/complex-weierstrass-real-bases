@@ -1,13 +1,14 @@
 cff-version: 1.2.0
-message: "Please cite the preprint using the preferred citation below."
+message: "Please cite the archived Zenodo preprint using the version DOI below."
 title: "Hausdorff dimensions of complex Weierstrass curves and their graphs for real bases"
 authors:
   - family-names: "Iuzhakov"
     given-names: "Timofei"
     email: "yuzhakovtimofei@gmail.com"
 version: "1.0.0"
+doi: "10.5281/zenodo.25134079"
 date-released: "2026-12-12"
-url: "https://github.com/ppadfoot/complex-weierstrass-real-bases"
+url: "https://doi.org/10.5281/zenodo.25134079"
 repository-code: "https://github.com/ppadfoot/complex-weierstrass-real-bases"
 keywords:
   - complex Weierstrass function
@@ -24,8 +25,11 @@ preferred-citation:
       email: "yuzhakovtimofei@gmail.com"
   title: "Hausdorff dimensions of complex Weierstrass curves and their graphs for real bases"
   version: "1.0.0"
+  doi: "10.5281/zenodo.25134079"
   year: 2026
   month: 12
   date-released: "2026-12-12"
-  url: "https://github.com/ppadfoot/complex-weierstrass-real-bases"
+  url: "https://doi.org/10.5281/zenodo.25134079"
+  publisher:
+    name: "Zenodo"
   notes: "Preprint, version 1.0.0."

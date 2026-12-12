@@ -4,7 +4,7 @@ Contact email: <yuzhakovtimofei@gmail.com>
 
 **Timofei Iuzhakov** · Manuscript version **1.0.0** · 12 December 2026
 
-[Read the paper (PDF)](iuzhakov-complex-weierstrass-real-bases.pdf) · [LaTeX source](iuzhakov-complex-weierstrass-real-bases.tex) · [Lean 4 proofs](formalization/ComplexWeierstrass/Main.lean) · [Proof guide](formalization/ProofGuide.md) · [BibTeX](CITATION.bib)
+[Zenodo preprint (DOI 10.5281/zenodo.25134079)](https://doi.org/10.5281/zenodo.25134079) · [Read the paper (PDF)](iuzhakov-complex-weierstrass-real-bases.pdf) · [LaTeX source](iuzhakov-complex-weierstrass-real-bases.tex) · [Lean 4 proofs](formalization/ComplexWeierstrass/Main.lean) · [Proof guide](formalization/ProofGuide.md) · [BibTeX](CITATION.bib)
 
 This paper determines the **Hausdorff dimension of the complex Weierstrass curve and its space graph** for every real base $b>1$, including non-integer bases. The series is
 
@@ -116,7 +116,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error iuzhakov-complex-weierstras
 
 ## How to cite this preprint
 
-Iuzhakov, Timofei (2026). *Hausdorff dimensions of complex Weierstrass curves and their graphs for real bases* (preprint, version 1.0.0). [GitHub](https://github.com/ppadfoot/complex-weierstrass-real-bases)
+Iuzhakov, Timofei (2026). *Hausdorff dimensions of complex Weierstrass curves and their graphs for real bases* (preprint, version 1.0.0). Zenodo. [DOI 10.5281/zenodo.25134079](https://doi.org/10.5281/zenodo.25134079)
 
 [Download BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
@@ -130,8 +130,9 @@ For LaTeX, paste this entry into your `.bib` file and cite the paper with `\cite
   year     = {2026},
   month    = dec,
   date     = {2026-12-12},
-  note     = {Preprint, version 1.0.0},
-  url      = {https://github.com/ppadfoot/complex-weierstrass-real-bases},
+  note     = {Zenodo preprint, version 1.0.0},
+  doi      = {10.5281/zenodo.25134079},
+  url      = {https://doi.org/10.5281/zenodo.25134079},
   keywords = {complex Weierstrass function, Hausdorff dimension, non-integer bases,
               prescribed phases, exact-dimensional measures}
 }
