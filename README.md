@@ -81,9 +81,11 @@ The manuscript is a single LaTeX source with an embedded bibliography. With a st
 latexmk -pdf -interaction=nonstopmode -halt-on-error iuzhakov-complex-weierstrass-real-bases.tex
 ```
 
-## Acknowledgement of assistance
+## Formal verification and manuscript preparation
 
-OpenAI's GPT models were used extensively to develop arguments, draft the text and check the proofs. The checks included separate model reviews and discussion of objections. The [Lean development](formalization/) verifies both main results, using a different proof for parts of the argument. Its scope is the stated theorems. Some intermediate constructions in the preprint are bypassed by direct comparisons of masses.
+The [Lean 4 formalization](formalization/ComplexWeierstrass/Main.lean) proves Theorems A and B for every real base $b>1$. The [proof guide](formalization/ProofGuide.md) explains how direct estimates at finite scales replace parts of the argument in the preprint. [Verification instructions](formalization/README.md#reproduce-the-checks)
+
+The author used GPT (OpenAI) and Claude (Anthropic) to test conjectures, derive and check formulas, draft arguments and develop the Lean formalization.
 
 ## How to cite this preprint
 

@@ -1511,8 +1511,21 @@ At $\alpha=1/4$ this gives $\hd E=\bd E=3/4$ and both image and graph dimensions
 \begin{remark}
 Even on compact sets of positive length, interior is a stronger requirement than the dimension assertions in Theorem~\ref{thm:main}. For any continuous $f:[0,1]\to\R^2$, choose a countable dense subset of the plane avoiding the at most countably many atoms of $f_*\ell_{[0,1]}$. Its preimage has length zero. The complement contains compact sets of length arbitrarily close to one, and their images have empty interior. This argument makes no assertion about the image of the entire interval.
 \end{remark}
-\section*{Acknowledgement of assistance}
-OpenAI's GPT models were used extensively to develop arguments, draft the text and check the proofs. The checks included separate model reviews and discussion of objections. This version has no accompanying formal proof.
+
+\section*{Formal verification and manuscript preparation}
+The accompanying Lean~4 formalization proves Theorems~\ref{thm:main} and~\ref{thm:section}
+for every real base $b>1$. The
+\href{https://github.com/ppadfoot/complex-weierstrass-real-bases/blob/12c6a001dfbdc9ae621de6e27cb41d954ff523d0/formalization/ComplexWeierstrass/Main.lean}{\underline{main declarations}}
+are \texttt{ComplexWeierstrass.theoremA} and \texttt{ComplexWeierstrass.theoremB}.
+The \href{https://github.com/ppadfoot/complex-weierstrass-real-bases/blob/12c6a001dfbdc9ae621de6e27cb41d954ff523d0/formalization/ProofGuide.md}{\underline{proof guide}}
+explains how direct estimates at finite scales replace parts of the argument above.
+To reproduce the checks with Lean~4.33.1 and the pinned version of mathlib,
+follow the \href{https://github.com/ppadfoot/complex-weierstrass-real-bases/blob/12c6a001dfbdc9ae621de6e27cb41d954ff523d0/formalization/README.md}{\underline{verification instructions}}
+and run \texttt{bash verify.sh} in the formalization directory.
+
+The author used GPT (OpenAI) and Claude (Anthropic) to test conjectures,
+derive and check formulas, draft arguments and develop the Lean~4
+formalization.
 
 \begin{thebibliography}{99}
 \bibitem{Baranski}
