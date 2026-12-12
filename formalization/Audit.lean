@@ -253,6 +253,34 @@ run_cmd do
 
 #print axioms ComplexWeierstrass.Response.power_error
 
+#print axioms ComplexWeierstrass.Response.sample_pairs
+#print axioms ComplexWeierstrass.Response.valueAt_zoom
+#print axioms ComplexWeierstrass.Response.approximation
+#print axioms ComplexWeierstrass.Response.compare_pairs
+#print axioms ComplexWeierstrass.Response.obstruction
+#print axioms ComplexWeierstrass.Response.caps_inside
+#print axioms ComplexWeierstrass.Response.large_caps
+#print axioms ComplexWeierstrass.Response.fine_mass
+#print axioms ComplexWeierstrass.Response.ready_mass
+#print axioms ComplexWeierstrass.Response.choose
+#print axioms ComplexWeierstrass.Response.favourable
+#print axioms ComplexWeierstrass.Response.enough
+#print axioms ComplexWeierstrass.Response.mass_step
+#print axioms ComplexWeierstrass.Response.exponent_step
+#print axioms ComplexWeierstrass.Response.graph_step
+#print axioms ComplexWeierstrass.Response.iterate_step
+#print axioms ComplexWeierstrass.Response.distinct_graph
+#print axioms ComplexWeierstrass.Response.nonresonant_graph
+#print axioms ComplexWeierstrass.Response.resonance
+#print axioms ComplexWeierstrass.Response.finite_exceptional
+#print axioms ComplexWeierstrass.Response.countable_exceptions
+#print axioms ComplexWeierstrass.Response.both_iff_single
+#print axioms ComplexWeierstrass.Response.theoremA_verified
+#print axioms ComplexWeierstrass.Response.theoremB_verified
+#print axioms ComplexWeierstrass.Response.statements_iff
+#print axioms ComplexWeierstrass.Response.finite_per_base
+#print axioms ComplexWeierstrass.Response.both_outside_countable
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput
@@ -262,3 +290,8 @@ run_cmd do
 #print ComplexWeierstrass.Transfer.ErgodicHeight
 
 #print ComplexWeierstrass.ReciprocalGraphInput
+
+#print ComplexWeierstrass.Response.SingleBoundary
+#print ComplexWeierstrass.Response.ResultA
+#print ComplexWeierstrass.Response.ResultB
+#print ComplexWeierstrass.Response.Verified

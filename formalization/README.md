@@ -1,6 +1,6 @@
 # Complex Weierstrass curves in Lean 4
 
-**Partial formalization of [the preprint](../iuzhakov-complex-weierstrass-real-bases.pdf).** Lean verifies the smooth and critical cases in full. Lean also verifies the entire slicing argument for Theorem B. **Both theorems are proved for all rational and quadratic bases, all transcendental bases and every $b>1$ for which $1/b$ is not an algebraic integer.** The rough graph estimate remains to be verified for some parameters at degrees three and above.
+**Partial formalization of [the preprint](../iuzhakov-complex-weierstrass-real-bases.pdf).** Lean verifies the smooth and critical cases in full. Lean also verifies the entire slicing argument for Theorem B. **Both theorems are proved for all rational and quadratic bases, all transcendental bases and every $b>1$ for which $1/b$ is not an algebraic integer.** For every real base the two theorems hold outside a finite list of possible exceptions. The union of the candidate pairs over all bases is countable. The outstanding proof concerns a single boundary value at certain algebraic bases of degree at least three.
 
 [Statements](ComplexWeierstrass/Statements.lean) · [Proof guide](ProofGuide.md) · [Audit](Audit.lean)
 
@@ -12,6 +12,8 @@ The series has arbitrary real base $b>1$ and arbitrary prescribed phases. We use
 
 | Range | Checked conclusion | Lean declaration |
 | --- | --- | --- |
+| Every $b>1$ | Both theorems outside a finite set of exponents for each base. The set of candidate pairs is countable. | [finite_per_base and both_outside_countable](ComplexWeierstrass/ResponseConclusion.lean) |
+| Two nonzero contracting conjugates of distinct moduli | Both theorems for all exponents in their stated ranges | [distinct_graph and theoremA_verified, theoremB_verified](ComplexWeierstrass/ResponseRange.lean) |
 | $\alpha>1$ | All six conclusions for $g=0$, with common dimension one | [smooth_dimensions](ComplexWeierstrass/Isolation.lean) |
 | $\alpha\ge 1$ | All three graph conclusions for every locally Lipschitz $g$ | [graph_endpoint_dimensions](ComplexWeierstrass/Targets.lean) |
 | $\alpha=1$ | All six conclusions for every locally Lipschitz $g$, with common dimension one | [critical_dimensions](ComplexWeierstrass/Critical.lean) |
@@ -30,15 +32,21 @@ Theorems in the last three rows allow every locally Lipschitz perturbation. An u
 
 ## The remaining estimate
 
-[both_iff_slow](ComplexWeierstrass/Quadratic.lean) proves the equivalence
+[ResponseConclusion.lean](ComplexWeierstrass/ResponseConclusion.lean) states Theorems A and B at a fixed pair as `ResultA b a` and `ResultB b a`. The declaration `statements_iff` checks that quantifying these over the original domain gives the original targets. The declaration `both_outside_countable` proves both results away from a **single countable set of pairs** with finite sections at every base. These are possible gaps in the Lean coverage. No failure of a dimension formula is asserted.
+
+A number $\gamma>0$ is an admissible step at $b$ if some $c$ with $|c|=b^{-\gamma}$ generates the same phase group as $b$. [ConjugateGroup.lean](ComplexWeierstrass/ConjugateGroup.lean) supplies such a step whenever $1/b$ is an algebraic integer. Every nonzero contracting algebraic conjugate gives an admissible step. Then the following tests apply.
+
+* For any admissible $\gamma$, both theorems hold unless $\alpha=1-n\gamma$ for a positive integer $n$ with $n\gamma<1$. This gives a finite list.
+* **Two different admissible steps imply both theorems at every parameter.** For the smaller step, the larger one handles its boundary by the fast conjugate argument.
+* With only one admissible step $\gamma<1$, the single parameter $\alpha=1-\gamma$ controls the full list by iteration of [graph_step](ComplexWeierstrass/ResponseDescent.lean).
+
+More precisely, [both_iff_single](ComplexWeierstrass/ResponseRange.lean) proves
 
 $$
-\text{TheoremA}\land\text{TheoremB}\quad\Longleftrightarrow\quad\text{SlowGraphInput}.
+\text{TheoremA}\land\text{TheoremB}\quad\Longleftrightarrow\quad\text{SingleBoundary}.
 $$
 
-The [remaining proposition](ComplexWeierstrass/Quadratic.lean) concerns the unperturbed space graph on each symmetric interval $[-R,R]$ of positive radius. Here $0<\alpha<1$, $b>1$, the reciprocal of $b$ is an algebraic integer and every nonzero contracting multiplier $c$ with the same phase group as $b$ satisfies $b^{1-\alpha}|c|\ge 1$. This includes the equality case. [ConjugateGroup.lean](ComplexWeierstrass/ConjugateGroup.lean) proves that a contracting conjugate exists and that every conjugate has the required group equality. Write $\mu$ for the pushforward of normalized length and $d=\min(3-2\alpha,1/\alpha)$. For every $0\le t<d$ one needs $\mu(B(z,r))\le r^t$ for almost every centre $z$ and all sufficiently small $r>0$. The input is an explicit hypothesis wherever needed.
-
-For the strict inequality $b^{1-\alpha}|c|>1$, the [transverse derivative](ComplexWeierstrass/ResponseIdentity.lean) recovers a curve of exponent $\beta=\alpha-\log_b|c|$. Lean verifies a [power remainder](ComplexWeierstrass/ResponsePower.lean), [separation inside a height ball](ComplexWeierstrass/ResponseSelection.lean) assuming the graph estimate at $\beta$, and a [collision bound](ComplexWeierstrass/ResponseGain.lean) under explicit distributional hypotheses. The [proof guide](ProofGuide.md#differentiation-in-the-transverse-parameter) explains what remains to obtain the estimate at $\alpha$.
+The [remaining proposition](ComplexWeierstrass/ResponseRange.lean) concerns $b>1$ with $1/b$ an algebraic integer and a unique admissible $\gamma$ in the sense above, satisfying $\gamma<1$. At $\alpha=1-\gamma$, write $\mu$ for the pushforward of normalized length on $[-R,R]$, $R>0$, by the unperturbed space graph with arbitrary phases. For $0\le t<\min(3-2\alpha,1/\alpha)$ one needs $\mu(B(z,r))\le r^t$ for almost every centre $z$ and all sufficiently small $r>0$. This estimate has yet to be verified. The [proof guide](ProofGuide.md#differentiation-in-the-transverse-parameter) explains the finite-scale argument and its boundary.
 
 ## Transfer and free phases
 

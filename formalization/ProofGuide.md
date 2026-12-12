@@ -347,7 +347,7 @@ and Haar invariance of the tail give the required diameter and lower second mome
 
 Choose $\max(b^{-1},d|c|)<r<1$. At $t=b^{-n}x$, the linear approximation for $e(b^j t)-1$ has error at most $C b^j b^{-n} r^{n-j}$. For $j\le n$ use the quadratic bound for small arguments and $b^{j-n}\le r^{n-j}$. For $j>n$ use the linear bound. Multiplication by the transverse difference gives a summable majorant with weight $(d/r)^j$ since $(d/r)|c|<1$. [ConjugateTaylor.lean](ComplexWeierstrass/ConjugateTaylor.lean) sums this bound and rescales by $\lambda^{-n}$. [FastConjugate.lean](ComplexWeierstrass/FastConjugate.lean) assembles the estimates and obtains the sharp graph bound.
 
-If $p=1$ and the primitive equation has degree $m$, the product of the other root moduli is at most $1/b$. If $d^{m-1}<b$, at least one of the corresponding $d|c|$ is strictly less than one. [DegreeBound.lean](ComplexWeierstrass/DegreeBound.lean) allows any nonzero integer annihilator giving this degree test. [Quadratic.lean](ComplexWeierstrass/Quadratic.lean) concludes both theorems at every quadratic base and explicitly at the golden ratio. The strict inequality cannot be relaxed in this summability argument. The remaining graph proposition covers the case where every available transverse multiplier satisfies $d|c|\ge1$.
+If $p=1$ and the primitive equation has degree $m$, the product of the other root moduli is at most $1/b$. If $d^{m-1}<b$, at least one of the corresponding $d|c|$ is strictly less than one. [DegreeBound.lean](ComplexWeierstrass/DegreeBound.lean) allows any nonzero integer annihilator giving this degree test. [Quadratic.lean](ComplexWeierstrass/Quadratic.lean) concludes both theorems at every quadratic base and explicitly at the golden ratio. The strict inequality cannot be relaxed in this summability argument. At this stage the residual graph proposition covers the case where every available transverse multiplier satisfies $d|c|\ge1$.
 
 ## Differentiation in the transverse parameter
 
@@ -385,7 +385,41 @@ $$
 
 For nearby columns use the ball bound. Otherwise one column of $D-D'$ has norm at least $g$. Integrating that parameter costs at most $4r/g$ and forces a strip restriction in the perpendicular direction. This also handles rank one. [gain_rates](ComplexWeierstrass/ResponseRates.lean) shows strict improvement over $t<2$ when the column bound has a positive power and the other two bounds have exponents sufficiently close to $t$ and one.
 
-These are intermediate results. Applying the estimate to a single sampling law of the actual translated curves still requires the simultaneous fine-scale mass tests and their comparison with the coarse balls. The boundary $b^{1-\alpha}|c|=1$ also needs a separate argument.
+### Two time samples and the actual curve
+
+[ResponseSamples.lean](ComplexWeierstrass/ResponseSamples.lean) proves the collision estimate for the following sampling rule. Draw $x$ with the selected law $\mu$, draw $u$ independently from uniform length on $[0,1]$, and retain a measurable subset of pairs $(x,u)$. The resulting measure is a subprobability. At fixed $x$, the required ball and strip bounds refer to the image of the retained $u$-section. This avoids disintegration over the derivative columns.
+
+Choose $m=kN$, $p=\lambda^m=e^{-HN}$, $w\in[1,2]^2$ and $z=x+b^{-m}u$. The normalized height is
+
+$$
+Y(x,u)=p^{-1} F_V(z)=p^{-1}F_V(x)+F_{S^m(V+h(x))}(u).
+$$
+
+The shift is $S$ and $h(x)$ is the physical phase translation. [ResponseZoom.lean](ComplexWeierstrass/ResponseZoom.lean) shows that the normalized translated height at $z$ differs from $Y(x,u)+D(x)w$ by at most $Cq^m$ for some $q<1$. This uses the power remainder and the modulus of both columns. At $Cq^m\le r/4$, a pair of translated points within distance $pr/2$ gives a [model collision](ComplexWeierstrass/ResponseCompare.lean) within distance $r$.
+
+On the other hand, suppose that for at least half the directions, at least half the retained mass (measured before renormalization) has a translated height ball of radius $pr/8$ with mass at least $m_f$. The unperturbed heights of the points are in a fixed enlargement of the chosen ball, and the translation is bounded by a constant times $p$. If the enlarged ball has mass at most $M$, the packing argument in [ResponseObstruction.lean](ComplexWeierstrass/ResponseObstruction.lean) and the collision estimate give
+
+$$
+m_f\le 8 M (B L+4r S_0/g).
+$$
+
+Here $S_0$ denotes the strip cap, $B$ the ball cap, and $L$ the column cap.
+
+### Simultaneous tests and the exponent contradiction
+
+Set $r=e^{-KN}$, $g=e^{-\delta N}$ and $L=e^{-eN}$, where $\delta,e$ are supplied by the separation lemma. Fix $0<\varepsilon<K$. The [ball and strip tests](ComplexWeierstrass/ResponseTypicalCaps.lean) give, at high product probability, $B=e^{-(Kt-\varepsilon)N}$ and $S_0=e^{-(K-\varepsilon)N}$. The strip set comes from one fixed member of the common exhaustion. The ball test restricts to good centres at radius $2r$, which controls all radius-$r$ balls meeting that set. [ResponseCaps.lean](ComplexWeierstrass/ResponseCaps.lean) transfers these tests to $Y(x,u)$ by translation.
+
+The [coarse and fine tests](ComplexWeierstrass/ResponseMass.lean) give $M=e^{-(Ht-\varepsilon)N}$ and $m_f=e^{-((H+K)t+\varepsilon)N}$. Each of the three joint tests has probability at least $1023/1024$ for large $N$. The fine test uses times in $[b^{-m},1]$ so translation back by $b^{-m}u$ stays in the unit interval. The [invariance identities](ComplexWeierstrass/ResponseDraw.lean) preserve these probabilities. [ResponseChoose.lean](ComplexWeierstrass/ResponseChoose.lean) chooses a phase with the tube property and a set of times of length at least $7/8$ satisfying the coarse test and passing the two other tests for at least $7/8$ of draws $(u,w)$. Intersecting with the good times for separation still leaves length at least $1/2$. Apply the tube lemma to this intersection, then [average over the selected law](ComplexWeierstrass/ResponseFavour.lean) to obtain the required good directions.
+
+[ResponseStep.lean](ComplexWeierstrass/ResponseStep.lean) now gives the displayed mass inequality. Choose $K>\delta/(2-t)$, then $3\varepsilon<\min(e,K(2-t)-\delta)$ and $\varepsilon<K$. Finally choose $k$ so large that $H=-k\log\lambda>\alpha\log b$ and $-k\log q>K$. Both terms on the right decay strictly faster than the left. [ResponseDescent.lean](ComplexWeierstrass/ResponseDescent.lean) rules out a drop for every ergodic law and uses the stationary transfer to obtain the sharp graph estimate at $\alpha$ for every phase.
+
+### Which parameters remain?
+
+With $\gamma=-\log|c|/\log b>0$ the step above increases $\alpha$ to $\alpha+\gamma$. If the sum exceeds one, the fast conjugate argument applies directly. [ResponseJump.lean](ComplexWeierstrass/ResponseJump.lean) iterates these two facts. The only possible obstruction is an exact hit $\alpha+n\gamma=1$, $n$ a positive integer. Its last step requires the sharp estimate at $1-\gamma$.
+
+If a second admissible step $\gamma'>\gamma$ exists, the fast argument proves the estimate at $1-\gamma$ using $\gamma'$. Hence two distinct steps suffice for all parameters. [ResponseRange.lean](ComplexWeierstrass/ResponseRange.lean) proves equivalence to the boundary estimate for bases with a unique step. For each fixed base there are finitely many positive integers $n<1/\gamma$. Only algebraic bases can remain, so the set of candidate pairs is countable. [ResponseConclusion.lean](ComplexWeierstrass/ResponseConclusion.lean) states both original conclusions off this set, including all prescribed phases and the compact slice.
+
+The single boundary estimate remains open in this Lean development. At $b\lambda |c|=1$, the negative-index majorant for the parameter derivative stops being summable and the positive-index majorant for the fast-conjugate slope has the same problem. Neither of the two strict arguments covers equality.
 
 ## What the other verified lemmas require
 
@@ -393,8 +427,8 @@ These are intermediate results. Applying the estimate to a single sampling law o
 | --- | --- | --- |
 | [Branches](ComplexWeierstrass/Branches.lean), [Dimension](ComplexWeierstrass/Dimension.lean), [Joint](ComplexWeierstrass/Joint.lean) | A labelled product similarity process has a conditional information identity. With a visible cell, the horizontal and conditional vertical rates add to the joint rate. | Construct the actual stationary magnifications, sampling law, branch dynamics and ergodic components. Identify their rates with the return exponents. |
 | [Slab](ComplexWeierstrass/Slab.lean), [Mixture](ComplexWeierstrass/Mixture.lean) | One restriction works in all directions at every base. The bound passes to dominated mixtures and controls the oriented frequency integral. | Construct the actual mixing law and establish absolute continuity of its components relative to the expanded height laws. |
-| [Gain](ComplexWeierstrass/Gain.lean) | Exponential decay of mean collisions on a retained mass implies strict entropy gain when the exponent times the retained mass exceeds the proposed rate. | Section 7(i) is verified by MomentGain. The proof for the past group bypasses the entropy upper bound. The polynomial and critical conjugate arguments are still needed. |
+| [Gain](ComplexWeierstrass/Gain.lean) | Exponential decay of mean collisions on a retained mass implies strict entropy gain when the exponent times the retained mass exceeds the proposed rate. | Section 7(i) is verified by MomentGain. The proof for the past group bypasses the entropy upper bound. The derivative argument replaces the polynomial route in the strict cases. The boundary case remains. |
 | [Escape](ComplexWeierstrass/Escape.lean) | Uniform small-ball escape for complex phase blocks under a flow-invariant law, by real projection and Haar averaging. | This independent estimate is optional for the critical image proof above. |
-| [Statements](ComplexWeierstrass/Statements.lean) | The image of the term-shifted series and its graph are specified. The rough graph input implies the graph law needed for slicing. | The compact slice is proved in Slicing.lean. It remains to supply the graph bound for the residual case in Quadratic.lean. |
+| [Statements](ComplexWeierstrass/Statements.lean) | The image of the term-shifted series and its graph are specified. The rough graph input implies the graph law needed for slicing. | The compact slice is proved in Slicing.lean. It remains to supply the single boundary graph estimate in ResponseRange.lean. |
 
 The axiom audit verifies proofs of the displayed implications under their hypotheses. It cannot remove a hypothesis. The final criteria are unconditional terms of types `ComplexWeierstrass.TheoremA` and `ComplexWeierstrass.TheoremB`.
