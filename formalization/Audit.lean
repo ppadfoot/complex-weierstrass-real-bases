@@ -1,0 +1,61 @@
+import ComplexWeierstrass
+import Lean.Util.CollectAxioms
+import Lean.Compiler.Old
+import Lean.Elab.Command
+
+/-! Audit transitive axiom dependencies of the new code and the ported modules. -/
+open Lean Elab Command in
+set_option maxHeartbeats 20000000 in
+run_cmd do
+  let env ← getEnv
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  let mut count : Nat := 0
+  let mut proofs : Nat := 0
+  let mut newCount : Nat := 0
+  let mut observed : Array Name := #[]
+  for (name, info) in env.constants.toList do
+    if !(`ComplexWeierstrass).isPrefixOf name && !(`Takagi).isPrefixOf name then continue
+    if info.isUnsafe then
+      -- The code generator emits a runtime companion for structural recursion.
+      -- The safe, kernel-checked parent is included in this same dependency audit.
+      match Compiler.isUnsafeRecName? name with
+      | some parent =>
+        if let some checked := env.find? parent then
+          unless checked.isUnsafe do continue
+      | none => pure ()
+      throwError "unsafe project declaration: {name}"
+    -- An opaque theorem can be exposed as an axiom-shaped public interface.
+    -- collectAxioms consults the dependency record exported from its checked proof.
+    count := count + 1
+    if info.isTheorem then proofs := proofs + 1
+    if (`ComplexWeierstrass).isPrefixOf name then newCount := newCount + 1
+    for ax in ← collectAxioms name do
+      unless allowed.contains ax do throwError "unexpected axiom {ax} in {name}"
+      unless observed.contains ax do observed := observed.push ax
+  if newCount == 0 || count == newCount then throwError "incomplete namespace coverage"
+  logInfo m!"Theorem declarations in scope: {proofs}."
+  logInfo m!"Checked {count} declarations ({newCount} in ComplexWeierstrass). Transitive axioms: {observed}."
+
+#print axioms ComplexWeierstrass.curve_eq_tsum
+#print axioms ComplexWeierstrass.upper_bounds
+#print axioms ComplexWeierstrass.graph_endpoint
+#print axioms ComplexWeierstrass.graph_lower
+#print axioms ComplexWeierstrass.conditional_dimension_sum
+#print axioms ComplexWeierstrass.slab_pair
+#print axioms ComplexWeierstrass.strict_gain
+#print axioms ComplexWeierstrass.critical_escape
+#print axioms ComplexWeierstrass.joint_dimension
+#print axioms ComplexWeierstrass.curve_covers
+#print axioms ComplexWeierstrass.local_upper
+#print axioms ComplexWeierstrass.curve_range
+#print axioms ComplexWeierstrass.projection_bounds
+#print axioms ComplexWeierstrass.graph_endpoint_dimensions
+#print axioms ComplexWeierstrass.critical_level_null
+#print axioms ComplexWeierstrass.smooth_dimensions
+#print axioms ComplexWeierstrass.theoremA_iff_two_inputs
+#print axioms ComplexWeierstrass.plus_graph_input
+
+#print ComplexWeierstrass.TheoremA
+#print ComplexWeierstrass.TheoremB
+#print ComplexWeierstrass.RoughGraphInput
+#print ComplexWeierstrass.CriticalImageInput

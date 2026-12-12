@@ -6,6 +6,8 @@ Contact email: <yuzhakovtimofei@gmail.com>
 
 [Read the paper (PDF)](iuzhakov-complex-weierstrass-real-bases.pdf) · [LaTeX source](iuzhakov-complex-weierstrass-real-bases.tex) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
+**Lean work in progress.** [Checked results and open goals](formalization/README.md) · [Proof guide](formalization/ProofGuide.md). The full smooth case and the critical graph are verified. The rough case, the critical image and Theorem B remain open in Lean.
+
 ## The complex Weierstrass series
 
 Let $b>1$ be real, let $\alpha>0$ and fix a sequence of phases $\theta_n$ modulo one. The amplitude factor is $\lambda=b^{-\alpha}$. Consider the uniformly convergent complex series
@@ -79,7 +81,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error iuzhakov-complex-weierstras
 
 ## Acknowledgement of assistance
 
-OpenAI's GPT models were used extensively to develop arguments, draft the text and check the proofs. The checks included separate model reviews and discussion of objections. This preprint has no accompanying Lean formalization.
+OpenAI's GPT models were used extensively to develop arguments, draft the text and check the proofs. The checks included separate model reviews and discussion of objections. The [Lean development](formalization/) on this branch verifies part of the preprint. The two main statements remain targets.
 
 ## How to cite this preprint
 
