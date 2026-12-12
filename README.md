@@ -6,7 +6,9 @@ Contact email: <yuzhakovtimofei@gmail.com>
 
 [Read the paper (PDF)](iuzhakov-complex-weierstrass-real-bases.pdf) · [LaTeX source](iuzhakov-complex-weierstrass-real-bases.tex) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
-**Lean work in progress.** [Checked results and open goal](formalization/README.md) · [Proof guide](formalization/ProofGuide.md). The [Lean proof](formalization/ComplexWeierstrass/ResponseConclusion.lean) covers **both theorems outside a countable set of candidate pairs** $(b,\alpha)$, with only finitely many candidate exponents at each real base. It covers [all rational and transcendental bases and every base whose reciprocal is not an algebraic integer](formalization/ComplexWeierstrass/Reciprocal.lean), [all quadratic bases](formalization/ComplexWeierstrass/Quadratic.lean), and [all bases with two contracting conjugates of distinct nonzero moduli](formalization/ComplexWeierstrass/ResponseRange.lean). The smooth range, the endpoint $\alpha=1$ and the slicing theorem are verified. The remaining proof concerns one boundary exponent per residual algebraic base. These are gaps in formal coverage, with no counterexample implied.
+**Both theorems are proved in Lean 4 for every real base $b>1$.** The [proof terms](formalization/ComplexWeierstrass/Main.lean) have the [original theorem statements](formalization/ComplexWeierstrass/Statements.lean) as their types. The [quarter-exponent counterexample](formalization/ComplexWeierstrass/Counterexample.lean) includes the empty-interior conclusion. The [proof guide](formalization/ProofGuide.md) describes the finite-scale arguments used in the formal proof, including the case $b^{1-\alpha}|c|=1$.
+
+[Verify the proofs](formalization/README.md#reproduce-the-checks) · [Lean sources](formalization/ComplexWeierstrass) · [Axiom audit](formalization/Audit.lean)
 
 ## The complex Weierstrass series
 
@@ -81,7 +83,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error iuzhakov-complex-weierstras
 
 ## Acknowledgement of assistance
 
-OpenAI's GPT models were used extensively to develop arguments, draft the text and check the proofs. The checks included separate model reviews and discussion of objections. The [Lean development](formalization/) on this branch verifies part of the preprint. Both main statements together are equivalent in Lean to the [single boundary estimate](formalization/ComplexWeierstrass/ResponseRange.lean) described in the proof guide.
+OpenAI's GPT models were used extensively to develop arguments, draft the text and check the proofs. The checks included separate model reviews and discussion of objections. The [Lean development](formalization/) verifies both main results, using a different proof for parts of the argument. Its scope is the stated theorems. Some intermediate constructions in the preprint are bypassed by direct comparisons of masses.
 
 ## How to cite this preprint
 

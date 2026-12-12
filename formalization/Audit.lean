@@ -292,6 +292,35 @@ run_cmd do
 #print axioms ComplexWeierstrass.Boundary.vector_bounds
 #print axioms ComplexWeierstrass.Boundary.critical_shear
 
+#print axioms ComplexWeierstrass.Boundary.frequency_of_rate
+#print axioms ComplexWeierstrass.Boundary.frequent_ratios
+#print axioms ComplexWeierstrass.Boundary.prefix_limit
+#print axioms ComplexWeierstrass.Boundary.window_estimate
+#print axioms ComplexWeierstrass.Boundary.relative_cell
+#print axioms ComplexWeierstrass.Boundary.time_tests
+#print axioms ComplexWeierstrass.Boundary.changed_mass
+#print axioms ComplexWeierstrass.Boundary.choice
+#print axioms ComplexWeierstrass.Boundary.frozen
+#print axioms ComplexWeierstrass.Boundary.condition
+#print axioms ComplexWeierstrass.Boundary.many_hits
+#print axioms ComplexWeierstrass.Boundary.obstruction
+#print axioms ComplexWeierstrass.Boundary.finite_step
+#print axioms ComplexWeierstrass.Boundary.inner_scales
+#print axioms ComplexWeierstrass.Boundary.gap_at_infinity
+#print axioms ComplexWeierstrass.Boundary.no_drop
+#print axioms ComplexWeierstrass.Boundary.sharp_exponent
+#print axioms ComplexWeierstrass.Boundary.graph
+#print axioms ComplexWeierstrass.Boundary.jump_boundary
+#print axioms ComplexWeierstrass.Boundary.single
+#print axioms ComplexWeierstrass.main_results
+#print axioms ComplexWeierstrass.theoremA
+#print axioms ComplexWeierstrass.theoremB
+#print axioms ComplexWeierstrass.quarter_counterexample
+
+-- Check that the proof terms have the original types with no extra inputs.
+example : ComplexWeierstrass.TheoremA := ComplexWeierstrass.theoremA
+example : ComplexWeierstrass.TheoremB := ComplexWeierstrass.theoremB
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput

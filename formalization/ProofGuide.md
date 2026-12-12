@@ -1,6 +1,6 @@
 # Proof guide and changes of argument
 
-These notes describe replacements for parts of the manuscript and give the exact scope of the Lean results. The notation $W_a$ suppresses $b$ and the phases. Write $e(t)=\exp(2\pi i t)$.
+The [main proof terms](ComplexWeierstrass/Main.lean) prove [Theorems A and B](ComplexWeierstrass/Statements.lean) in full. These notes describe replacements for parts of the manuscript. The [last step](#mass-ratios-at-equality) explains how two different scales resolve the equality case. The notation $W_a$ suppresses $b$ and the phases. Write $e(t)=\exp(2\pi i t)$.
 
 ## A direct proof in the differentiable range
 
@@ -121,7 +121,7 @@ The criterion in [ErgodicStationary.lean](ComplexWeierstrass/ErgodicStationary.l
 3. [StationaryReturns.lean](ComplexWeierstrass/StationaryReturns.lean) samples a time $x$ on $[0,1]$ and translates the phase by $h(x)$. The return length is bounded by the mass of a slightly larger ball under the height law on $[-1,2]$. Local measure comparison allows centres sampled from the original unit interval law. By invariance the resulting continuous cutoff test passes eventually under each stationary law. [Select.lean](ComplexWeierstrass/Select.lean) and [Selected.lean](ComplexWeierstrass/Selected.lean) extract finitely many block lengths. Every sufficiently late physical window passes at least one test on a fraction greater than $p$ of its times.
 4. [Progression.lean](ComplexWeierstrass/Progression.lean) and [Paths.lean](ComplexWeierstrass/Paths.lean) select a residue class. For block length $m$, good steps contribute $mtB$ and bad ones cost at most $8m$, where $B=-\log\lambda$. In a window of width $N$ the guaranteed score is at least $(p(tB+8)-8)N-(2p+1)m(tB+8)$. The normalized width tends to $B^{-1}-(\log b)^{-1}$. As $p$ approaches one this gives any exponent below $t(1-\alpha)$ for the extra cost beyond the time coordinate. [ChosenCount.lean](ComplexWeierstrass/ChosenCount.lean) uses one common initial radius for the finite choices. [StationaryTransfer.lean](ComplexWeierstrass/StationaryTransfer.lean) sums the bounds and applies differentiation on the good sets.
 
-The exponent $t$ in step 4 can approach the input height exponent. This proves the passage to the graph for every prescribed phase. In the residual parameter range described below, the lower bound concerns the ergodic height laws themselves.
+The exponent $t$ in step 4 can approach the input height exponent. This proves the passage to the graph for every prescribed phase. The arithmetic arguments below establish the required bounds.
 
 ## One restriction for every direction
 
@@ -150,7 +150,7 @@ These kernels increase to the component law when the good times exhaust almost a
 
 [BallRestriction.lean](ComplexWeierstrass/BallRestriction.lean) selects times with the chosen local mass bound at every dyadic level beyond $j$. Recentring and rounding the radius give a bound for arbitrary balls. [Rescale.lean](ComplexWeierstrass/Rescale.lean) intersects the ball and strip restrictions before applying the similarity. An expanding similarity only decreases preimage radii. [Mixture.lean](ComplexWeierstrass/Mixture.lean) integrates each subkernel against the mixing law. The constants are independent of the mixture parameter. [VerticalRate.lean](ComplexWeierstrass/VerticalRate.lean) compares these submeasures to their limit at typical centres. A common input lower exponent $d$ then yields $v\ge d$ wherever the local rate $v$ exists almost surely. With the strip estimate alone the bilateral input has lower exponent one at every phase.
 
-These results assume a mixing representation when applied to a limiting conditional measure. Establishing that representation from the magnifications in §§4–5 is a separate task.
+These results assume a mixing representation when applied to a limiting conditional measure. The formal proof avoids this representation by using finite samples on actual time intervals.
 
 ## The past group and all its conditional variances
 
@@ -413,13 +413,13 @@ The [coarse and fine tests](ComplexWeierstrass/ResponseMass.lean) give $M=e^{-(H
 
 [ResponseStep.lean](ComplexWeierstrass/ResponseStep.lean) now gives the displayed mass inequality. Choose $K>\delta/(2-t)$, then $3\varepsilon<\min(e,K(2-t)-\delta)$ and $\varepsilon<K$. Finally choose $k$ so large that $H=-k\log\lambda>\alpha\log b$ and $-k\log q>K$. Both terms on the right decay strictly faster than the left. [ResponseDescent.lean](ComplexWeierstrass/ResponseDescent.lean) rules out a drop for every ergodic law and uses the stationary transfer to obtain the sharp graph estimate at $\alpha$ for every phase.
 
-### Which parameters remain?
+### Iteration up to the boundary
 
 With $\gamma=-\log|c|/\log b>0$ the step above increases $\alpha$ to $\alpha+\gamma$. If the sum exceeds one, the fast conjugate argument applies directly. [ResponseJump.lean](ComplexWeierstrass/ResponseJump.lean) iterates these two facts. The only possible obstruction is an exact hit $\alpha+n\gamma=1$, $n$ a positive integer. Its last step requires the sharp estimate at $1-\gamma$.
 
 If a second admissible step $\gamma'>\gamma$ exists, the fast argument proves the estimate at $1-\gamma$ using $\gamma'$. Hence two distinct steps suffice for all parameters. [ResponseRange.lean](ComplexWeierstrass/ResponseRange.lean) proves equivalence to the boundary estimate for bases with a unique step. For each fixed base there are finitely many positive integers $n<1/\gamma$. Only algebraic bases can remain, so the set of candidate pairs is countable. [ResponseConclusion.lean](ComplexWeierstrass/ResponseConclusion.lean) states both original conclusions off this set, including all prescribed phases and the compact slice.
 
-The single boundary estimate remains open in this Lean development. At $b\lambda |c|=1$, the negative-index majorant for the parameter derivative stops being summable and the positive-index majorant for the fast-conjugate slope has the same problem. Neither of the two strict arguments covers equality.
+At $b\lambda |c|=1$, the negative-index majorant for the parameter derivative stops being summable and the positive-index majorant for the fast-conjugate slope has the same problem. Neither of the two strict arguments covers equality.
 
 ## A finite approximation at equality
 
@@ -435,16 +435,67 @@ Here $H$ is the physical phase group. Neither ergodicity nor an entropy assumpti
 2. Either $u=1$ or $u=i$ gives $\sum a_j^2\ge n/2$. [BoundaryBand.lean](ComplexWeierstrass/BoundaryBand.lean) adapts the normalized moment argument from the real project to bound both tails of the absolute normalized real drift, including a small interval about zero. Applying the upper bound also to the quarter rotation in [BoundarySize.lean](ComplexWeierstrass/BoundarySize.lean) controls both coordinates.
 3. [BoundaryScale.lean](ComplexWeierstrass/BoundaryScale.lean) chooses $n$ such that $\rho\lambda^m\le\rho^n\sqrt n\le\lambda^m$ and the uniform remainder is at most $\varepsilon\lambda^m$. Take $A(w)=T_c(\rho^n(w_1/2)u)$. The [normalized coefficient](ComplexWeierstrass/BoundaryNorm.lean) has both required bounds.
 
-The order of quantifiers matters. The theorem permits taking $m$ arbitrarily large after fixing $\varepsilon$. It does not assert an error exponentially small in $m$. Applying this result to a dimension estimate still requires a comparison of masses at nearby scales with this order of limits.
+The order of quantifiers matters. The theorem permits taking $m$ arbitrarily large after fixing $\varepsilon$. It does not assert an error exponentially small in $m$. We compare mass ratios over a block of fixed length while allowing the starting depth to grow without bound.
 
-## What the other verified lemmas require
+## Mass ratios at equality
 
-| Code | Proven implication | Needed to apply it to the curve |
-| --- | --- | --- |
-| [Branches](ComplexWeierstrass/Branches.lean), [Dimension](ComplexWeierstrass/Dimension.lean), [Joint](ComplexWeierstrass/Joint.lean) | A labelled product similarity process has a conditional information identity. With a visible cell, the horizontal and conditional vertical rates add to the joint rate. | Construct the actual stationary magnifications, sampling law, branch dynamics and ergodic components. Identify their rates with the return exponents. |
-| [Slab](ComplexWeierstrass/Slab.lean), [Mixture](ComplexWeierstrass/Mixture.lean) | One restriction works in all directions at every base. The bound passes to dominated mixtures and controls the oriented frequency integral. | Construct the actual mixing law and establish absolute continuity of its components relative to the expanded height laws. |
-| [Gain](ComplexWeierstrass/Gain.lean) | Exponential decay of mean collisions on a retained mass implies strict entropy gain when the exponent times the retained mass exceeds the proposed rate. | Section 7(i) is verified by MomentGain. The proof for the past group bypasses the entropy upper bound. The derivative argument replaces the polynomial route in the strict cases. The boundary case remains. |
-| [Escape](ComplexWeierstrass/Escape.lean) | Uniform small-ball escape for complex phase blocks under a flow-invariant law, by real projection and Haar averaging. | This independent estimate is optional for the critical image proof above. |
-| [Statements](ComplexWeierstrass/Statements.lean) | The image of the term-shifted series and its graph are specified. The rough graph input implies the graph law needed for slicing. | The compact slice is proved in Slicing.lean. It remains to supply the single boundary graph estimate in ResponseRange.lean. |
+[BoundaryContradiction.lean](ComplexWeierstrass/BoundaryContradiction.lean) uses two time indices. First fix a large $N$. It controls all exponents in the contradiction. Only then take $m$ arbitrarily large, with no upper bound in terms of $N$. Write $p=\lambda^m$. This choice permits the use of the shear approximation with a prescribed small error.
 
-The axiom audit verifies proofs of the displayed implications under their hypotheses. It cannot remove a hypothesis. The final criteria are unconditional terms of types `ComplexWeierstrass.TheoremA` and `ComplexWeierstrass.TheoremB`.
+Suppose a shift-ergodic, translation-invariant phase law has height exponent $t<\min(2,1/\alpha)$. Choose $A$ strictly between $-t\log\lambda$ and $\log b$, and write $h=\log b-A>0$. Choose a positive integer $k$ so that $K=-k\log\lambda$ satisfies $K(2-t)>\log b$. For a sufficiently small $\varepsilon>0$, set
+
+$$
+r=e^{-(K-\varepsilon)N},\qquad s=e^{-(Kt+\varepsilon)N},\qquad
+w=\frac{\varepsilon}{256(Kt+\varepsilon)}.
+$$
+
+The shear theorem, with discarded probability $w$, gives constants $d,D$ independent of $N$. Its approximation tolerance is $r/8$. Let $J$ bound the height change divided by $p$ on time intervals of length $b^{-m}$. Choose $R=J+1+2(2D+1)+1$ and $C=R+J+1+2(2D+1)$. Fix $i$ so that $C\lambda^i\le1$ and $L=\lambda^{-i}\ge2$.
+
+### A frequent ratio and an eventual time bound
+
+Write $\sigma_V$ for the image of unit interval length by the bilateral height $F_V$. At arbitrarily large $m$, a set of phase-time pairs of probability at least $32w$ satisfies $x\in[b^{-m},1]$ and
+
+$$
+\sigma_V(B(F_V(x),pr/8))\ \ge\ s\,\sigma_V(B(F_V(x),Cp)).
+$$
+
+Here and below the height balls in the ratio are closed. To prove this, take $q=\lambda^{kN}$ and put $a_j=-\log\sigma_V(B(F_V(x),q^j))$. The increments are nonnegative and $a_j/j\to KtN$ almost surely. Because $Kt<(Kt+\varepsilon)(1-128w)$, a fraction at least $128w$ of the first $n$ increments are at most $(Kt+\varepsilon)N$ for all large $n$. [BoundaryFrequency.lean](ComplexWeierstrass/BoundaryFrequency.lean) integrates this frequency to get arbitrarily large indices of probability at least $64w$. Take $m=i+kNj$ and use $\lambda^{kN}\le\lambda^i r/8$ for large $N$. [BoundaryRatio.lean](ComplexWeierstrass/BoundaryRatio.lean) includes the loss from trimming the left endpoint of the time interval.
+
+For the other test, let $\nu_V$ be the image of $(1+x^2)^{-1}\,dx$ on the whole line under $F_V$. For all sufficiently large $N$ and then all sufficiently large $j=m-i$, a set of phase-time pairs of probability at least $1-w$ satisfies
+
+$$
+\left|\{u:|u-x|\le2b^{-N},\ \|F_V(u)-F_V(x)\|\le Lp\}\right|
+\le 5e^2 e^{-hN}\nu_V(B(F_V(x),Lp)).
+$$
+
+[BoundaryTime.lean](ComplexWeierstrass/BoundaryTime.lean) telescopes the first $N$ information increments at depth $j$. For fixed $N$ their limit as $j\to\infty$ is a Birkhoff sum whose average tends to $-t\log\lambda<A$. [BoundaryWindow.lean](ComplexWeierstrass/BoundaryWindow.lean) compares the narrow and broad Cauchy weights. [BoundaryTests.lean](ComplexWeierstrass/BoundaryTests.lean) gives exactly the order of quantifiers needed to intersect this test with arbitrarily deep ratio levels.
+
+### A common cell and cancellation
+
+As in the strict case, sample $x,u$ from the unit interval and a direction $v$ from the parameter square. Test the ratio at $(V+A(v),x+b^{-m}u)$ and the ball and strip bounds at $(S^m(V+h_b(x)),u)$, where $h_b$ is the physical phase orbit and $A(v)$ denotes the translation from the shear theorem. The latter bounds have failure probability at most $w$ and are
+
+$$
+B=e^{-((K-\varepsilon)t-\varepsilon)N},\qquad S_0=e^{-(K-2\varepsilon)N}.
+$$
+
+[BoundaryDraw.lean](ComplexWeierstrass/BoundaryDraw.lean) preserves the ratio probability by translation invariance and the trimmed time condition. [BoundaryChoice.lean](ComplexWeierstrass/BoundaryChoice.lean) selects a phase with the shear bounds and a time set $U$ of length at least $w$ on which the time estimate holds and at least $2w$ of the draws pass both other tests.
+
+[BoundaryCell.lean](ComplexWeierstrass/BoundaryCell.lean) integrates in the centre $y$ with planar Lebesgue measure. For $T=U\cap F_V^{-1}B(y,p)$ one can choose $y$ with
+
+$$
+\nu_V(B(y,(L+1)p)) < Q |T|,\qquad
+Q=\frac{(L+1)^2\nu_V(\mathbb R^2)+1}{w}.
+$$
+
+Indeed the integrals of the two sides over all centres are $4(L+1)^2p^2\nu_V(\mathbb R^2)$ and $4p^2 Q|U|$. In particular $|T|>0$. Let $\mu$ be normalized length on $T$. Two times in $T$ whose columns $(xZ_V,0)$ fall in one ball of radius $db^{-N}$ differ by at most $2b^{-N}$. Their heights differ by at most $2p\le Lp$. The time test at one such point and the displayed inequality give the column mass bound $5e^2 Q e^{-hN}$ in [BoundaryCondition.lean](ComplexWeierstrass/BoundaryCondition.lean).
+
+Let $M=\sigma_V(B(y,Rp))>0$. The translated height differs by at most $(2D+1)p$ on the unit interval. The constants $R,C$ ensure that the coarse mass used in the translated ratio is at least $M$, and that the coarse mass in the pair inequality is at most $M$. [BoundaryHits.lean](ComplexWeierstrass/BoundaryHits.lean) yields at least $w$ of the directions with a fraction at least $w$ of successful samples, each having translated fine mass at least $sM$. The cost of freezing $x+b^{-m}u$ at $x$ in the column is absorbed by taking $2Db^{-m}\le r/8$. The [pair comparison](ComplexWeierstrass/BoundaryPairs.lean) cancels $M$ and [BoundaryStep.lean](ComplexWeierstrass/BoundaryStep.lean) gives
+
+$$
+w^3s\le B\,5e^2 Q e^{-hN}+\frac{4r}{d b^{-N}}S_0 .
+$$
+
+The two decay exponents on the right are $(K-\varepsilon)t-\varepsilon+h$ and $2K-3\varepsilon-\log b$. Both exceed $Kt+\varepsilon$ for the [chosen parameters](ComplexWeierstrass/BoundaryGap.lean). This contradicts the inequality for large $N$. [BoundaryGraph.lean](ComplexWeierstrass/BoundaryGraph.lean) gives the sharp graph bound at equality, even without uniqueness of the conjugate modulus. The [iteration and equivalence](ComplexWeierstrass/ResponseRange.lean) now give [both main theorems](ComplexWeierstrass/Main.lean).
+
+## Scope of verification
+
+The [audit](Audit.lean) checks the two proofs against their original types and inspects transitive axiom dependencies. [Counterexample.lean](ComplexWeierstrass/Counterexample.lean) also proves the two strict inequalities and empty interior for a common compact set. The formal proof does not verify each intermediate lemma of the manuscript. The limiting magnification constructions and some entropy arguments have been replaced by direct estimates. Auxiliary results on labelled processes, mixtures and entropy gain remain available with their stated hypotheses.

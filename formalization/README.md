@@ -1,8 +1,8 @@
 # Complex Weierstrass curves in Lean 4
 
-**Partial formalization of [the preprint](../iuzhakov-complex-weierstrass-real-bases.pdf).** Lean verifies the smooth and critical cases in full. Lean also verifies the entire slicing argument for Theorem B. **Both theorems are proved for all rational and quadratic bases, all transcendental bases and every $b>1$ for which $1/b$ is not an algebraic integer.** For every real base the two theorems hold outside a finite list of possible exceptions. The union of the candidate pairs over all bases is countable. The outstanding proof concerns a single boundary value at certain algebraic bases of degree at least three.
+**[Theorem A and Theorem B](ComplexWeierstrass/Main.lean) of [the preprint](../iuzhakov-complex-weierstrass-real-bases.pdf) are proved for all real bases $b>1$.** The proof terms `ComplexWeierstrass.theoremA` and `ComplexWeierstrass.theoremB` have exactly the types `ComplexWeierstrass.TheoremA` and `ComplexWeierstrass.TheoremB`. They require no additional mathematical hypotheses. [Counterexample.lean](ComplexWeierstrass/Counterexample.lean) specializes the compact-set theorem to $\alpha=1/4$ and proves both strict dimension inequalities and the empty-interior statement for one set.
 
-[Statements](ComplexWeierstrass/Statements.lean) · [Proof guide](ProofGuide.md) · [Audit](Audit.lean)
+[Statements](ComplexWeierstrass/Statements.lean) · [Proof guide](ProofGuide.md) · [Reproduction](#reproduce-the-checks) · [Audit](Audit.lean)
 
 ## What is checked
 
@@ -12,7 +12,9 @@ The series has arbitrary real base $b>1$ and arbitrary prescribed phases. We use
 
 | Range | Checked conclusion | Lean declaration |
 | --- | --- | --- |
-| Every $b>1$ | Both theorems outside a finite set of exponents for each base. The set of candidate pairs is countable. | [finite_per_base and both_outside_countable](ComplexWeierstrass/ResponseConclusion.lean) |
+| Every $b>1$ | Theorem A for all $\alpha>0$ and Theorem B for $0<\alpha<1/2$ | [main_results, theoremA, theoremB](ComplexWeierstrass/Main.lean) |
+| $\alpha=1/4$ | One compact counterexample for each base | [quarter_counterexample](ComplexWeierstrass/Counterexample.lean) |
+| $b^{1-\alpha}\lvert c\rvert=1$ with a contracting conjugate | Sharp stationary exponent and the sharp graph bound for all phases | [sharp_exponent and jump_boundary](ComplexWeierstrass/BoundaryGraph.lean) |
 | Two nonzero contracting conjugates of distinct moduli | Both theorems for all exponents in their stated ranges | [distinct_graph and theoremA_verified, theoremB_verified](ComplexWeierstrass/ResponseRange.lean) |
 | $\alpha>1$ | All six conclusions for $g=0$, with common dimension one | [smooth_dimensions](ComplexWeierstrass/Isolation.lean) |
 | $\alpha\ge 1$ | All three graph conclusions for every locally Lipschitz $g$ | [graph_endpoint_dimensions](ComplexWeierstrass/Targets.lean) |
@@ -28,27 +30,16 @@ The series has arbitrary real base $b>1$ and arbitrary prescribed phases. We use
 | $0<\alpha<1$ | Image lower bound $1$ and graph lower bound $2-\alpha$, including lower mass exponents | [projection_bounds](ComplexWeierstrass/Projection.lean), [graph_lower](ComplexWeierstrass/Bounds.lean) |
 | $0<\alpha<1$ | A graph lower mass exponent $s>1$ implies an image lower mass exponent $(s-1)/(1-\alpha)$ | [curve_range](ComplexWeierstrass/Range.lean) |
 
-Theorems in the last three rows allow every locally Lipschitz perturbation. An upper bound described as sharp refers to the exponent in the paper. Its matching lower bound is pending only in the reciprocal case below.
+The last three rows allow every locally Lipschitz perturbation. The arithmetic specializations in the table give shorter paths to some instances of the general results.
 
-## The remaining estimate
+## How the proof covers all bases
 
-[ResponseConclusion.lean](ComplexWeierstrass/ResponseConclusion.lean) states Theorems A and B at a fixed pair as `ResultA b a` and `ResultB b a`. The declaration `statements_iff` checks that quantifying these over the original domain gives the original targets. The declaration `both_outside_countable` proves both results away from a **single countable set of pairs** with finite sections at every base. These are possible gaps in the Lean coverage. No failure of a dimension formula is asserted.
+* [The transfer](ComplexWeierstrass/StationaryTransfer.lean) takes suitable lower bounds for stationary height laws to a graph bound for every prescribed phase sequence. The direct free-phase argument covers transcendental bases. [The past perturbation](ComplexWeierstrass/NonunitDimension.lean) handles algebraic bases whose reciprocal is not an algebraic integer.
+* If $1/b$ is an algebraic integer, [ConjugateGroup.lean](ComplexWeierstrass/ConjugateGroup.lean) supplies a contracting conjugate $c$ with the required phase group. Set $\gamma=-\log |c|/\log b>0$. When $\alpha+\gamma>1$ the [fast conjugate estimate](ComplexWeierstrass/FastConjugate.lean) applies. When $\alpha+\gamma<1$, the [differentiation argument](ComplexWeierstrass/ResponseDescent.lean) reduces the estimate to one at $\alpha+\gamma$. Iterating either reaches the fast case or meets equality.
+* At equality [critical_shear](ComplexWeierstrass/BoundaryShear.lean) gives a linear approximation with arbitrarily small relative error. The [two-scale comparison](ComplexWeierstrass/BoundaryStep.lean) uses a mass ratio on arbitrarily deep scales. [BoundaryContradiction.lean](ComplexWeierstrass/BoundaryContradiction.lean) excludes a dimension drop. [BoundaryGraph.lean](ComplexWeierstrass/BoundaryGraph.lean) proves `SingleBoundary` and [Main.lean](ComplexWeierstrass/Main.lean) applies the [proved equivalence](ComplexWeierstrass/ResponseRange.lean) to obtain the two original theorems.
+* The endpoint $\alpha=1$ and the smooth range use distinct arguments. [Slicing.lean](ComplexWeierstrass/Slicing.lean) derives Theorem B from Theorem A.
 
-A number $\gamma>0$ is an admissible step at $b$ if some $c$ with $|c|=b^{-\gamma}$ generates the same phase group as $b$. [ConjugateGroup.lean](ComplexWeierstrass/ConjugateGroup.lean) supplies such a step whenever $1/b$ is an algebraic integer. Every nonzero contracting algebraic conjugate gives an admissible step. Then the following tests apply.
-
-* For any admissible $\gamma$, both theorems hold unless $\alpha=1-n\gamma$ for a positive integer $n$ with $n\gamma<1$. This gives a finite list.
-* **Two different admissible steps imply both theorems at every parameter.** For the smaller step, the larger one handles its boundary by the fast conjugate argument.
-* With only one admissible step $\gamma<1$, the single parameter $\alpha=1-\gamma$ controls the full list by iteration of [graph_step](ComplexWeierstrass/ResponseDescent.lean).
-
-More precisely, [both_iff_single](ComplexWeierstrass/ResponseRange.lean) proves
-
-$$
-\text{TheoremA}\land\text{TheoremB}\quad\Longleftrightarrow\quad\text{SingleBoundary}.
-$$
-
-The [remaining proposition](ComplexWeierstrass/ResponseRange.lean) concerns $b>1$ with $1/b$ an algebraic integer and a unique admissible $\gamma$ in the sense above, satisfying $\gamma<1$. At $\alpha=1-\gamma$, write $\mu$ for the pushforward of normalized length on $[-R,R]$, $R>0$, by the unperturbed space graph with arbitrary phases. For $0\le t<\min(3-2\alpha,1/\alpha)$ one needs $\mu(B(z,r))\le r^t$ for almost every centre $z$ and all sufficiently small $r>0$. This estimate has yet to be verified. The [proof guide](ProofGuide.md#differentiation-in-the-transverse-parameter) explains the finite-scale argument and its boundary.
-
-At this boundary, [critical_shear](ComplexWeierstrass/BoundaryShear.lean) proves a uniform approximation by a nonzero linear shear on phases of arbitrarily high probability. Its error can be made arbitrarily small relative to the coarse height scale. The [proof guide](ProofGuide.md#a-finite-approximation-at-equality) gives the precise quantifiers and explains the outstanding mass comparison.
+The proof guide details which arguments differ from the paper. In particular, direct finite-scale estimates replace the use of limiting magnification laws in the main proof. The code also contains intermediate and alternative results, including the [countable reduction](ComplexWeierstrass/ResponseConclusion.lean) obtained before treating equality.
 
 ## Transfer and free phases
 
@@ -60,7 +51,7 @@ For transcendental bases the phase group is the full torus. [CirclePair.lean](Co
 
 [main_of_ergodic](ComplexWeierstrass/ErgodicStationary.lean) gives a sufficient input for both theorems. For each algebraic base and rough exponent, consider **only** shift-ergodic phase laws invariant under translation by the physical phase group. For almost every phase under each such law, the bilateral planar height measure on the unit interval must have lower exponent at least $\min(2,1/\alpha)$. No prescribed phase or graph estimate appears in this input.
 
-The transfer is checked, including the passage to ergodic components, measurability of the lower dimension test, compact selection of scales, and the graph bound for arbitrary phases. The planar lower estimate is still needed for the residual parameters specified above. The [proof guide](ProofGuide.md) describes the distinction between this route and the uniform coset test above.
+The transfer is checked, including the passage to ergodic components, measurability of the lower dimension test, compact selection of scales, and the graph bound for arbitrary phases. The [proof guide](ProofGuide.md) describes the distinction between this route and the uniform coset test above.
 
 ## Exact dimension for each ergodic phase law
 
@@ -70,15 +61,15 @@ $$
 1\le t(P,b,\lambda)\le\min(2,1/\alpha).
 $$
 
-The missing assertion on the ergodic route is equality at the upper endpoint for every such $P$ in the parameter range of the remaining proposition. The theorem `rate_iff_ergodic` proves equivalence to the ergodic input above. [ProofGuide.md](ProofGuide.md) describes the weight used to obtain a bounded information increment.
+The theorem `rate_iff_ergodic` relates equality at the upper endpoint for all such $P$ at algebraic bases to the ergodic input above. The proof uses the exponent calculation in the individual arithmetic branches. [ProofGuide.md](ProofGuide.md) describes the weight used to obtain a bounded information increment.
 
-[exact_graph](ComplexWeierstrass/StationaryGraph.lean) gives exact dimension $1+(1-\alpha)t$ for the bilateral space graph under the same phase law and for all finite absolutely continuous time measures. More generally, [rectangle_rate](ComplexWeierstrass/Rectangles.lean) gives the exponential mass rate $\log b-t\log q$ for time radius $b^{-n}$ and height radius $(\lambda q)^n$, for each fixed $0<q<1$. These identities hold without the missing equality for $t$.
+[exact_graph](ComplexWeierstrass/StationaryGraph.lean) gives exact dimension $1+(1-\alpha)t$ for the bilateral space graph under the same phase law and for all finite absolutely continuous time measures. More generally, [rectangle_rate](ComplexWeierstrass/Rectangles.lean) gives the exponential mass rate $\log b-t\log q$ for time radius $b^{-n}$ and height radius $(\lambda q)^n$, for each fixed $0<q<1$. These identities are proved before determining the value of $t$.
 
 ## All directions at once
 
 For every real $b>1$, $b^{-1}<\lambda<1$ and $0<t<1$, [common_strips](ComplexWeierstrass/CommonStrips.lean) gives increasing closed sets $E_j$ in phase and time. Each phase has a full-length union of time sections. For each $j$ the bound $B_j r^t$ holds on that section for **all** planar strips of half-width $0<r\le 1$. The direction can be chosen after the restriction. [StripMeasures.lean](ComplexWeierstrass/StripMeasures.lean) connects this estimate to the Fourier integral in an oriented frequency slab.
 
-[Mixture.lean](ComplexWeierstrass/Mixture.lean) proves simultaneous estimates on balls and strips for conditional mixtures of absolutely continuous components. [VerticalRate.lean](ComplexWeierstrass/VerticalRate.lean) proves the lower bound on the vertical rate in this setting. Both results specify the mixture hypotheses. Constructing that mixture for the limiting magnifications of the curve remains open in the formalization. The lower exponent one for the original bilateral height measure is unconditional.
+[Mixture.lean](ComplexWeierstrass/Mixture.lean) proves simultaneous estimates on balls and strips for conditional mixtures of absolutely continuous components. [VerticalRate.lean](ComplexWeierstrass/VerticalRate.lean) proves the lower bound on the vertical rate in this setting. Both results specify the mixture hypotheses. The formal proof of the main results bypasses the construction of that mixture for the limiting magnifications. The lower exponent one for the original bilateral height measure is unconditional.
 
 ## Algebraic bases with nonunit constant coefficient
 
@@ -106,7 +97,7 @@ The formal proof for this class of bases now bypasses limiting magnification law
 
 [compact_section](ComplexWeierstrass/Slicing.lean) is a general slicing theorem for a complex-valued $\alpha$-Hölder function. Given a lower local dimension of at least $3-2\alpha$ for its graph measure, it constructs a compact set of times of Hausdorff and box dimension $1-\alpha$. Its image and space graph both have Hausdorff and box dimension $2-2\alpha$. The construction uses the same level for every exponent and all three sets.
 
-[theoremB_of_theoremA](ComplexWeierstrass/Slicing.lean) applies this theorem to the series starting at index one. There is no separate slicing assumption or external projection theorem. The remaining input is the restricted graph estimate above. See the [proof guide](ProofGuide.md) for the conditional measure and covering arguments.
+[theoremB_of_theoremA](ComplexWeierstrass/Slicing.lean) applies this theorem to the series starting at index one. There is no separate slicing assumption or external projection theorem. See the [proof guide](ProofGuide.md) for the conditional measure and covering arguments.
 
 ## Reproduce the checks
 
@@ -119,7 +110,7 @@ bash verify.sh
 
 `lake exe cache get` downloads precompiled Mathlib dependencies and can be omitted if the cache is present. The toolchain is Lean 4.33.1. The [manifest](lake-manifest.json) pins Mathlib and the real Weierstrass project. The entry point [ComplexWeierstrass.lean](ComplexWeierstrass.lean) imports the project modules.
 
-The script scans proof sources for proof bypasses, runs Lake, and invokes Lean on the audit. The audit checks transitive axiom dependencies of declarations in the two project namespaces against `propext`, `Classical.choice` and `Quot.sound`. It prints selected dependencies, both targets, the graph and ergodic inputs, and the critical statement. It does not certify the existence of proofs of the targets.
+The script scans proof sources for proof bypasses, runs Lake, and invokes Lean on the audit. The audit checks transitive axiom dependencies of declarations in the two project namespaces against `propext`, `Classical.choice` and `Quot.sound`. It prints selected dependencies, both targets, the graph and ergodic inputs, and the critical statement. It also checks the types of the two unconditional proofs and prints their transitive axioms and those of the explicit counterexample. An error in any step produces a nonzero exit status.
 
 ## Source lineage
 
