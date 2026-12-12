@@ -129,6 +129,17 @@ run_cmd do
 #print axioms ComplexWeierstrass.Past.past_branching
 #print axioms ComplexWeierstrass.Past.derivative_moment
 
+#print axioms ComplexWeierstrass.Noise.gaussian_moment
+#print axioms ComplexWeierstrass.Shear.far_estimate
+#print axioms ComplexWeierstrass.Shear.rates
+#print axioms ComplexWeierstrass.Shear.disintegrate_collision
+#print axioms ComplexWeierstrass.Shear.averaged_rate
+#print axioms ComplexWeierstrass.Shear.retained
+#print axioms ComplexWeierstrass.Shear.cell_bound
+#print axioms ComplexWeierstrass.Shear.gain_of_mean
+#print axioms ComplexWeierstrass.Shear.gain
+#print axioms ComplexWeierstrass.Shear.past_gain
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput

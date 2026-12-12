@@ -62,7 +62,10 @@ $$
 \quad (u\in\mathbb R^2,\ R\ge1).
 $$
 
-The formal proof uses second moments and an inverse square kernel. The general [moment theorem](ComplexWeierstrass/NoiseMoment.lean) works on compact groups with the stated scale and translation properties. The remaining steps include applying this estimate to the actual magnification laws and handling bases with $|P_b(0)|=1$.
+The formal proof uses second moments and an inverse square kernel. The general [moment theorem](ComplexWeierstrass/NoiseMoment.lean) works on compact groups with the stated scale and translation properties.
+[Shear.past_gain](ComplexWeierstrass/MomentGain.lean) proves strict entropy gain for the resulting slopes. For a law $\sigma(dx)\kappa_x(dy)$ on the time line times the plane, assume positive lower dimension of $\sigma$ and lower dimension at least $0\le t<2$ of almost every $\kappa_x$. For Haar-almost every perturbation the entropy of every finite measurable partition into pieces of projected diameter at most $2^{-n}$ eventually exceeds $nt\log 2$ by a fixed positive multiple of $n$. The projected value is $y+xZ$, where $Z$ is the actual derivative vector in Section 8. This proof includes the restriction, Fourier, collision and entropy steps in Section 7(i).
+
+To conclude the dimension theorem one still needs to construct the magnification laws and prove the complementary upper entropy bound. The branch $|P_b(0)|=1$ requires other perturbations.
 
 ## Compact sections
 

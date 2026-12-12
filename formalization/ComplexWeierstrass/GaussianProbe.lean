@@ -20,7 +20,7 @@ theorem dot_smul (t : ℝ) (p v : Plane) : dot (t • p) v = dot p (t • v) := 
   simp [dot];ring
 
 variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
-  [SecondCountableTopology X] {μ : Measure X} [IsProbabilityMeasure μ] {Z : X → Plane}
+  [SecondCountableTopology X] {μ : Measure X} [IsFiniteMeasure μ] {Z : X → Plane}
 
 omit [TopologicalSpace X] [BorelSpace X] [SecondCountableTopology X] in
 theorem trivial_bound (μ : Measure X) [IsProbabilityMeasure μ] (Z : X → Plane) (v : Plane) :

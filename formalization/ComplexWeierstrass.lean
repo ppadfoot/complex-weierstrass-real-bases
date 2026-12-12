@@ -4,6 +4,7 @@ import ComplexWeierstrass.Bounds
 import ComplexWeierstrass.Box
 import ComplexWeierstrass.BranchCount
 import ComplexWeierstrass.Branches
+import ComplexWeierstrass.CellCollision
 import ComplexWeierstrass.ChosenCount
 import ComplexWeierstrass.CirclePair
 import ComplexWeierstrass.CommonStrips
@@ -22,6 +23,8 @@ import ComplexWeierstrass.ErgodicStationary
 import ComplexWeierstrass.Escape
 import ComplexWeierstrass.FreeAngles
 import ComplexWeierstrass.Gain
+import ComplexWeierstrass.GainRates
+import ComplexWeierstrass.GaussianMoment
 import ComplexWeierstrass.GaussianProbe
 import ComplexWeierstrass.IndependentSum
 import ComplexWeierstrass.Isolation
@@ -30,12 +33,16 @@ import ComplexWeierstrass.LiftDensity
 import ComplexWeierstrass.Local
 import ComplexWeierstrass.LocalFourier
 import ComplexWeierstrass.Mass
+import ComplexWeierstrass.MeanCollision
 import ComplexWeierstrass.Mixture
+import ComplexWeierstrass.MomentGain
 import ComplexWeierstrass.NoiseIteration
 import ComplexWeierstrass.NoiseMoment
 import ComplexWeierstrass.NoiseParameters
 import ComplexWeierstrass.NoiseTree
 import ComplexWeierstrass.NoiseVariance
+import ComplexWeierstrass.PairProbe
+import ComplexWeierstrass.PairSaving
 import ComplexWeierstrass.PastCosets
 import ComplexWeierstrass.PastDerivative
 import ComplexWeierstrass.PastFourier
@@ -50,9 +57,11 @@ import ComplexWeierstrass.Projection
 import ComplexWeierstrass.Range
 import ComplexWeierstrass.RelativeConcentration
 import ComplexWeierstrass.Rescale
+import ComplexWeierstrass.Retained
 import ComplexWeierstrass.ScalarScores
 import ComplexWeierstrass.Select
 import ComplexWeierstrass.Selected
+import ComplexWeierstrass.ShearLaw
 import ComplexWeierstrass.Simultaneous
 import ComplexWeierstrass.Slab
 import ComplexWeierstrass.SliceCover
@@ -71,6 +80,7 @@ import ComplexWeierstrass.ThinSlabs
 import ComplexWeierstrass.Transcendental
 import ComplexWeierstrass.TwoCoordinates
 import ComplexWeierstrass.TwoHalves
+import ComplexWeierstrass.UniformDensity
 import ComplexWeierstrass.UniformWindows
 import ComplexWeierstrass.VerticalRate
 import ComplexWeierstrass.Visits
