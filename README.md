@@ -2,96 +2,123 @@
 
 Contact email: <yuzhakovtimofei@gmail.com>
 
-**Timofei Iuzhakov** · Preprint v1.0.0 · 12 December 2026
+**Timofei Iuzhakov** · Manuscript version **1.0.0** · 12 December 2026
 
-[Read the paper (PDF)](iuzhakov-complex-weierstrass-real-bases.pdf) · [LaTeX source](iuzhakov-complex-weierstrass-real-bases.tex) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
+[Read the paper (PDF)](iuzhakov-complex-weierstrass-real-bases.pdf) · [LaTeX source](iuzhakov-complex-weierstrass-real-bases.tex) · [Lean 4 proofs](formalization/ComplexWeierstrass/Main.lean) · [Proof guide](formalization/ProofGuide.md) · [BibTeX](CITATION.bib)
 
-**Both theorems are proved in Lean 4 for every real base $b>1$.** The [proof terms](formalization/ComplexWeierstrass/Main.lean) have the [original theorem statements](formalization/ComplexWeierstrass/Statements.lean) as their types. The [quarter-exponent counterexample](formalization/ComplexWeierstrass/Counterexample.lean) includes the empty-interior conclusion. The [proof guide](formalization/ProofGuide.md) describes the finite-scale arguments used in the formal proof, including the case $b^{1-\alpha}|c|=1$.
-
-[Read the statements with explicit series](formalization/SeriesCheck.lean) · [Verify the proofs](formalization/README.md#reproduce-the-checks) · [Lean sources](formalization/ComplexWeierstrass) · [Axiom audit](formalization/Audit.lean)
-
-## The complex Weierstrass series
-
-Let $b>1$ be real, let $\alpha>0$ and fix a sequence of phases $\theta_n$ modulo one. The amplitude factor is $\lambda=b^{-\alpha}$. Consider the uniformly convergent complex series
+This paper determines the **Hausdorff dimension of the complex Weierstrass curve and its space graph** for every real base $b>1$, including non-integer bases. The series is
 
 $$
-W_\theta(x)=\sum_{n=0}^{\infty} b^{-\alpha n}\exp\bigl(2\pi i(b^n x+\theta_n)\bigr).
+W_\theta(x)=\sum_{n=0}^{\infty}\lambda^n\exp\bigl(2\pi i(b^n x+\theta_n)\bigr),
+\qquad \lambda=b^{-\alpha},\quad \alpha>0.
 $$
 
-The frequencies are the ordinary real powers $b^n$. The all-zero sequence gives the classical complex Weierstrass function. Its real part is the cosine series. The paper treats every prescribed sequence, including phases that change at every scale.
+The phases $\theta_n$ can be prescribed separately at every scale. Setting them all to zero gives the classical complex Weierstrass function. Its real part is the [Weierstrass cosine series](https://github.com/ppadfoot/weierstrass-real-bases).
 
-There are two different sets associated with an interval $I$. The **planar image** is the trace $W_\theta(I)$ in the complex plane. The **space graph** also records the time coordinate, so its points are $(x,\operatorname{Re}W_\theta(x),\operatorname{Im}W_\theta(x))$ in three-dimensional space.
+The **planar image** records the points traced by the curve. The **space graph** also records when each point is visited. For example, take $b=3/2$ and $\alpha=1/3$. On every interval of positive length the image has dimension $2$ and the graph has dimension $7/3$, for every choice of phases.
+
+[Theorem A](#theorem-a-image-and-graph-dimensions) gives both formulas. [Theorem B](#theorem-b-a-compact-counterexample) shows what can go wrong on a compact set of times of zero length. Both theorems are [formally verified in Lean 4](#lean-4-formalization).
 
 ## Theorem A. Image and graph dimensions
 
-For every real $b>1$, every $0<\alpha\leq 1$, every prescribed phase sequence and every interval $I$ of positive length, the Hausdorff dimensions are
+Let $E$ be a bounded Lebesgue measurable set of positive length. For $0<\alpha\leq 1$, let $f=W_\theta+g$, where $g$ is any locally Lipschitz complex-valued function. Write $G_E(f)$ for the set of pairs $(x,f(x))$ with $x$ in $E$. Identifying the complex plane with two real coordinates puts this graph in three-dimensional space.
+
+The Hausdorff and box dimensions of the **image** are
 
 $$
-\dim_H W_\theta(I)=\min\left\lbrace 2,\frac{1}{\alpha}\right\rbrace,
+\dim_H f(E)=\dim_B f(E)=\min\left\lbrace 2,\frac{1}{\alpha}\right\rbrace.
 $$
 
-$$
-\dim_H G_I(W_\theta)=\min\left\lbrace 3-2\alpha,\frac{1}{\alpha}\right\rbrace.
-$$
-
-On bounded intervals the box dimensions agree with these values. Sending normalized length to the image and the graph gives two **exact-dimensional measures** with the corresponding exponents. A measure has exact dimension $s$ if a ball of radius $r$ about almost every point has mass $r^{s+o(1)}$ as $r$ tends to zero.
-
-The result holds on bounded measurable sets of positive length and persists under addition of a locally Lipschitz complex function. For $\alpha>1$ the original series has image and graph dimensions one. [Theorem A, p. 1](iuzhakov-complex-weierstrass-real-bases.pdf#page=1) · [End of the proof, §§11–12](iuzhakov-complex-weierstrass-real-bases.pdf#page=24)
-
-| Base | Exponent | Planar image | Space graph |
-| --- | --- | --- | --- |
-| $3/2$ | $1/3$ | $2$ | $7/3$ |
-| Real root of $b^3=b+1$ | $1/2$ | $2$ | $2$ |
-| Golden ratio | $3/4$ | $4/3$ | $4/3$ |
-
-For $\alpha<1/2$ the image has dimension two while the graph has strictly larger dimension. Dimension two by itself does not imply positive area or nonempty interior.
-
-## Theorem B. A compact exceptional set of times
-
-[Lai, Lau and Zhang, Conjecture 6.1](https://arxiv.org/html/2603.05986v2#S6) concerns the zero-phase series starting at index one, denoted by $W^+$ in the paper. Its proposed dimension formulas agree with Theorem A on sets of positive length. For every $b>1$ and $0<\alpha<1/2$, a plane section of the graph gives a compact set of times $E$ in the unit interval with
+The corresponding dimensions of the **graph** are
 
 $$
-\dim_H E=\dim_B E=1-\alpha,
+\dim_H G_E(f)=\dim_B G_E(f)=\min\left\lbrace 3-2\alpha,\frac{1}{\alpha}\right\rbrace.
 $$
 
+The two measures obtained by mapping normalized length on $E$ to the image and the graph are exact dimensional with the same respective dimensions. For a measure of exact dimension $s$, a ball of radius $r$ about almost every point has mass $r^{s+o(1)}$ as $r$ tends to zero.
+
+At $\alpha=1/2$ both dimensions equal two. Below that threshold, the image has dimension two and the graph has strictly larger dimension. Above it, the two dimensions agree. For $\alpha>1$ and $g=0$, all four set dimensions and both measure dimensions equal one.
+
+[Theorem A, p. 1](iuzhakov-complex-weierstrass-real-bases.pdf#page=1) · [Completion of the proof, §§11–12](iuzhakov-complex-weierstrass-real-bases.pdf#page=24) · [Lean statements with explicit series](formalization/SeriesCheck.lean)
+
+## Theorem B. A compact counterexample
+
+Can one replace positive length by a prescribed Hausdorff dimension of the time set? [Lai, Lau and Zhang, Conjecture 6.1](https://arxiv.org/html/2603.05986v2#S6) proposes dimension formulas for arbitrary Borel sets for the zero-phase series starting at index one,
+
 $$
-\dim_H W^+(E)=\dim_B W^+(E)=\dim_H G_E(W^+)=\dim_B G_E(W^+)=2-2\alpha.
+W^+(x)=\sum_{n=1}^{\infty} b^{-\alpha n}\exp(2\pi i b^n x).
 $$
 
-At $\alpha=1/4$ the time set has dimension $3/4$. The proposed image and graph dimensions are $2$ and $9/4$, while the two actual dimensions are both $3/2$. This also rules out interior points in that image. The same compact set therefore contradicts all three parts of the conjecture as stated for arbitrary Borel sets. [Theorem B, p. 2](iuzhakov-complex-weierstrass-real-bases.pdf#page=2) · [Proof by slicing, §13](iuzhakov-complex-weierstrass-real-bases.pdf#page=27)
+For every $b>1$ and $0<\alpha<1/2$, Theorem B gives a compact set $E$ in the unit interval with
 
-## Earlier work and the proof
+$$
+\dim_H E=\dim_B E=1-\alpha.
+$$
 
-[Ren and Shen, Corollary 1.1](https://arxiv.org/abs/2404.06778) gives the graph formula for the zero-phase complex exponential at integer bases in the range $0<\alpha<1$. Proposition 13.1 derives an image estimate from a graph measure estimate. The new argument treats non-integer bases and prescribed phases as well. [Background, §1.2](iuzhakov-complex-weierstrass-real-bases.pdf#page=2)
+On this same set, the image and graph have a common Hausdorff dimension
 
-**The main difficulty.** Projecting the complex series onto any line gives a cosine series. The direction that needs to be controlled can depend on the pair of points being compared. The proof finds a single restriction of the time measure with concentration bounds in all directions at once. These bounds survive magnification and control a moving strip in the Fourier integral. [Transfer, §3](iuzhakov-complex-weierstrass-real-bases.pdf#page=5) · [Conditional measures, §5](iuzhakov-complex-weierstrass-real-bases.pdf#page=10) · [Strip estimate (7.4), p. 15](iuzhakov-complex-weierstrass-real-bases.pdf#page=15)
+$$
+\dim_H W^+(E)=\dim_H G_E(W^+)=2-2\alpha.
+$$
 
-**The arithmetic of the base.** One can vary past phases while fixing future phases for transcendental bases and one class of algebraic bases. In the remaining class a contracting algebraic conjugate supplies the variation. Taylor coefficients give additional graph coordinates. At the critical rate a weighted Gaussian limit forces the time coordinate in the magnifications to concentrate at a point. [Past phases, §8](iuzhakov-complex-weierstrass-real-bases.pdf#page=16) · [Contracting conjugates, §9](iuzhakov-complex-weierstrass-real-bases.pdf#page=19) · [Critical rate, §10](iuzhakov-complex-weierstrass-real-bases.pdf#page=23)
+Their box dimensions have the same value. The construction takes a plane section of the graph on which the height determines the time by a Lipschitz map.
 
-## Companion papers
+**At $\alpha=1/4$**, the time set has dimension $3/4$. The same compact set contradicts all three parts of the conjecture.
+
+| Property | Conjecture 6.1 | Theorem B |
+| --- | ---: | ---: |
+| Image dimension | 2 | 3/2 |
+| Graph dimension | 9/4 | 3/2 |
+| Interior of the image | Nonempty | Empty |
+
+The image has empty interior because its Hausdorff dimension is less than two. The question of interior for the image of a whole interval is separate.
+
+[Theorem B, p. 2](iuzhakov-complex-weierstrass-real-bases.pdf#page=2) · [Slicing argument, §13](iuzhakov-complex-weierstrass-real-bases.pdf#page=27) · [Lean proof of the counterexample](formalization/ComplexWeierstrass/Counterexample.lean)
+
+## From the cosine series to the complex curve
+
+[Ren and Shen, Corollary 1.1](https://arxiv.org/abs/2404.06778) gives the graph formula for the zero-phase complex exponential at integer bases in the range $0<\alpha<1$. Theorem A also treats non-integer bases and arbitrary prescribed phases. [Background, §1.2](iuzhakov-complex-weierstrass-real-bases.pdf#page=2)
+
+**Why the scalar argument needs an extra step.** Every projection of the complex curve onto a line is a cosine series with shifted phases. In the planar proof the required direction can depend on the pair of points being compared. The argument selects one large set of times on which the concentration estimates hold in every direction at once. This allows the direction to be chosen after the restriction. [Common strip bounds in Lean](formalization/ComplexWeierstrass/CommonStrips.lean) · [Estimate (7.4), p. 15](iuzhakov-complex-weierstrass-real-bases.pdf#page=15)
+
+**How the proof handles the base.** For transcendental bases the phases can vary independently under the invariant measure. For algebraic bases the proof uses either a change of past phases that leaves the future fixed or a contracting algebraic conjugate. In the critical case the Lean proof compares masses at two scales and rules out a drop in dimension. [Past phases, §8](iuzhakov-complex-weierstrass-real-bases.pdf#page=16) · [Contracting conjugates, §9](iuzhakov-complex-weierstrass-real-bases.pdf#page=19) · [Critical case in Lean](formalization/ProofGuide.md#mass-ratios-at-equality)
+
+**Companion papers**
 
 - [Hausdorff dimension of Weierstrass cosine graphs for real bases](https://github.com/ppadfoot/weierstrass-real-bases) · [Zenodo](https://doi.org/10.5281/zenodo.24395193)
 - [Hausdorff dimension of Takagi graphs for real bases](https://github.com/ppadfoot/takagi-real-bases) · [Zenodo](https://doi.org/10.5281/zenodo.24990650)
 
-## Reproducing the PDF
+## Lean 4 formalization
 
-The manuscript is a single LaTeX source with an embedded bibliography. With a standard TeX Live installation, run the following command from the repository root.
+The [main declarations](formalization/ComplexWeierstrass/Main.lean) are `ComplexWeierstrass.theoremA` and `ComplexWeierstrass.theoremB`. They prove the [original statements](formalization/ComplexWeierstrass/Statements.lean) without additional hypotheses. [SeriesCheck.lean](formalization/SeriesCheck.lean) checks both results directly against the two exponential series above.
+
+To reproduce the checks, start in the repository root with Git and elan installed. The project pins Lean 4.33.1 and its dependencies.
+
+```sh
+cd formalization
+lake exe cache get
+bash verify.sh
+```
+
+The [audit](formalization/Audit.lean) checks 2,047 declarations. Both main theorems and the counterexample depend only on `propext`, `Classical.choice` and `Quot.sound`. The [proof guide](formalization/ProofGuide.md) explains how direct estimates at finite scales replace parts of the manuscript's argument. [Verification instructions](formalization/README.md#reproduce-the-checks)
+
+## Manuscript preparation
+
+The author used GPT (OpenAI) and Claude (Anthropic) to test conjectures, derive and check formulas, draft arguments and develop the Lean formalization.
+
+To rebuild the PDF, run the following command from the repository root with TeX Live installed.
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error iuzhakov-complex-weierstrass-real-bases.tex
 ```
 
-## Formal verification and manuscript preparation
-
-The [Lean 4 formalization](formalization/ComplexWeierstrass/Main.lean) proves Theorems A and B for every real base $b>1$. The [proof guide](formalization/ProofGuide.md) explains how direct estimates at finite scales replace parts of the argument in the preprint. [Verification instructions](formalization/README.md#reproduce-the-checks)
-
-The author used GPT (OpenAI) and Claude (Anthropic) to test conjectures, derive and check formulas, draft arguments and develop the Lean formalization.
-
 ## How to cite this preprint
 
-Iuzhakov, Timofei (2026). *Hausdorff dimensions of complex Weierstrass curves and their graphs for real bases*. Preprint, version 1.0.0. [GitHub](https://github.com/ppadfoot/complex-weierstrass-real-bases)
+Iuzhakov, Timofei (2026). *Hausdorff dimensions of complex Weierstrass curves and their graphs for real bases* (preprint, version 1.0.0). [GitHub](https://github.com/ppadfoot/complex-weierstrass-real-bases)
 
 [Download BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
+
+For LaTeX, paste this entry into your `.bib` file and cite the paper with `\cite{iuzhakov2026complexweierstrass}`.
 
 ```bibtex
 @unpublished{iuzhakov2026complexweierstrass,

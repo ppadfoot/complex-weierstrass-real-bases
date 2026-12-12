@@ -78,7 +78,7 @@ Suppose the primitive equation of $b$ has $p=|P_b(0)|\ge 2$. The [projected_cova
 The [proof guide](ProofGuide.md) describes the Haar averaging and the nontrivial squared character. [derivative_moment](ComplexWeierstrass/PastMoment.lean) proves the Fourier moment in Section 8 for this derivative law $\nu$. For every $\rho>0$ there is an integer $p\ge 2$ and a constant $C$ such that
 
 $$
-\int_{u+[-R,R]^2}|\widehat\nu(\xi)|^p\,d\xi\le C R^\rho
+\int_{u+[-R,R]^2}|\widehat\nu(\xi)|^p d\xi\le C R^\rho
 \quad (u\in\mathbb R^2,\ R\ge1).
 $$
 

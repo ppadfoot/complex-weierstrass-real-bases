@@ -17,7 +17,7 @@ $$
 [diff_expansion](ComplexWeierstrass/Difference.lean) gives
 
 $$
-D_n(x)=\sum_{j\ge0} c_{n,j}\, e((b^j-b^n)x),
+D_n(x)=\sum_{j\ge0} c_{n,j} e((b^j-b^n)x),
 \qquad c_{n,j}=b^{n-j}e(\theta_j)(e(b^j h_n)-1)^2 .
 $$
 
@@ -44,25 +44,25 @@ For $0<a<1$, the projection bound below implies that the image measure of $W_a$ 
 For $\alpha=1$ we use one coordinate of the curve. Write $\tau=2\pi$ and
 
 $$
-A_n(x)=-\tau^2\sum_{j<n}\cos(\tau(b^jx+\theta_j)).
+A_n(x)=-\tau^2\sum_{j=0}^{n-1}\cos(\tau(b^jx+\theta_j)).
 $$
 
 [Visits.lean](ComplexWeierstrass/Visits.lean) proves that for each $D$ and each $\delta>0$ there is an integer $M>0$ such that, for almost every $x$ on a unit interval, at most $\delta nM$ of the first $nM$ slopes satisfy $|A_i(x)|\le D$ once $n$ is large. Within a block of length $L$, choose one hit as the reference if there is any. Other hits differ from it by at most $2D$. A continuous majorant takes the maximum over the $L$ possible references and tapers to zero at distance $2D+1$. The scalar Haar occupation theorem bounds its average uniformly in the initial phases. The window comparison for the ratio $b^L$ transfers this bound to physical phases. Discarding an initial fraction of the blocks costs at most their total length. This argument allows the incoming slope to depend on the entire previous path.
 
-[Slope.lean](ComplexWeierstrass/Slope.lean) uses the mean value theorem for the sine terms and a geometric tail estimate. For $|y-x|\le b^{-i}$, the error in replacing $-\tau\operatorname{Im}(W(y)-W(x))$ by $(y-x)A_i(x)$ is at most $C_b b^{-i}$. On one compact interval the perturbation adds at most a constant times $b^{-i}$. Thus when $|A_i(x)|>D$ for a sufficiently large fixed $D$, preimages of a common ball of radius at most $b^{-i}$ in that interval within distance $b^{-i}$ of $x$ lie within distance $b^{-i-1}/2$ of it.
+[Slope.lean](ComplexWeierstrass/Slope.lean) uses the mean value theorem for the sine terms and a geometric tail estimate. For $|y-x|\le b^{-i}$, the error in replacing $-\tau\mathrm{Im}(W(y)-W(x))$ by $(y-x)A_i(x)$ is at most $C_b b^{-i}$. On one compact interval the perturbation adds at most a constant times $b^{-i}$. Thus when $|A_i(x)|>D$ for a sufficiently large fixed $D$, preimages of a common ball of radius at most $b^{-i}$ in that interval within distance $b^{-i}$ of $x$ lie within distance $b^{-i-1}/2$ of it.
 
 [Critical.lean](ComplexWeierstrass/Critical.lean) restricts to sets with a common starting index for the occupation bound. A tree of intervals at radii $b^{-i}$ requires at most $\lceil b\rceil$ children at each bad step and one at each good step. The preimage length at depth $J=nM$ is at most $\lceil b\rceil^{\lfloor\delta J\rfloor}b^{-J}$. Every exponent below one follows by taking $\delta$ small and interpolating between consecutive sampled radii. Differentiation compares the restricted measures with the total measure. Countably many unit intervals suffice for every bounded time set.
 
 ## From the space graph to the planar image
 
-[Range.lean](ComplexWeierstrass/Range.lean) uses a continuous thickening of time. Let $f$ be the curve with its perturbation, $\mu$ the restriction of length to $E$, and $\nu=f_*\mu$. Let $J$ be a larger bounded interval containing all points within distance one of $E$. Use $\sigma=f_*(\ell|_J)$ with unnormalized length $\ell$.
+[Range.lean](ComplexWeierstrass/Range.lean) uses a continuous thickening of time. Let $f$ be the curve with its perturbation, $\mu$ the restriction of length to $E$, and $\nu=f_{\ast}\mu$. Let $J$ be a larger bounded interval containing all points within distance one of $E$. Use $\sigma=f_{\ast}(\ell\vert_J)$ with unnormalized length $\ell$.
 
-Suppose the graph has lower local exponent at least $s>1$. Restrict the times to a set $G$ on which all sufficiently small graph balls about the sampled centres have mass bounded by $r^u$, with $1<u<s$. A countable union of such restrictions has full measure. Write $\tau=f_*(\mu|_G)$.
+Suppose the graph has lower local exponent at least $s>1$. Restrict the times to a set $G$ on which all sufficiently small graph balls about the sampled centres have mass bounded by $r^u$, with $1<u<s$. A countable union of such restrictions has full measure. Write $\tau=f_{\ast}(\mu\vert_G)$.
 
 For $f(x)\in B(y,r)$, integrate over $z$ with $|z-x|<r$. All these $z$ satisfy $f(z)\in B(y,Cr^a)$. For a fixed $z$ with a witness, the contributing points over $G$ are all in a graph ball of radius $2r$ about one of them. Fubini gives
 
 $$
-2r\,\tau(B(y,r))\le(2r)^u\,\sigma(B(y,Cr^a)).
+2r \tau(B(y,r))\le(2r)^u \sigma(B(y,Cr^a)).
 $$
 
 [local_compare](ComplexWeierstrass/Comparison.lean) is a consequence of differentiation of finite measures. It bounds $\nu(B(y,r))$ by a centre-dependent constant times $\tau(B(y,2r))$ for $\tau$-almost every $y$ at small radii. It also bounds $\sigma$ by $\nu$ in the same sense at $\nu$-typical centres. Since $\tau\ll\nu$, both comparisons apply on the restriction.
@@ -75,7 +75,7 @@ At state $V$ let $L_V(r)$ be the length of times in $[-1,1]$ for which both the 
 
 $$
 4L_V(C\lambda^q)\le e^{-f(V)},\qquad
-\int f(\omega+z)\,dH_b(z)\ge qu\log(1/\lambda)
+\int f(\omega+z) dH_b(z)\ge qu\log(1/\lambda)
 $$
 
 for every translate $\omega$ of the phase group with Haar probability $H_b$. [Simultaneous.lean](ComplexWeierstrass/Simultaneous.lean) constructs such a test from a uniform probability bound at a slightly larger exponent. A continuous majorant of the return indicator tapers to zero at twice the aperture. The negative logarithm is truncated from above to control its mean.
@@ -91,7 +91,7 @@ Fix a nonzero time offset $w$ and select $m+1$ harmonics of magnitude at least $
 For a regular pair, write its sum as $e(x)(a+b'e(y))$, with the rest of the increment equal to $D$. A return of radius $r$ constrains $|a+b'e(y)|^2$ to within $2r(|D|+r)$ of $|D|^2$. The scalar regular-arc bound therefore costs at most $r(|D|+r)/(4A^2\delta)$ in $y$. The chord estimate for the common rotation costs at most $16r/(|D|+r)$ in $x$. Multiplication cancels the dependence on the remainder, including when it is small. A union bound gives
 
 $$
-\Pr\{|F_V(w)|\le r\}\le (4\delta)^m+\frac{4mr^2}{A^2\delta}.
+\Pr\lbrace |F_V(w)|\le r\rbrace\le (4\delta)^m+\frac{4mr^2}{A^2\delta}.
 $$
 
 For $k<\min(2,1/\alpha)$ with $k>0$, take $m(2-k)\ge k$ and $\delta=(r/|w|^\alpha)^{2-k}$ in the nontrivial range $r\le |w|^\alpha$. This bounds the probability by a constant times $r^k |w|^{-\alpha k}$. The singularity at zero is integrable. Fubini and Markov give the probability bound for $L_V$ at every smaller exponent, uniformly over translates. Both main theorems follow for each transcendental base, with arbitrary prescribed phases in Theorem A.
@@ -101,7 +101,7 @@ For $k<\min(2,1/\alpha)$ with $k>0$, take $m(2-k)\ge k$ and $\delta=(r/|w|^\alph
 The statement [compact_section](ComplexWeierstrass/Slicing.lean) applies to any complex-valued $f$ with a uniform Hölder bound for displacements at most one. Set $d=2-2\alpha$ and suppose the graph law $\mu$ on the unit time interval has lower local exponent at least $1+d$. Use the maps
 
 $$
-L_p(x,y)=\operatorname{Re}y+p_1 x+p_2\operatorname{Im}y,\qquad p\in[1,2]^2.
+L_p(x,y)=\mathrm{Re}y+p_1 x+p_2\mathrm{Im}y,\qquad p\in[1,2]^2.
 $$
 
 [Directions.lean](ComplexWeierstrass/Directions.lean) bounds the probability that two points at distance at least $R$ have projected values within $\delta$ by $24\delta/R$. Indeed, if the time or imaginary coordinate separates them by $R/12$, integrate in the corresponding parameter. Otherwise the real coordinate forces separation unless the bound is already trivial.
@@ -127,7 +127,7 @@ The exponent $t$ in step 4 can approach the input height exponent. This proves t
 
 Let $F_V$ be the two-sided increment in the plane and $\lambda\in(b^{-1},1)$. Write $X$ for the phase torus. [ScalarScores.lean](ComplexWeierstrass/ScalarScores.lean) obtains the scalar anchored estimate from the real project, including the two algebraic branches. This supplies a continuous test for the length of scalar returns with any prescribed aperture and any exponent below one.
 
-[UniformWindows.lean](ComplexWeierstrass/UniformWindows.lean) considers $w\mapsto f(\,\cdot+w)$ as a continuous map from $X$ into $C(X,\mathbb R)$ with the uniform norm. Approximate its image by finitely many translates and subtract the approximation error from each test. Each resulting minorant inherits the Haar lower bound with just this error as loss. There are finitely many exceptional sets of physical times to discard. Thus a single lower bound applies at those times for every fixed translation of the test at all steps of the window. A common rotation of the harmonics is such a translation. The proof does not allow the translation to change between successive steps.
+[UniformWindows.lean](ComplexWeierstrass/UniformWindows.lean) considers $w\mapsto f(\cdot+w)$ as a continuous map from $X$ into $C(X,\mathbb R)$ with the uniform norm. Approximate its image by finitely many translates and subtract the approximation error from each test. Each resulting minorant inherits the Haar lower bound with just this error as loss. There are finitely many exceptional sets of physical times to discard. Thus a single lower bound applies at those times for every fixed translation of the test at all steps of the window. A common rotation of the harmonics is such a translation. The proof does not allow the translation to change between successive steps.
 
 For a target $t<1$ choose $t<u<1$ in the scalar test. Write $a=-\log\lambda$ and $q$ for its block length. Choose $d>a$ large and the approximation error $\delta>0$ small so that
 
@@ -139,10 +139,10 @@ $$
 
 ## From restrictions to conditional mixtures
 
-A configuration $x$ specifies a phase $V$, centre $p$ and dilation $r\ge1$. Write $Z_x(u)=p+rF_V(u)$, $\ell$ for uniform length on $[0,1]$, $\eta_x=(Z_x)_*\ell$, and $\kappa_x$ for the component law. Suppose $\kappa_x\ll\eta_x$ almost surely under the chosen mixing law. This follows from the domination in §5 of the manuscript. [LiftDensity.lean](ComplexWeierstrass/LiftDensity.lean) uses a jointly measurable version of the Radon–Nikodym derivative. With increasing good sets $D_j$ of configurations and times, form
+A configuration $x$ specifies a phase $V$, centre $p$ and dilation $r\ge1$. Write $Z_x(u)=p+rF_V(u)$, $\ell$ for uniform length on $[0,1]$, $\eta_x=(Z_x)_{\ast}\ell$, and $\kappa_x$ for the component law. Suppose $\kappa_x\ll\eta_x$ almost surely under the chosen mixing law. This follows from the domination in §5 of the manuscript. [LiftDensity.lean](ComplexWeierstrass/LiftDensity.lean) uses a jointly measurable version of the Radon–Nikodym derivative. With increasing good sets $D_j$ of configurations and times, form
 
 $$
-\kappa_{x,j}=(Z_x)_*\left(\mathbf{1}_{D_j}(x,u)
+\kappa_{x,j}=(Z_x)_{\ast}\left(\mathbf{1}_{D_j}(x,u)
 \min\left(j,\frac{d\kappa_x}{d\eta_x}(Z_x(u))\right)d\ell(u)\right).
 $$
 
@@ -166,7 +166,7 @@ There is some $k\le \deg P_b$ with $2\chi_k\ne 0$. To see this even when $p=2$, 
 
 [Noise.moment](ComplexWeierstrass/NoiseMoment.lean) uses normalized Haar measure on a compact second countable abelian group. Let $Z$ be continuous into the plane. At stage $k$ use a fresh Haar input $x$ and replace a point $w$ by $w+L_k(x)$ with $L_k$ continuous. Suppose that for every $w$ the projections of this new value of $Z$ have diameter at most $q^k D$ and variance at least $q^{2k} c$ in all unit directions. No consistency across the maps $L_k$ is needed. Integrating over the original Haar point always recovers the original law.
 
-[LocalFourier.lean](ComplexWeierstrass/LocalFourier.lean) takes the difference of two independent copies. For the rescaled value $Z/q^k$ the squared Fourier modulus is bounded by $\exp(-2c|v|^2/\pi^2)$ when $D|v|\le\pi$, in radian frequencies. [IndependentSum.lean](ComplexWeierstrass/IndependentSum.lean) applies this to independent summands at arbitrary points $w_i$. For the sum $P$ of $n$ rescaled values divided by $\sqrt n$, the same bound holds out to radius $\pi\sqrt n/D$. [GaussianProbe.lean](ComplexWeierstrass/GaussianProbe.lean) integrates against a Gaussian. If $2D\le \pi\sqrt n\,r^2$, the mean of $\exp(-|P-u|^2/(2r^2))$ is at most $C_c r^2$ for every $u$.
+[LocalFourier.lean](ComplexWeierstrass/LocalFourier.lean) takes the difference of two independent copies. For the rescaled value $Z/q^k$ the squared Fourier modulus is bounded by $\exp(-2c|v|^2/\pi^2)$ when $D|v|\le\pi$, in radian frequencies. [IndependentSum.lean](ComplexWeierstrass/IndependentSum.lean) applies this to independent summands at arbitrary points $w_i$. For the sum $P$ of $n$ rescaled values divided by $\sqrt n$, the same bound holds out to radius $\pi\sqrt n/D$. [GaussianProbe.lean](ComplexWeierstrass/GaussianProbe.lean) integrates against a Gaussian. If $2D\le \pi\sqrt n r^2$, the mean of $\exp(-|P-u|^2/(2r^2))$ is at most $C_c r^2$ for every $u$.
 
 Write $H_r(x)=r^2/\max(r^2,|x|^2)$. The inequality
 
@@ -185,7 +185,7 @@ $$
 Condition on $P$ for the term involving $|P-a|^2$ and on $Q$ for the other. The expectation is at most $(6+6B)A$. In the opposite direction the inequality $W(S)\le W(a+b-u)(3+3|P-a|^2+3|Q-b|^2)$ and the tangent bound for the reciprocal give
 
 $$
-1\le (3+6B) W(a+b-u)\,\mathbb E H_1(S).
+1\le (3+6B) W(a+b-u) \mathbb E H_1(S).
 $$
 
 [RelativeConcentration.lean](ComplexWeierstrass/RelativeConcentration.lean) combines the bounds at the same target. [NoiseIteration.lean](ComplexWeierstrass/NoiseIteration.lean) averages over all $2n$ original points and iterates the resulting contraction from radius $q^k$ to $q^k r$. For $r=q^L$ one may take $m$ linear in $L$. [NoiseParameters.lean](ComplexWeierstrass/NoiseParameters.lean) absorbs the linear loss in $r^{-\rho}$, then chooses one fixed $n$ large enough. The planar Fourier square estimate applied to the unnormalized sum gives the bound on every translated square with $p=4n$. [Past.derivative_moment](ComplexWeierstrass/PastMoment.lean) supplies the maps $L_k$ and both geometric bounds for the actual derivative.
@@ -194,7 +194,7 @@ $$
 
 [Shear.past_gain](ComplexWeierstrass/MomentGain.lean) takes the probability $\eta=\sigma(dx)\kappa_x(dy)$ as input. For some $d>0$ assume that $\sigma$ satisfies the lower ball exponent $d$, and assume that $\kappa_x$ has lower ball exponent $t<2$ for almost every $x$. This suffices for the assertion about the shear $y+xZ(w)$. The proof uses the following choices and estimates.
 
-1. Choose $0<h<d$ and $t<\beta<2$. [GaussianMoment.lean](ComplexWeierstrass/GaussianMoment.lean) proves that the $p$th power of the Fourier modulus averaged at frequency $R v$, with standard planar Gaussian $v$, is $O(R^{-\beta})$ for some fixed $p$. This follows from the same convolution box estimate as the translated-square result.
+1. Choose $0<h<d$ and $t<\beta<2$. Let $\nu$ be the law of the slope $Z(w)$ under Haar measure. [GaussianMoment.lean](ComplexWeierstrass/GaussianMoment.lean) proves that the mean of $|\widehat\nu(Rv)|^p$ for a standard planar Gaussian $v$ is $O(R^{-\beta})$ for some fixed $p$. This follows from the same convolution box estimate as the translated-square result.
 2. [UniformDensity.lean](ComplexWeierstrass/UniformDensity.lean) and [Retained.lean](ComplexWeierstrass/Retained.lean) restrict time and each conditional to a common threshold. The resulting submeasure has a time bound $A r^h$ and uniform conditional box bounds $B r^\tau$ with $\tau<t$ arbitrarily close to $t$, or $\tau=t=0$. Its mass tends to one.
 3. [ShearLaw.lean](ComplexWeierstrass/ShearLaw.lean) disintegrates the Gaussian collision integral of the projected submeasure into pairs. [PairProbe.lean](ComplexWeierstrass/PairProbe.lean) uses a Gaussian frequency to write the Fourier bound. The product of the two conditional Fourier moduli has Gaussian mean $O(R^{-\tau})$.
 4. For $|x-x'|<R^{-\delta}$ the contribution is $O(R^{-\tau-\delta h})$. On the other pairs split the slope multiplier $M$ at $R^{-\gamma}$. Below this threshold the gain is $R^{-\gamma}$. Above the threshold use $1\le R^{p\gamma}M^p$ and the Gaussian moment at $R|x-x'|$. [GainRates.lean](ComplexWeierstrass/GainRates.lean) chooses parameters so that all three exponents $\tau+\delta h$, $\tau+\gamma$, $(1-\delta)\beta-p\gamma$ exceed $t$. [MeanCollision.lean](ComplexWeierstrass/MeanCollision.lean) proves the resulting mean bound $O(R^{-s})$ for some $s>t$.
@@ -202,7 +202,7 @@ $$
 
 ## Finding the common exponent
 
-For a bilateral increment $F_V$ use the weights $w_{a,x}(y)=(1+a^2(y-x)^2)^{-1}$. Write $\mu_{a,x}=w_{a,x}\,dy$, $S_V(r)=\{y:\|F_V(y)\|_\infty\le r\}$ and $M_V(r)=\mu_{1,0}(S_V(r))$. The scaling identity gives
+For a bilateral increment $F_V$ use the weights $w_{a,x}(y)=(1+a^2(y-x)^2)^{-1}$. Write $\mu_{a,x}=w_{a,x} dy$, $S_V(r)=\lbrace y:\Vert F_V(y)\Vert_\infty\le r\rbrace$ and $M_V(r)=\mu_{1,0}(S_V(r))$. The scaling identity gives
 
 $$
 \log M_{SV}(r)-\log M_V(\lambda r)
@@ -236,17 +236,17 @@ $$
 Suppose $|P_b(0)|\ge 2$. Put $q=(b\lambda)^{-1}$ and $V=S^n U$. For $z$ Haar distributed on the past group let $g_z=F_{S^n(U+z)}$ and $f=F_V$. The derivative of the height change at zero before the shift is $Z(z)$. [PastTaylor.lean](ComplexWeierstrass/PastTaylor.lean) bounds the derivative in norm by $D=4\pi q/(1-q)$ and its Lipschitz constant by $C=2\pi D$. [DelayedHeight.lean](ComplexWeierstrass/DelayedHeight.lean) proves
 
 $$
-\sup_{0\le x\le 1}\|g_z(x)-f(x)-q^n x Z(z)\|_\infty\le q^n C b^{-n}.
+\sup_{0\le x\le 1}\Vert g_z(x)-f(x)-q^n x Z(z)\Vert_\infty\le q^n C b^{-n}.
 $$
 
 Let $R\ge1$ and round time by a measurable map $a$ with $D|x-a(x)|\le 1/(8R)$ on the unit interval. Require $C b^{-n}\le 1/(8R)$. For a finite time measure $\mu$, factor the distribution of $(a(x),q^{-n}f(x))$ as $\sigma(du)\kappa_u(dy)$ with $\sigma$ and the kernels of mass at most one. For each $0<t<2$, $h>0$ and fixed $A,B>0$, [FiniteGain.lean](ComplexWeierstrass/FiniteGain.lean) chooses $0<\delta<1$, $0\le\tau<t$, $v>t$ and a constant $K$, uniformly in $U,n,R$. Assume
 
 $$
-(\sigma\times\sigma)\{|u-u'|<R^{-\delta}\}\le A R^{-\delta h},
+(\sigma\times\sigma)\lbrace |u-u'| < R^{-\delta}\rbrace\le A R^{-\delta h},
 \qquad \sup_{u,y}\kappa_u(y+[-1/R,1/R]^2)\le B R^{-\tau}.
 $$
 
-The Haar mean of the $\mu\times\mu$ mass of pairs of times in the unit interval with $\|g_z(x)-g_z(x')\|_\infty\le q^n/(2R)$ is at most $KR^{-v}$. [ActualPairs.lean](ComplexWeierstrass/ActualPairs.lean) bounds that mass by the Gaussian test for the linear projection. The Gaussian moment order and constant are now uniform over phases and observation times.
+The Haar mean of the $\mu\times\mu$ mass of pairs of times in the unit interval with $\Vert g_z(x)-g_z(x')\Vert_\infty\le q^n/(2R)$ is at most $KR^{-v}$. [ActualPairs.lean](ComplexWeierstrass/ActualPairs.lean) bounds that mass by the Gaussian test for the linear projection. The Gaussian moment order and constant are now uniform over phases and observation times.
 
 Conversely, let $r=q^n/(8R)$, and fix a coarse ball of radius $d$ about $y$. For a given $z$, let $G_z$ consist of times in $[0,1]$ with $f(x)$ in the coarse ball and with the image of unit-interval length under $g_z$ having mass at least $m$ in the closed ball of radius $r$ at $g_z(x)$. Suppose the image of unit-interval length under $f$ gives mass at most $M$ to the ball of radius $d+2q^n(D+1)+r$ about $y$. A maximal separated set in $g_z(G_z)$ has at most $M/m$ centres at separation greater than $2r$. Disjointizing its doubled cover and applying Cauchy–Schwarz gives a lower bound for the same pair count. This uses two measures, namely length for the packing and $\mu$ for the pairs. See [LargeBalls.lean](ComplexWeierstrass/LargeBalls.lean) and [LocalPairs.lean](ComplexWeierstrass/LocalPairs.lean).
 
@@ -306,7 +306,7 @@ Choose $e>0$ with $3e<\delta D-A\delta h$, $6e<A(t-\tau)$ and $2e<A(s-t)$. A low
 [ConjugateGroup.lean](ComplexWeierstrass/ConjugateGroup.lean) proves $p=1$ if and only if $1/b$ is an algebraic integer. In this case a contracting conjugate exists. For every conjugate $c$, the closure of the translations
 
 $$
-T_c(u)_j=\operatorname{Re}(c^j u)\pmod 1,\qquad u\in\mathbb C,
+T_c(u)_j=\mathrm{Re}(c^j u)\pmod 1,\qquad u\in\mathbb C,
 $$
 
 is exactly the physical phase group. Set $d=b\lambda>1$ and assume $0<|c|<1/d$. The [general perturbation argument](ComplexWeierstrass/Perturbation.lean) needs the following facts for a random phase translation and its vector of slopes $Z_U$.
@@ -322,7 +322,7 @@ With these hypotheses the mass comparison above applies, now choosing $k$ so tha
 Write $e(t)=\exp(2\pi i t)$. The real [slope series](ComplexWeierstrass/ConjugateSeries.lean) without the factor $2\pi$ is
 
 $$
-S_V(u)=\sum_{j\in\mathbb Z}d^j\operatorname{Re}\big[e(V_j)(e(T_c(u)_j)-1)\big].
+S_V(u)=\sum_{j\in\mathbb Z}d^j\mathrm{Re}\big[e(V_j)(e(T_c(u)_j)-1)\big].
 $$
 
 The two tails have ratios $d^{-1}$ and $d|c|$ on bounded parameter sets. Every unit projection of the two-coordinate derivative is $2\pi S_V(u)$ for a phase obtained by a constant rotation. For any phase $V$, [scalar_witness](ComplexWeierstrass/ConjugateWitness.lean) gives $u$ with $S_V(u)\ne0$. Indeed, if the function vanished identically, the addition identity would imply $S_{V+w}(1/2)=0$ throughout the orbit closure. Reverse the indices to integrate over the group for $1/c$. Testing against the cosine at index zero gives integral $-1$. The middle harmonic contributes $-2$ times the second moment $1/2$, and the other frequencies are orthogonal. Absolute summability justifies this test.
@@ -360,7 +360,7 @@ D_1(x)-iD_2(x)=2\pi i F_{V'}^{(\beta)}(x),
 \qquad V'_j=V_j+\arg(c^j)/(2\pi).
 $$
 
-Indeed $\operatorname{Re}(c^j)-i\operatorname{Re}(i c^j)=c^j$. The opposite twist recovers the sum with a plus sign. The [two identities](ComplexWeierstrass/ResponseModulus.lean) control the variation of both columns by $C b^{-n\beta}$ on time intervals of length $b^{-n}$. The [power remainder](ComplexWeierstrass/ResponsePower.lean) is uniform for $x\in[0,1]$ and $w$ in the parameter square. Choose $0<\theta<1$ so that $b\lambda |c|^{1+\theta}>1$. Bounding $\min(1,u)$ by $u^\theta$ in the first-order remainder gives an error at most $C s^{1+\theta}$ after summation.
+Indeed $\mathrm{Re}(c^j)-i\mathrm{Re}(i c^j)=c^j$. The opposite twist recovers the sum with a plus sign. The [two identities](ComplexWeierstrass/ResponseModulus.lean) control the variation of both columns by $C b^{-n\beta}$ on time intervals of length $b^{-n}$. The [power remainder](ComplexWeierstrass/ResponsePower.lean) is uniform for $x\in[0,1]$ and $w$ in the parameter square. Choose $0<\theta<1$ so that $b\lambda |c|^{1+\theta}>1$. Bounding $\min(1,u)$ by $u^\theta$ in the first-order remainder gives an error at most $C s^{1+\theta}$ after summation.
 
 ### Separation inside a height ball
 
@@ -369,15 +369,15 @@ Assume the sharp graph estimate at $\beta$ for all phases. [ResponseDimension.le
 [separated_tubes](ComplexWeierstrass/ResponseSelection.lean) gives $\delta,e>0$ independently of $H>\alpha\log b$. For almost every stationary phase and every sufficiently large $N$, one can discard at most $1/32$ of the unit time interval. Every measurable subset of the remainder of length at least $1/2$ carries a probability $\mu$ concentrated in a single height ball of radius $p=\exp(-HN)$, with
 
 $$
-\mu\le e^{(Ht+e)N}\,dx,\qquad
-\sup_z\mu\{x:\|D(x)-z\|<e^{-\delta N}\}\le e^{-eN}.
+\mu\le e^{(Ht+e)N} dx,\qquad
+\sup_z\mu\lbrace x:\Vert D(x)-z\Vert < e^{-\delta N}\rbrace\le e^{-eN}.
 $$
 
 The estimate comes from [thickening in time](ComplexWeierstrass/ResponsePacking.lean) at radius $b^{-N}$, the rectangle mass rate and the lower dimension of $D$. The strict gap $\delta v-\alpha t\log b$ absorbs the losses in the three mass estimates.
 
 ### Collision estimate
 
-Suppose a law of columns has mass at most one and gives every radius-$g$ ball mass at most $L$. Suppose each conditional planar height law gives radius-$r$ balls mass at most $B$ and strips of half-width $2r$ mass at most $S$. For a uniform $w$ on $[1,2]^2$, [pair_bound](ComplexWeierstrass/ResponseGain.lean) bounds the probability of a collision at radius $r$ between $Y+Dw$ and an independent target $Y'+D'w$ by
+Suppose a law of columns has mass at most one and assigns mass at most $L$ to every ball of radius $g$. Suppose each conditional planar height law assigns mass at most $B$ to every ball of radius $r$ and mass at most $S$ to every strip of half-width $2r$. For a uniform $w$ on $[1,2]^2$, [pair_bound](ComplexWeierstrass/ResponseGain.lean) bounds the probability of a collision at radius $r$ between $Y+Dw$ and an independent target $Y'+D'w$ by
 
 $$
 BL+4rS/g .
@@ -407,7 +407,7 @@ Here $S_0$ denotes the strip cap, $B$ the ball cap, and $L$ the column cap.
 
 ### Simultaneous tests and the exponent contradiction
 
-Set $r=e^{-KN}$, $g=e^{-\delta N}$ and $L=e^{-eN}$, where $\delta,e$ are supplied by the separation lemma. Fix $0<\varepsilon<K$. The [ball and strip tests](ComplexWeierstrass/ResponseTypicalCaps.lean) give, at high product probability, $B=e^{-(Kt-\varepsilon)N}$ and $S_0=e^{-(K-\varepsilon)N}$. The strip set comes from one fixed member of the common exhaustion. The ball test restricts to good centres at radius $2r$, which controls all radius-$r$ balls meeting that set. [ResponseCaps.lean](ComplexWeierstrass/ResponseCaps.lean) transfers these tests to $Y(x,u)$ by translation.
+Set $r=e^{-KN}$, $g=e^{-\delta N}$ and $L=e^{-eN}$, where $\delta,e$ are supplied by the separation lemma. Fix $0<\varepsilon<K$. The [ball and strip tests](ComplexWeierstrass/ResponseTypicalCaps.lean) give, at high product probability, $B=e^{-(Kt-\varepsilon)N}$ and $S_0=e^{-(K-\varepsilon)N}$. The strip set comes from one fixed member of the common exhaustion. The ball test restricts to good centres at radius $2r$, which controls all balls of radius $r$ meeting that set. [ResponseCaps.lean](ComplexWeierstrass/ResponseCaps.lean) transfers these tests to $Y(x,u)$ by translation.
 
 The [coarse and fine tests](ComplexWeierstrass/ResponseMass.lean) give $M=e^{-(Ht-\varepsilon)N}$ and $m_f=e^{-((H+K)t+\varepsilon)N}$. Each of the three joint tests has probability at least $1023/1024$ for large $N$. The fine test uses times in $[b^{-m},1]$ so translation back by $b^{-m}u$ stays in the unit interval. The [invariance identities](ComplexWeierstrass/ResponseDraw.lean) preserve these probabilities. [ResponseChoose.lean](ComplexWeierstrass/ResponseChoose.lean) chooses a phase with the tube property and a set of times of length at least $7/8$ satisfying the coarse test and passing the two other tests for at least $7/8$ of draws $(u,w)$. Intersecting with the good times for separation still leaves length at least $1/2$. Apply the tube lemma to this intersection, then [average over the selected law](ComplexWeierstrass/ResponseFavour.lean) to obtain the required good directions.
 
@@ -423,15 +423,15 @@ At $b\lambda |c|=1$, the negative-index majorant for the parameter derivative st
 
 ## A finite approximation at equality
 
-Suppose $\rho=|c|\in(0,1)$ and $b\lambda\rho=1$. The [critical shear theorem](ComplexWeierstrass/BoundaryShear.lean) gives the following statement for every $\delta>0$. There are $d,D>0$ such that for every $\varepsilon>0$ and all sufficiently large $m$ one can choose a continuous parameter map $A:[1,2]^2\to H$ and a measurable set $G$ of phases of probability at least $1-\delta$ under **every** $H$-invariant law. For $V\in G$ there is $Z_V$ with $d\le\|Z_V\|\le D$ and, uniformly over $w\in[1,2]^2$ and $0\le x\le1$,
+Suppose $\rho=|c|\in(0,1)$ and $b\lambda\rho=1$. The [critical shear theorem](ComplexWeierstrass/BoundaryShear.lean) gives the following statement for every $\delta>0$. There are $d,D>0$ such that for every $\varepsilon>0$ and all sufficiently large $m$ one can choose a continuous parameter map $A:[1,2]^2\to H$ and a measurable set $G$ of phases of probability at least $1-\delta$ under **every** $H$-invariant law. For $V\in G$ there is $Z_V$ with $d\le\Vert Z_V\Vert\le D$ and, uniformly over $w\in[1,2]^2$ and $0\le x\le1$,
 
 $$
-\|F_{V+A(w)}(x)-F_V(x)-\lambda^m w_1 x Z_V\|\le\varepsilon \lambda^m.
+\Vert F_{V+A(w)}(x)-F_V(x)-\lambda^m w_1 x Z_V\Vert\le\varepsilon \lambda^m.
 $$
 
 Here $H$ is the physical phase group. Neither ergodicity nor an entropy assumption is needed for this statement.
 
-1. For a unit direction $u$, put $a_j=\operatorname{Re}(c^j u)/\rho^j$. The linear part of the change for parameter $\rho^n u$ is $\rho^n x$ times $-(2\pi)^2\sum_{-n\le j<0} a_j e(V_j)$. [BoundaryEnds.lean](ComplexWeierstrass/BoundaryEnds.lean) bounds the errors after division by $\rho^n$ by two geometric sequences centred at $j=0$ and $j=-n$. [BoundaryApprox.lean](ComplexWeierstrass/BoundaryApprox.lean) sums them uniformly.
+1. For a unit direction $u$, put $a_j=\mathrm{Re}(c^j u)/\rho^j$. The linear part of the change for parameter $\rho^n u$ is $\rho^n x$ times $-(2\pi)^2\sum_{-n\le j<0} a_j e(V_j)$. [BoundaryEnds.lean](ComplexWeierstrass/BoundaryEnds.lean) bounds the errors after division by $\rho^n$ by two geometric sequences centred at $j=0$ and $j=-n$. [BoundaryApprox.lean](ComplexWeierstrass/BoundaryApprox.lean) sums them uniformly.
 2. Either $u=1$ or $u=i$ gives $\sum a_j^2\ge n/2$. [BoundaryBand.lean](ComplexWeierstrass/BoundaryBand.lean) adapts the normalized moment argument from the real project to bound both tails of the absolute normalized real drift, including a small interval about zero. Applying the upper bound also to the quarter rotation in [BoundarySize.lean](ComplexWeierstrass/BoundarySize.lean) controls both coordinates.
 3. [BoundaryScale.lean](ComplexWeierstrass/BoundaryScale.lean) chooses $n$ such that $\rho\lambda^m\le\rho^n\sqrt n\le\lambda^m$ and the uniform remainder is at most $\varepsilon\lambda^m$. Take $A(w)=T_c(\rho^n(w_1/2)u)$. The [normalized coefficient](ComplexWeierstrass/BoundaryNorm.lean) has both required bounds.
 
@@ -455,15 +455,15 @@ The shear theorem, with discarded probability $w$, gives constants $d,D$ indepen
 Write $\sigma_V$ for the image of unit interval length by the bilateral height $F_V$. At arbitrarily large $m$, a set of phase-time pairs of probability at least $32w$ satisfies $x\in[b^{-m},1]$ and
 
 $$
-\sigma_V(B(F_V(x),pr/8))\ \ge\ s\,\sigma_V(B(F_V(x),Cp)).
+\sigma_V(B(F_V(x),pr/8)) \ge s \sigma_V(B(F_V(x),Cp)).
 $$
 
 Here and below the height balls in the ratio are closed. To prove this, take $q=\lambda^{kN}$ and put $a_j=-\log\sigma_V(B(F_V(x),q^j))$. The increments are nonnegative and $a_j/j\to KtN$ almost surely. Because $Kt<(Kt+\varepsilon)(1-128w)$, a fraction at least $128w$ of the first $n$ increments are at most $(Kt+\varepsilon)N$ for all large $n$. [BoundaryFrequency.lean](ComplexWeierstrass/BoundaryFrequency.lean) integrates this frequency to get arbitrarily large indices of probability at least $64w$. Take $m=i+kNj$ and use $\lambda^{kN}\le\lambda^i r/8$ for large $N$. [BoundaryRatio.lean](ComplexWeierstrass/BoundaryRatio.lean) includes the loss from trimming the left endpoint of the time interval.
 
-For the other test, let $\nu_V$ be the image of $(1+x^2)^{-1}\,dx$ on the whole line under $F_V$. For all sufficiently large $N$ and then all sufficiently large $j=m-i$, a set of phase-time pairs of probability at least $1-w$ satisfies
+For the other test, let $\nu_V$ be the image of $(1+x^2)^{-1} dx$ on the whole line under $F_V$. For all sufficiently large $N$ and then all sufficiently large $j=m-i$, a set of phase-time pairs of probability at least $1-w$ satisfies
 
 $$
-\left|\{u:|u-x|\le2b^{-N},\ \|F_V(u)-F_V(x)\|\le Lp\}\right|
+\left|\lbrace u:|u-x|\le2b^{-N}, \Vert F_V(u)-F_V(x)\Vert\le Lp\rbrace\right|
 \le 5e^2 e^{-hN}\nu_V(B(F_V(x),Lp)).
 $$
 
@@ -491,7 +491,7 @@ Indeed the integrals of the two sides over all centres are $4(L+1)^2p^2\nu_V(\ma
 Let $M=\sigma_V(B(y,Rp))>0$. The translated height differs by at most $(2D+1)p$ on the unit interval. The constants $R,C$ ensure that the coarse mass used in the translated ratio is at least $M$, and that the coarse mass in the pair inequality is at most $M$. [BoundaryHits.lean](ComplexWeierstrass/BoundaryHits.lean) yields at least $w$ of the directions with a fraction at least $w$ of successful samples, each having translated fine mass at least $sM$. The cost of freezing $x+b^{-m}u$ at $x$ in the column is absorbed by taking $2Db^{-m}\le r/8$. The [pair comparison](ComplexWeierstrass/BoundaryPairs.lean) cancels $M$ and [BoundaryStep.lean](ComplexWeierstrass/BoundaryStep.lean) gives
 
 $$
-w^3s\le B\,5e^2 Q e^{-hN}+\frac{4r}{d b^{-N}}S_0 .
+w^3s\le 5e^2 B Q e^{-hN}+\frac{4r}{d b^{-N}}S_0 .
 $$
 
 The two decay exponents on the right are $(K-\varepsilon)t-\varepsilon+h$ and $2K-3\varepsilon-\log b$. Both exceed $Kt+\varepsilon$ for the [chosen parameters](ComplexWeierstrass/BoundaryGap.lean). This contradicts the inequality for large $N$. [BoundaryGraph.lean](ComplexWeierstrass/BoundaryGraph.lean) gives the sharp graph bound at equality, even without uniqueness of the conjugate modulus. The [iteration and equivalence](ComplexWeierstrass/ResponseRange.lean) now give [both main theorems](ComplexWeierstrass/Main.lean).
