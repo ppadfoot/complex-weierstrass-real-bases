@@ -117,6 +117,18 @@ run_cmd do
 #print axioms ComplexWeierstrass.Past.projected_deriv
 #print axioms ComplexWeierstrass.Past.projected_covariance
 
+#print axioms ComplexWeierstrass.Noise.scale.contraction
+#print axioms ComplexWeierstrass.Noise.spread.gaussian
+#print axioms ComplexWeierstrass.Noise.sum_probe
+#print axioms ComplexWeierstrass.Noise.sum_soft
+#print axioms ComplexWeierstrass.Noise.normalized_variance
+#print axioms ComplexWeierstrass.Noise.relative
+#print axioms ComplexWeierstrass.Noise.one_step
+#print axioms ComplexWeierstrass.Noise.iterate
+#print axioms ComplexWeierstrass.Noise.moment
+#print axioms ComplexWeierstrass.Past.past_branching
+#print axioms ComplexWeierstrass.Past.derivative_moment
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput

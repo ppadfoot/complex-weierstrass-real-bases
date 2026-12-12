@@ -55,7 +55,14 @@ For every real $b>1$, $b^{-1}<\lambda<1$ and $0<t<1$, [common_strips](ComplexWei
 
 Suppose the primitive equation of $b$ has $p=|P_b(0)|\ge 2$. The [projected_covariance](ComplexWeierstrass/PastDerivative.lean) theorem applies directly to the derivative of the change in bilateral height under a perturbation with fixed future. After revealing $n$ past coordinates, the remaining derivative has diameter at most $4\pi q^{n+1}/(1-q)$ in each unit direction and variance at least $(2\pi)^2 q^{2(n+1+\deg P_b)}/2$ in each such direction, where $q=(b\lambda)^{-1}$. These bounds include $p=2$. They hold on every coset and are uniform in the phase and the observation time.
 
-The [proof guide](ProofGuide.md) describes the Haar averaging and the nontrivial squared character. The passage from these covariance bounds to the full Fourier moment and the entropy gain is still needed.
+The [proof guide](ProofGuide.md) describes the Haar averaging and the nontrivial squared character. [derivative_moment](ComplexWeierstrass/PastMoment.lean) proves the Fourier moment in Section 8 for this derivative law $\nu$. For every $\rho>0$ there is an integer $p\ge 2$ and a constant $C$ such that
+
+$$
+\int_{u+[-R,R]^2}|\widehat\nu(\xi)|^p\,d\xi\le C R^\rho
+\quad (u\in\mathbb R^2,\ R\ge1).
+$$
+
+The formal proof uses second moments and an inverse square kernel. The general [moment theorem](ComplexWeierstrass/NoiseMoment.lean) works on compact groups with the stated scale and translation properties. The remaining steps include applying this estimate to the actual magnification laws and handling bases with $|P_b(0)|=1$.
 
 ## Compact sections
 

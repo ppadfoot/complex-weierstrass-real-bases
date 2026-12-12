@@ -162,6 +162,34 @@ There is some $k\le \deg P_b$ with $2\chi_k\ne 0$. To see this even when $p=2$, 
 
 [PastCosets.lean](ComplexWeierstrass/PastCosets.lean) identifies the fibre after $n$ coordinates with a translate of the delayed group. The Haar average is constant on each fibre and satisfies the integral identity against continuous tests depending on the revealed coordinates. The tail on each fibre is $q^n$ times the same series with new phases. [PastDerivative.lean](ComplexWeierstrass/PastDerivative.lean) cancels the future in the bilateral series, differentiates the remaining terms, and rotates an arbitrary unit projection to the scalar cosine. The derivative equals $2\pi$ times the difference between the series and its value at the identity. The result gives the bounds on the **actual derivative** needed in Section 8, including for base two.
 
+## A second moment argument for Section 8
+
+[Noise.moment](ComplexWeierstrass/NoiseMoment.lean) uses normalized Haar measure on a compact second countable abelian group. Let $Z$ be continuous into the plane. At stage $k$ use a fresh Haar input $x$ and replace a point $w$ by $w+L_k(x)$ with $L_k$ continuous. Suppose that for every $w$ the projections of this new value of $Z$ have diameter at most $q^k D$ and variance at least $q^{2k} c$ in all unit directions. No consistency across the maps $L_k$ is needed. Integrating over the original Haar point always recovers the original law.
+
+[LocalFourier.lean](ComplexWeierstrass/LocalFourier.lean) takes the difference of two independent copies. For the rescaled value $Z/q^k$ the squared Fourier modulus is bounded by $\exp(-2c|v|^2/\pi^2)$ when $D|v|\le\pi$, in radian frequencies. [IndependentSum.lean](ComplexWeierstrass/IndependentSum.lean) applies this to independent summands at arbitrary points $w_i$. For the sum $P$ of $n$ rescaled values divided by $\sqrt n$, the same bound holds out to radius $\pi\sqrt n/D$. [GaussianProbe.lean](ComplexWeierstrass/GaussianProbe.lean) integrates against a Gaussian. If $2D\le \pi\sqrt n\,r^2$, the mean of $\exp(-|P-u|^2/(2r^2))$ is at most $C_c r^2$ for every $u$.
+
+Write $H_r(x)=r^2/\max(r^2,|x|^2)$. The inequality
+
+$$
+H_r(x)\le \tfrac14 H_{2r}(x)+e^2\exp(-|x|^2/(2r^2))
+$$
+
+gives $\mathbb E H_r(P-u)\le A=(1+C_c e^2 m)r^2$ when $2^m r\ge1$. This is [sum_soft](ComplexWeierstrass/SoftBall.lean). [NoiseVariance.lean](ComplexWeierstrass/NoiseVariance.lean) also gives $\mathbb E |P-\mathbb E P|^2\le B=2D^2$.
+
+Let $Q$ be an independent second half with the same bounds, possibly with different summand laws. Put $a=\mathbb E P$, $b=\mathbb E Q$, $W(x)=\max(1,|x|^2)$ and $S=P+Q-u$. [TwoHalves.lean](ComplexWeierstrass/TwoHalves.lean) bounds $W(a+b-u) H_r(S)$ by
+
+$$
+3r^2+3H_r(S)(1+|P-a|^2+|Q-b|^2).
+$$
+
+Condition on $P$ for the term involving $|P-a|^2$ and on $Q$ for the other. The expectation is at most $(6+6B)A$. In the opposite direction the inequality $W(S)\le W(a+b-u)(3+3|P-a|^2+3|Q-b|^2)$ and the tangent bound for the reciprocal give
+
+$$
+1\le (3+6B) W(a+b-u)\,\mathbb E H_1(S).
+$$
+
+[RelativeConcentration.lean](ComplexWeierstrass/RelativeConcentration.lean) combines the bounds at the same target. [NoiseIteration.lean](ComplexWeierstrass/NoiseIteration.lean) averages over all $2n$ original points and iterates the resulting contraction from radius $q^k$ to $q^k r$. For $r=q^L$ one may take $m$ linear in $L$. [NoiseParameters.lean](ComplexWeierstrass/NoiseParameters.lean) absorbs the linear loss in $r^{-\rho}$, then chooses one fixed $n$ large enough. The planar Fourier square estimate applied to the unnormalized sum gives the bound on every translated square with $p=4n$. [Past.derivative_moment](ComplexWeierstrass/PastMoment.lean) supplies the maps $L_k$ and both geometric bounds for the actual derivative.
+
 ## What the other verified lemmas require
 
 | Code | Proven implication | Needed to apply it to the curve |
