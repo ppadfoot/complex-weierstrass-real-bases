@@ -1,0 +1,46 @@
+{
+  "title": "Hausdorff dimensions of complex Weierstrass curves and their graphs for real bases",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Iuzhakov, Timofei"
+    }
+  ],
+  "version": "1.0.0",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "description": "<p>For every real base <em>b</em> &gt; 1 and every prescribed sequence of phases, we determine the Hausdorff and box dimensions of the complex Weierstrass curve and its graph in three-dimensional space. With amplitudes <em>b</em><sup>−αn</sup> and 0 &lt; α ≤ 1, the planar image of any bounded measurable set of positive length has dimension min{2, 1/α}. The graph over the same set has dimension min{3 − 2α, 1/α}. Both pushforwards of normalized length are exact dimensional with the corresponding exponents. The formulas persist under locally Lipschitz perturbations.</p>\n<p>For every <em>b</em> &gt; 1 and 0 &lt; α &lt; 1/2, we also construct a compact time set of dimension 1 − α on which the image and graph of the zero-phase series starting at index one both have dimension 2 − 2α. At α = 1/4 the same example contradicts all three parts of Conjecture 6.1 of Lai, Lau and Zhang.</p>\n<p>The <a href=\"https://github.com/ppadfoot/complex-weierstrass-real-bases/tree/3cde23012d7c2528d1b5691c3086b8cb9a676fcc/formalization\">Lean 4 formalization of Theorems A and B</a> uses Lean 4.33.1 and pinned dependencies. From the extracted project directory, run <code>lake exe cache get</code> and <code>bash verify.sh</code> to reproduce the verification.</p>\n<p><a href=\"https://github.com/ppadfoot/complex-weierstrass-real-bases\">GitHub repository</a> · <a href=\"https://doi.org/10.5281/zenodo.24395193\">Weierstrass cosine graphs</a> · <a href=\"https://doi.org/10.5281/zenodo.24990650\">Takagi graphs</a></p>\n<p>Для каждого вещественного основания больше единицы и любой заданной последовательности фаз найдены хаусдорфова и ящичная размерности комплексной кривой Вейерштрасса и её пространственного графика. Для компактных множеств параметра построен контрпример к гипотезе Лая, Лау и Чжана.</p>",
+  "keywords": [
+    "complex Weierstrass function",
+    "Hausdorff dimension",
+    "box dimension",
+    "non-integer bases",
+    "prescribed phases",
+    "graph dimension",
+    "exact dimensionality",
+    "Lean 4",
+    "formalized mathematics",
+    "mathlib"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ppadfoot/complex-weierstrass-real-bases",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24395193",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24990650",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}
