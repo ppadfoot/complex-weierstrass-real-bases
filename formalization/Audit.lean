@@ -238,6 +238,21 @@ run_cmd do
 #print axioms ComplexWeierstrass.theoremA_golden
 #print axioms ComplexWeierstrass.theoremB_golden
 
+#print axioms ComplexWeierstrass.Response.strip_window
+#print axioms ComplexWeierstrass.Response.separated
+#print axioms ComplexWeierstrass.Response.pair_bound
+#print axioms ComplexWeierstrass.Response.gain_rates
+#print axioms ComplexWeierstrass.Response.recover
+#print axioms ComplexWeierstrass.Response.uniform_error
+#print axioms ComplexWeierstrass.Response.columns_lower
+#print axioms ComplexWeierstrass.Response.columns_covered
+#print axioms ComplexWeierstrass.Response.cluster_mass
+#print axioms ComplexWeierstrass.Response.tube_law
+#print axioms ComplexWeierstrass.Response.columns_scale
+#print axioms ComplexWeierstrass.Response.separated_tubes
+
+#print axioms ComplexWeierstrass.Response.power_error
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput

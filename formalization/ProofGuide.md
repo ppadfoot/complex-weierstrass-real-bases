@@ -349,6 +349,44 @@ Choose $\max(b^{-1},d|c|)<r<1$. At $t=b^{-n}x$, the linear approximation for $e(
 
 If $p=1$ and the primitive equation has degree $m$, the product of the other root moduli is at most $1/b$. If $d^{m-1}<b$, at least one of the corresponding $d|c|$ is strictly less than one. [DegreeBound.lean](ComplexWeierstrass/DegreeBound.lean) allows any nonzero integer annihilator giving this degree test. [Quadratic.lean](ComplexWeierstrass/Quadratic.lean) concludes both theorems at every quadratic base and explicitly at the golden ratio. The strict inequality cannot be relaxed in this summability argument. The remaining graph proposition covers the case where every available transverse multiplier satisfies $d|c|\ge1$.
 
+## Differentiation in the transverse parameter
+
+The next lemmas concern $b^{1-\alpha}|c|>1$, with $0<|c|<1$. Set $\lambda=b^{-\alpha}$ and define $\beta$ by $b^{-\beta}=\lambda|c|$. Thus $\alpha<\beta<1$. Write $F_V$ for the bilateral height with its increment based at zero.
+
+For $w\in\mathbb C$ the derivative of $F_{V+T_c(sw)}(x)$ at $s=0$ is real-linear in $w$. Write its columns as $D_1,D_2$, identifying planar vectors with complex numbers. [ResponseIdentity.lean](ComplexWeierstrass/ResponseIdentity.lean) proves
+
+$$
+D_1(x)-iD_2(x)=2\pi i F_{V'}^{(\beta)}(x),
+\qquad V'_j=V_j+\arg(c^j)/(2\pi).
+$$
+
+Indeed $\operatorname{Re}(c^j)-i\operatorname{Re}(i c^j)=c^j$. The opposite twist recovers the sum with a plus sign. The [two identities](ComplexWeierstrass/ResponseModulus.lean) control the variation of both columns by $C b^{-n\beta}$ on time intervals of length $b^{-n}$. The [power remainder](ComplexWeierstrass/ResponsePower.lean) is uniform for $x\in[0,1]$ and $w$ in the parameter square. Choose $0<\theta<1$ so that $b\lambda |c|^{1+\theta}>1$. Bounding $\min(1,u)$ by $u^\theta$ in the first-order remainder gives an error at most $C s^{1+\theta}$ after summation.
+
+### Separation inside a height ball
+
+Assume the sharp graph estimate at $\beta$ for all phases. [ResponseDimension.lean](ComplexWeierstrass/ResponseDimension.lean) gives lower dimension $\min(2,1/\beta)$ for the distribution of $D=(D_1,D_2)$ at every phase, by Lipschitz decoding and the graph-to-image theorem. Under a putative drop $t<\min(2,1/\alpha)$, choose $\delta<\beta\log b$ and $v<\min(2,1/\beta)$ so that $\delta v>\alpha t\log b$.
+
+[separated_tubes](ComplexWeierstrass/ResponseSelection.lean) gives $\delta,e>0$ independently of $H>\alpha\log b$. For almost every stationary phase and every sufficiently large $N$, one can discard at most $1/32$ of the unit time interval. Every measurable subset of the remainder of length at least $1/2$ carries a probability $\mu$ concentrated in a single height ball of radius $p=\exp(-HN)$, with
+
+$$
+\mu\le e^{(Ht+e)N}\,dx,\qquad
+\sup_z\mu\{x:\|D(x)-z\|<e^{-\delta N}\}\le e^{-eN}.
+$$
+
+The estimate comes from [thickening in time](ComplexWeierstrass/ResponsePacking.lean) at radius $b^{-N}$, the rectangle mass rate and the lower dimension of $D$. The strict gap $\delta v-\alpha t\log b$ absorbs the losses in the three mass estimates.
+
+### Collision estimate
+
+Suppose a law of columns has mass at most one and gives every radius-$g$ ball mass at most $L$. Suppose each conditional planar height law gives radius-$r$ balls mass at most $B$ and strips of half-width $2r$ mass at most $S$. For a uniform $w$ on $[1,2]^2$, [pair_bound](ComplexWeierstrass/ResponseGain.lean) bounds the probability of a collision at radius $r$ between $Y+Dw$ and an independent target $Y'+D'w$ by
+
+$$
+BL+4rS/g .
+$$
+
+For nearby columns use the ball bound. Otherwise one column of $D-D'$ has norm at least $g$. Integrating that parameter costs at most $4r/g$ and forces a strip restriction in the perpendicular direction. This also handles rank one. [gain_rates](ComplexWeierstrass/ResponseRates.lean) shows strict improvement over $t<2$ when the column bound has a positive power and the other two bounds have exponents sufficiently close to $t$ and one.
+
+These are intermediate results. Applying the estimate to a single sampling law of the actual translated curves still requires the simultaneous fine-scale mass tests and their comparison with the coarse balls. The boundary $b^{1-\alpha}|c|=1$ also needs a separate argument.
+
 ## What the other verified lemmas require
 
 | Code | Proven implication | Needed to apply it to the curve |

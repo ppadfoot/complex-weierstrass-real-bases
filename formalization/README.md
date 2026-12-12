@@ -38,6 +38,8 @@ $$
 
 The [remaining proposition](ComplexWeierstrass/Quadratic.lean) concerns the unperturbed space graph on each symmetric interval $[-R,R]$ of positive radius. Here $0<\alpha<1$, $b>1$, the reciprocal of $b$ is an algebraic integer and every nonzero contracting multiplier $c$ with the same phase group as $b$ satisfies $b^{1-\alpha}|c|\ge 1$. This includes the equality case. [ConjugateGroup.lean](ComplexWeierstrass/ConjugateGroup.lean) proves that a contracting conjugate exists and that every conjugate has the required group equality. Write $\mu$ for the pushforward of normalized length and $d=\min(3-2\alpha,1/\alpha)$. For every $0\le t<d$ one needs $\mu(B(z,r))\le r^t$ for almost every centre $z$ and all sufficiently small $r>0$. The input is an explicit hypothesis wherever needed.
 
+For the strict inequality $b^{1-\alpha}|c|>1$, the [transverse derivative](ComplexWeierstrass/ResponseIdentity.lean) recovers a curve of exponent $\beta=\alpha-\log_b|c|$. Lean verifies a [power remainder](ComplexWeierstrass/ResponsePower.lean), [separation inside a height ball](ComplexWeierstrass/ResponseSelection.lean) assuming the graph estimate at $\beta$, and a [collision bound](ComplexWeierstrass/ResponseGain.lean) under explicit distributional hypotheses. The [proof guide](ProofGuide.md#differentiation-in-the-transverse-parameter) explains what remains to obtain the estimate at $\alpha$.
+
 ## Transfer and free phases
 
 [Physical.lean](ComplexWeierstrass/Physical.lean) proves a sufficient condition in terms of finite-scale translated Haar averages for a pair of bilateral increments. [Simultaneous.lean](ComplexWeierstrass/Simultaneous.lean) obtains these averages from a uniform decay statement in probability for simultaneous returns. These criteria are valid at every base.
@@ -48,7 +50,7 @@ For transcendental bases the phase group is the full torus. [CirclePair.lean](Co
 
 [main_of_ergodic](ComplexWeierstrass/ErgodicStationary.lean) gives a sufficient input for both theorems. For each algebraic base and rough exponent, consider **only** shift-ergodic phase laws invariant under translation by the physical phase group. For almost every phase under each such law, the bilateral planar height measure on the unit interval must have lower exponent at least $\min(2,1/\alpha)$. No prescribed phase or graph estimate appears in this input.
 
-The transfer is checked, including the passage to ergodic components, measurability of the lower dimension test, compact selection of scales, and the graph bound for arbitrary phases. The planar lower estimate for the reciprocal case is still needed. The [proof guide](ProofGuide.md) describes the distinction between this route and the uniform coset test above.
+The transfer is checked, including the passage to ergodic components, measurability of the lower dimension test, compact selection of scales, and the graph bound for arbitrary phases. The planar lower estimate is still needed for the residual parameters specified above. The [proof guide](ProofGuide.md) describes the distinction between this route and the uniform coset test above.
 
 ## Exact dimension for each ergodic phase law
 
