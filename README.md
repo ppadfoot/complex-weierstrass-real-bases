@@ -90,6 +90,8 @@ The image has empty interior because its Hausdorff dimension is less than two. T
 
 ## Lean 4 formalization
 
+[Download the formalization (ZIP)](complex-weierstrass-lean.zip) · [Verification log](verification.log) · [SHA-256 checksums](SHA256SUMS)
+
 The [main declarations](formalization/ComplexWeierstrass/Main.lean) are `ComplexWeierstrass.theoremA` and `ComplexWeierstrass.theoremB`. They prove the [original statements](formalization/ComplexWeierstrass/Statements.lean) without additional hypotheses. [SeriesCheck.lean](formalization/SeriesCheck.lean) checks both results directly against the two exponential series above.
 
 To reproduce the checks, start in the repository root with Git and elan installed. The project pins Lean 4.33.1 and its dependencies.

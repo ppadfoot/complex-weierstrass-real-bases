@@ -1,0 +1,396 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ℹ [3208/3260] Replayed Weierstrass.StripSieve
+info: Weierstrass/StripSieve.lean:58:78: Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [3228/3301] Replayed Weierstrass.RaySeedSlope
+info: Weierstrass/RaySeedSlope.lean:38:2: Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Build completed successfully (4134 jobs).
+Theorem declarations in scope: 1632.
+Checked 2047 declarations (1904 in ComplexWeierstrass). Transitive axioms: [propext, Classical.choice, Quot.sound].
+'ComplexWeierstrass.curve_eq_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.upper_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.graph_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.graph_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.conditional_dimension_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.slab_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.critical_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.joint_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.curve_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.local_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.curve_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.projection_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.graph_endpoint_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.critical_level_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.smooth_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremA_iff_two_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Critical.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Critical.contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.critical_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.critical_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremA_iff_rough_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.plus_graph_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Slicing.conditional_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Slicing.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Slicing.select_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Slicing.time_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Slicing.FibreCover.time_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.compact_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremB_of_theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.both_iff_rough_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.main_of_simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Pair.pair_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Pair.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Pair.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremA_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremB_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.both_iff_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.scalar_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.scalar_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.uniform_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.zoom_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.common_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.common_measures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.StripBound.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Fibres.lift_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Fibres.common_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Fibres.frostman_mixtures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Fibres.bilateral_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Fibres.mixture_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Fibres.rate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Fibres.vertical_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.physical_window_stationarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.stationary_decomposition_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComplexWeierstrass.Transfer.stationary_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.finite_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Takagi.good_window_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.chosen_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.stationary_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.main_of_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.measurable_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.of_ergodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Transfer.main_of_ergodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.square_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.average_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.projected_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.projected_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Noise.scale.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Noise.spread.gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Noise.sum_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Noise.sum_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Noise.normalized_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Noise.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Noise.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Noise.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Noise.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.past_branching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.derivative_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Noise.gaussian_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Shear.far_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Shear.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Shear.disintegrate_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Shear.averaged_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Shear.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Shear.cell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Shear.gain_of_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Shear.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Shear.past_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.info_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.density_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.moving_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.ae_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.zoom_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.weighted_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.weighted_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.exact_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.origin_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.exact_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.rate_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.height_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.exponent_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.rate_iff_ergodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.main_of_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.moving_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.iterated_zoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.rectangle_zoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.moving_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.rectangle_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.graph_rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.graph_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.exact_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Noise.uniform_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Shear.single_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.vector_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.vector_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.delayed_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.match_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.nearPairs_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.finite_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.large_ball_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.cover_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.mass_forces_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.local_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.perturbation_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.coarse_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.mass_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.atom_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.rounded_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.from_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.cover_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.time_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.coarse_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.fine_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.many_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.rectangle_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.select_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.Decay.ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Return.rectangle_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.shift_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.select_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.dimension_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.no_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.nonunit_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.integral_inverse_of_p_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.rational_inverse_not_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.graph_nonunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.graph_of_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremA_of_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremB_of_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremA_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremB_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.both_iff_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Conjugate.one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Conjugate.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Conjugate.exists_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Conjugate.orbit_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Conjugate.shift_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.past_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Past.exponent_of_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Conjugate.scalar_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Conjugate.slope_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Conjugate.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Conjugate.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Conjugate.delayed_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Conjugate.perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Conjugate.graph_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Conjugate.fast_of_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.both_iff_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremA_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremB_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremA_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremB_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremA_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremB_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.strip_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.gain_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.columns_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.columns_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.cluster_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.tube_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.columns_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.separated_tubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.power_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.sample_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.valueAt_zoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.compare_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.caps_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.large_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.fine_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.ready_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.favourable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.mass_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.exponent_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.graph_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.iterate_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.distinct_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.nonresonant_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.finite_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.countable_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.both_iff_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.theoremA_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.theoremB_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.statements_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.finite_per_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Response.both_outside_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.linear_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.term_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.normalized_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.good_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.sigma_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.scale_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.vector_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.critical_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.frequency_of_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.frequent_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.prefix_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.window_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.relative_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.time_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.changed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.many_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.finite_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.inner_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.gap_at_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.no_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.sharp_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.jump_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.Boundary.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.main_results' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexWeierstrass.quarter_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ComplexWeierstrass.TheoremA : Prop :=
+∀ (b a : ℝ),
+  1 < b →
+    0 < a →
+      ∀ (θ : ℕ → ℝ) (E : Set ℝ),
+        Bornology.IsBounded E →
+          MeasureTheory.NullMeasurableSet E MeasureTheory.volume →
+            MeasureTheory.volume E ≠ 0 →
+              (a ≤ 1 →
+                  ∀ (g : ℝ → ℂ),
+                    LocallyLipschitz g →
+                      ComplexWeierstrass.Dimensions (ComplexWeierstrass.curve b a θ + g) E (min 2 (1 / a)) ∧
+                        ComplexWeierstrass.Dimensions (ComplexWeierstrass.track (ComplexWeierstrass.curve b a θ + g)) E
+                          (min (3 - 2 * a) (1 / a))) ∧
+                (1 < a →
+                  ComplexWeierstrass.Dimensions (ComplexWeierstrass.curve b a θ) E 1 ∧
+                    ComplexWeierstrass.Dimensions (ComplexWeierstrass.track (ComplexWeierstrass.curve b a θ)) E 1)
+def ComplexWeierstrass.TheoremB : Prop :=
+∀ (b a : ℝ),
+  1 < b →
+    0 < a →
+      a < 1 / 2 →
+        ∃ E,
+          IsCompact E ∧
+            E ⊆ Set.Icc 0 1 ∧
+              dimH E = ENNReal.ofReal (1 - a) ∧
+                ComplexWeierstrass.BoxDimension E (1 - a) ∧
+                  dimH (ComplexWeierstrass.plusCurve b a '' E) = ENNReal.ofReal (2 - 2 * a) ∧
+                    ComplexWeierstrass.BoxDimension (ComplexWeierstrass.plusCurve b a '' E) (2 - 2 * a) ∧
+                      dimH (ComplexWeierstrass.spaceGraph (ComplexWeierstrass.plusCurve b a) E) =
+                          ENNReal.ofReal (2 - 2 * a) ∧
+                        ComplexWeierstrass.BoxDimension
+                          (ComplexWeierstrass.spaceGraph (ComplexWeierstrass.plusCurve b a) E) (2 - 2 * a)
+def ComplexWeierstrass.RoughGraphInput : Prop :=
+∀ (b a : ℝ),
+  1 < b →
+    0 < a →
+      a < 1 →
+        ∀ (θ : ℕ → ℝ),
+          ComplexWeierstrass.IntervalInput (ComplexWeierstrass.track (ComplexWeierstrass.curve b a θ))
+            (min (3 - 2 * a) (1 / a))
+def ComplexWeierstrass.CriticalImageInput : Prop :=
+∀ (b : ℝ),
+  1 < b →
+    ∀ (θ : ℕ → ℝ) (g : ℝ → ℂ),
+      LocallyLipschitz g → ComplexWeierstrass.IntervalInput (ComplexWeierstrass.curve b 1 θ + g) 1
+def ComplexWeierstrass.AlgebraicGraphInput : Prop :=
+∀ (b a : ℝ),
+  1 < b →
+    IsAlgebraic ℤ b →
+      0 < a →
+        a < 1 →
+          ∀ (θ : ℕ → ℝ),
+            ComplexWeierstrass.IntervalInput (ComplexWeierstrass.track (ComplexWeierstrass.curve b a θ))
+              (min (3 - 2 * a) (1 / a))
+def ComplexWeierstrass.Transfer.AlgebraicErgodicInput : Prop :=
+∀ (b α : ℝ),
+  1 < b → IsAlgebraic ℤ b → 0 < α → α < 1 → ComplexWeierstrass.Transfer.ErgodicHeight b (b ^ (-α)) (min 2 (1 / α))
+def ComplexWeierstrass.Transfer.ErgodicHeight : ℝ → ℝ → ℝ → Prop :=
+fun b l d =>
+  ∀ (P : MeasureTheory.Measure Weierstrass.PhaseTorus) [MeasureTheory.IsProbabilityMeasure P],
+    Ergodic (⇑ComplexWeierstrass.Transfer.phaseShift) P →
+      (∀ (w : ↥(Weierstrass.phaseGroup b)), MeasureTheory.MeasurePreserving (fun z => z + ↑w) P P) →
+        ∀ᵐ (V : Weierstrass.PhaseTorus) ∂P,
+          ComplexWeierstrass.SmallBalls (ComplexWeierstrass.Transfer.imageLaw b l V (Set.Icc 0 1)) d
+def ComplexWeierstrass.ReciprocalGraphInput : Prop :=
+∀ (b α : ℝ),
+  1 < b →
+    IsIntegral ℤ b⁻¹ →
+      0 < α →
+        α < 1 →
+          ∀ (θ : ℕ → ℝ),
+            ComplexWeierstrass.IntervalInput (ComplexWeierstrass.track (ComplexWeierstrass.curve b α θ))
+              (min (3 - 2 * α) (1 / α))
+def ComplexWeierstrass.Response.SingleBoundary : Prop :=
+∀ (b γ : ℝ),
+  1 < b →
+    IsIntegral ℤ b⁻¹ →
+      ComplexWeierstrass.Response.Jump b γ →
+        γ < 1 → (∀ (δ : ℝ), ComplexWeierstrass.Response.Jump b δ → δ = γ) → ComplexWeierstrass.Response.Sharp b (1 - γ)
+def ComplexWeierstrass.Response.ResultA : ℝ → ℝ → Prop :=
+fun b a =>
+  ∀ (θ : ℕ → ℝ) (E : Set ℝ),
+    Bornology.IsBounded E →
+      MeasureTheory.NullMeasurableSet E MeasureTheory.volume →
+        MeasureTheory.volume E ≠ 0 →
+          (a ≤ 1 →
+              ∀ (g : ℝ → ℂ),
+                LocallyLipschitz g →
+                  ComplexWeierstrass.Dimensions (ComplexWeierstrass.curve b a θ + g) E (min 2 (1 / a)) ∧
+                    ComplexWeierstrass.Dimensions (ComplexWeierstrass.track (ComplexWeierstrass.curve b a θ + g)) E
+                      (min (3 - 2 * a) (1 / a))) ∧
+            (1 < a →
+              ComplexWeierstrass.Dimensions (ComplexWeierstrass.curve b a θ) E 1 ∧
+                ComplexWeierstrass.Dimensions (ComplexWeierstrass.track (ComplexWeierstrass.curve b a θ)) E 1)
+def ComplexWeierstrass.Response.ResultB : ℝ → ℝ → Prop :=
+fun b a =>
+  a < 1 / 2 →
+    ∃ E,
+      IsCompact E ∧
+        E ⊆ Set.Icc 0 1 ∧
+          dimH E = ENNReal.ofReal (1 - a) ∧
+            ComplexWeierstrass.BoxDimension E (1 - a) ∧
+              dimH (ComplexWeierstrass.plusCurve b a '' E) = ENNReal.ofReal (2 - 2 * a) ∧
+                ComplexWeierstrass.BoxDimension (ComplexWeierstrass.plusCurve b a '' E) (2 - 2 * a) ∧
+                  dimH (ComplexWeierstrass.spaceGraph (ComplexWeierstrass.plusCurve b a) E) =
+                      ENNReal.ofReal (2 - 2 * a) ∧
+                    ComplexWeierstrass.BoxDimension (ComplexWeierstrass.spaceGraph (ComplexWeierstrass.plusCurve b a) E)
+                      (2 - 2 * a)
+def ComplexWeierstrass.Response.Verified : ℝ → ℝ → Prop :=
+fun b a =>
+  ComplexWeierstrass.Covered b a ∨
+    ComplexWeierstrass.Response.Nonresonant b a ∨
+      ∃ γ δ, ComplexWeierstrass.Response.Jump b γ ∧ ComplexWeierstrass.Response.Jump b δ ∧ γ < δ
+'SeriesCheck.checkA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeriesCheck.checkB' depends on axioms: [propext, Classical.choice, Quot.sound]
