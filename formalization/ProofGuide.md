@@ -69,6 +69,22 @@ $$
 
 If $d$ is an available lower image exponent, the argument improves it to $s-1+ad$, with strict slack at every intermediate exponent. The iteration from $d=0$ converges to $(s-1)/(1-a)$. In particular the scalar theorem for the real graph supplies $s=2-a$ and hence image exponent one. The sharp space graph input would give the full image exponent.
 
+## Compact sections
+
+The statement [compact_section](ComplexWeierstrass/Slicing.lean) applies to any complex-valued $f$ with a uniform Hölder bound for displacements at most one. Set $d=2-2\alpha$ and suppose the graph law $\mu$ on the unit time interval has lower local exponent at least $1+d$. Use the maps
+
+$$
+L_p(x,y)=\operatorname{Re}y+p_1 x+p_2\operatorname{Im}y,\qquad p\in[1,2]^2.
+$$
+
+[Directions.lean](ComplexWeierstrass/Directions.lean) bounds the probability that two points at distance at least $R$ have projected values within $\delta$ by $24\delta/R$. Indeed, if the time or imaginary coordinate separates them by $R/12$, integrate in the corresponding parameter. Otherwise the real coordinate forces separation unless the bound is already trivial.
+
+[ThinSlabs.lean](ComplexWeierstrass/ThinSlabs.lean) fixes a centre $z$ with $\mu(B(z,R))\le R^{1+u}$ at small radii. For $0<t<u<d$ the mean mass in the ball and within $\delta$ of its projected centre is at most $C_u\delta R^u$. The proof halves the radius until it reaches $\delta$. Each outer annulus costs at most $48\delta R^u$, and the terminal ball costs at most $\delta R^u$. Fatou and Borel–Cantelli bound the lower limit of the slab mass divided by $2\delta$ at radii $4\cdot 2^{-k}$ by $2^{-kt}$ for all sufficiently large $k$. Fubini and a countable choice of exponents give a common set of directions.
+
+[SliceLaw.lean](ComplexWeierstrass/SliceLaw.lean) differentiates the conditional law on a countable base relative to the projected law $\eta$. At almost every projected level $a$ the ratio of Lebesgue length to projected mass on shrinking intervals tends to a finite number $D(a)$. For a conditional sample $z$ the conditional mass of $B(z,2^{-k})$ is at most $D(a)$ times the above lower limit. This follows by inserting a ball from the base between the two balls and differentiating its conditional probability. In particular $D(a)>0$, since the sample belongs to the support of the conditional law. The same level thus has both an upper bound $\eta([a-r,a+r])\le C_a r$ and a conditional law of lower local exponent at least $d$.
+
+[SliceCover.lean](ComplexWeierstrass/SliceCover.lean) takes a maximal separated set of times on that level. Its disjoint half-radius intervals have length at least $r/2$ each inside the unit interval. Their union projects to an interval of radius $O(r^\alpha)$, so there are at most $O(r^{\alpha-1})$ such times. [SliceGeometry.lean](ComplexWeierstrass/SliceGeometry.lean) cuts each time neighbourhood into at most $O(r^{\alpha-1})$ pieces by the imaginary coordinate. The equation of the plane bounds the diameter of each piece by $7r$. These pieces give the upper graph bound and transfer the lower mass exponent to the time coordinate, at a loss of $1-\alpha$. Time is also a Lipschitz function of the two heights on this plane. This proves the matching image bound.
+
 ## What the other verified lemmas require
 
 | Code | Proven implication | Needed to apply it to the curve |
@@ -77,6 +93,6 @@ If $d$ is an available lower image exponent, the argument improves it to $s-1+ad
 | [Slab](ComplexWeierstrass/Slab.lean) | An estimate for every oriented frequency slab follows from uniform strip bounds for positive measures. | Produce one large restriction valid for every direction. A full-measure set for each fixed direction does not supply that input. |
 | [Gain](ComplexWeierstrass/Gain.lean) | Exponential decay of mean collisions on a retained mass implies strict entropy gain when the exponent times the retained mass exceeds the proposed rate. | Derive the collision estimates for the actual conditional laws, including the covariance, oscillatory and conjugate cases. |
 | [Escape](ComplexWeierstrass/Escape.lean) | Uniform small-ball escape for complex phase blocks under a flow-invariant law, by real projection and Haar averaging. | This independent estimate is optional for the critical image proof above. |
-| [Statements](ComplexWeierstrass/Statements.lean) | The image of the term-shifted series and its graph are specified. The rough graph input implies the graph law needed for slicing. | Construct one compact slice with simultaneous Hausdorff and box estimates. |
+| [Statements](ComplexWeierstrass/Statements.lean) | The image of the term-shifted series and its graph are specified. The rough graph input implies the graph law needed for slicing. | The compact slice is proved in Slicing.lean. It remains to supply the graph bound for the series. |
 
 The axiom audit verifies proofs of the displayed implications under their hypotheses. It cannot remove a hypothesis. The final criteria are unconditional terms of types `ComplexWeierstrass.TheoremA` and `ComplexWeierstrass.TheoremB`.

@@ -19,6 +19,12 @@ import ComplexWeierstrass.Mass
 import ComplexWeierstrass.Projection
 import ComplexWeierstrass.Range
 import ComplexWeierstrass.Slab
+import ComplexWeierstrass.SliceCover
+import ComplexWeierstrass.SliceGeometry
+import ComplexWeierstrass.SliceLaw
+import ComplexWeierstrass.Slicing
+import ComplexWeierstrass.ThinSlabs
+import ComplexWeierstrass.Directions
 import ComplexWeierstrass.Slope
 import ComplexWeierstrass.Statements
 import ComplexWeierstrass.Targets

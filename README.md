@@ -6,7 +6,7 @@ Contact email: <yuzhakovtimofei@gmail.com>
 
 [Read the paper (PDF)](iuzhakov-complex-weierstrass-real-bases.pdf) · [LaTeX source](iuzhakov-complex-weierstrass-real-bases.tex) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
-**Lean work in progress.** [Checked results and open goals](formalization/README.md) · [Proof guide](formalization/ProofGuide.md). Lean verifies the smooth and critical cases in full. [The critical case](formalization/ComplexWeierstrass/Critical.lean) includes every locally Lipschitz perturbation. The rough case and Theorem B remain open in Lean.
+**Lean work in progress.** [Checked results and open goals](formalization/README.md) · [Proof guide](formalization/ProofGuide.md). Lean verifies the smooth and critical cases in full. [The critical case](formalization/ComplexWeierstrass/Critical.lean) includes every locally Lipschitz perturbation. The [slicing argument](formalization/ComplexWeierstrass/Slicing.lean) proves Theorem B from Theorem A. Both still depend on the lower mass estimate for the rough space graph.
 
 ## The complex Weierstrass series
 
@@ -81,7 +81,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error iuzhakov-complex-weierstras
 
 ## Acknowledgement of assistance
 
-OpenAI's GPT models were used extensively to develop arguments, draft the text and check the proofs. The checks included separate model reviews and discussion of objections. The [Lean development](formalization/) on this branch verifies part of the preprint. The two main statements remain targets.
+OpenAI's GPT models were used extensively to develop arguments, draft the text and check the proofs. The checks included separate model reviews and discussion of objections. The [Lean development](formalization/) on this branch verifies part of the preprint. Both main statements together are equivalent in Lean to the remaining rough graph estimate.
 
 ## How to cite this preprint
 

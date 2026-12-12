@@ -59,6 +59,14 @@ run_cmd do
 #print axioms ComplexWeierstrass.critical_dimensions
 #print axioms ComplexWeierstrass.theoremA_iff_rough_graph
 #print axioms ComplexWeierstrass.plus_graph_input
+#print axioms ComplexWeierstrass.Slicing.conditional_slices
+#print axioms ComplexWeierstrass.Slicing.transverse
+#print axioms ComplexWeierstrass.Slicing.select_slice
+#print axioms ComplexWeierstrass.Slicing.time_net
+#print axioms ComplexWeierstrass.Slicing.FibreCover.time_mass
+#print axioms ComplexWeierstrass.compact_section
+#print axioms ComplexWeierstrass.theoremB_of_theoremA
+#print axioms ComplexWeierstrass.both_iff_rough_graph
 
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
