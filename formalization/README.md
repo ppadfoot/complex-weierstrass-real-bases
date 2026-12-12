@@ -45,6 +45,16 @@ For transcendental bases the phase group is the full torus. [CirclePair.lean](Co
 
 The transfer is checked, including the passage to ergodic components, measurability of the lower dimension test, compact selection of scales, and the graph bound for arbitrary phases. The planar lower estimate itself is still needed. The [proof guide](ProofGuide.md) describes the distinction between this route and the uniform coset test above.
 
+## Exact dimension for each ergodic phase law
+
+Fix any real $b>1$, $0<\alpha<1$, $\lambda=b^{-\alpha}$ and an ergodic phase probability $P$ as above. [exact_height](ComplexWeierstrass/ReturnDimension.lean) gives one number $t=t(P,b,\lambda)$ and a full set of phases on which the bilateral planar height has exact dimension $t$ for **every** finite time measure absolutely continuous with respect to length. [exact_origin](ComplexWeierstrass/StationaryOrigin.lean) gives the same local dimension at zero for the image of length on $[-1,1]$ for almost every phase. The [bounds and criterion](ComplexWeierstrass/ReturnCriterion.lean) are
+
+$$
+1\le t(P,b,\lambda)\le\min(2,1/\alpha).
+$$
+
+The missing assertion on the ergodic route is equality at the upper endpoint for every such $P$ at every algebraic base. The theorem `rate_iff_ergodic` proves equivalence to the ergodic input above. [ProofGuide.md](ProofGuide.md) describes the weight used to obtain a bounded information increment.
+
 ## All directions at once
 
 For every real $b>1$, $b^{-1}<\lambda<1$ and $0<t<1$, [common_strips](ComplexWeierstrass/CommonStrips.lean) gives increasing closed sets $E_j$ in phase and time. Each phase has a full-length union of time sections. For each $j$ the bound $B_j r^t$ holds on that section for **all** planar strips of half-width $0<r\le 1$. The direction can be chosen after the restriction. [StripMeasures.lean](ComplexWeierstrass/StripMeasures.lean) connects this estimate to the Fourier integral in an oriented frequency slab.

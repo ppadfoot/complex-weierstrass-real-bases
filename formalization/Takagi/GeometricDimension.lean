@@ -11,7 +11,7 @@ open Set Filter MeasureTheory Metric
 open scoped ENNReal Topology
 
 theorem dimension_of_geometric_rate {E : Type*} [PseudoMetricSpace E] [MeasurableSpace E]
-    (μ : Measure E) [IsProbabilityMeasure μ] (z : E) {R q L : ℝ} (hR : 0<R) (hq : 0<q) (h1 : q<1)
+    (μ : Measure E) [IsFiniteMeasure μ] (z : E) {R q L : ℝ} (hR : 0<R) (hq : 0<q) (h1 : q<1)
     (pos : ∀ n : ℕ, 0<μ (closedBall z (R*q^n)))
     (rate : Tendsto (fun n : ℕ => -Real.log (μ (closedBall z (R*q^n))).toReal / n) atTop (𝓝 L)) :
     Tendsto (fun r : ℝ => Real.log (μ (ball z r)).toReal / Real.log r) (𝓝[>] 0) (𝓝 (L/(-Real.log q))) := by

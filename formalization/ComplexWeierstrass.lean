@@ -58,6 +58,8 @@ import ComplexWeierstrass.Range
 import ComplexWeierstrass.RelativeConcentration
 import ComplexWeierstrass.Rescale
 import ComplexWeierstrass.Retained
+import ComplexWeierstrass.ReturnCriterion
+import ComplexWeierstrass.ReturnDimension
 import ComplexWeierstrass.ScalarScores
 import ComplexWeierstrass.Select
 import ComplexWeierstrass.Selected
@@ -71,10 +73,16 @@ import ComplexWeierstrass.Slicing
 import ComplexWeierstrass.Slope
 import ComplexWeierstrass.SoftBall
 import ComplexWeierstrass.Statements
+import ComplexWeierstrass.StationaryOrigin
+import ComplexWeierstrass.StationaryRate
 import ComplexWeierstrass.StationaryReturns
 import ComplexWeierstrass.StationaryTransfer
 import ComplexWeierstrass.StripMeasures
 import ComplexWeierstrass.StripStep
+import ComplexWeierstrass.TailDensity
+import ComplexWeierstrass.TailLimit
+import ComplexWeierstrass.TailScale
+import ComplexWeierstrass.TailWindow
 import ComplexWeierstrass.Targets
 import ComplexWeierstrass.ThinSlabs
 import ComplexWeierstrass.Transcendental

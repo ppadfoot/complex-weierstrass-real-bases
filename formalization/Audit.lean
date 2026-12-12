@@ -140,6 +140,24 @@ run_cmd do
 #print axioms ComplexWeierstrass.Shear.gain
 #print axioms ComplexWeierstrass.Shear.past_gain
 
+#print axioms ComplexWeierstrass.Return.info_bounded
+#print axioms ComplexWeierstrass.Return.density_fixed
+#print axioms ComplexWeierstrass.Return.moving_centre
+#print axioms ComplexWeierstrass.Return.ae_step
+#print axioms ComplexWeierstrass.Return.zoom_mass
+#print axioms ComplexWeierstrass.Return.telescope
+#print axioms ComplexWeierstrass.Return.weighted_rate
+#print axioms ComplexWeierstrass.Return.weighted_image
+#print axioms ComplexWeierstrass.Return.exact_height
+#print axioms ComplexWeierstrass.Return.origin_rate
+#print axioms ComplexWeierstrass.Return.exact_origin
+
+#print axioms ComplexWeierstrass.Return.rate_upper
+#print axioms ComplexWeierstrass.Return.height_test
+#print axioms ComplexWeierstrass.Return.exponent_bounds
+#print axioms ComplexWeierstrass.Return.rate_iff_ergodic
+#print axioms ComplexWeierstrass.Return.main_of_rate
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput

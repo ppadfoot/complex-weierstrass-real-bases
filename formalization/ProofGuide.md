@@ -200,6 +200,23 @@ $$
 4. For $|x-x'|<R^{-\delta}$ the contribution is $O(R^{-\tau-\delta h})$. On the other pairs split the slope multiplier $M$ at $R^{-\gamma}$. Below this threshold the gain is $R^{-\gamma}$. Above the threshold use $1\le R^{p\gamma}M^p$ and the Gaussian moment at $R|x-x'|$. [GainRates.lean](ComplexWeierstrass/GainRates.lean) chooses parameters so that all three exponents $\tau+\delta h$, $\tau+\gamma$, $(1-\delta)\beta-p\gamma$ exceed $t$. [MeanCollision.lean](ComplexWeierstrass/MeanCollision.lean) proves the resulting mean bound $O(R^{-s})$ for some $s>t$.
 5. The exponents are independent of the retained mass. Choose the restriction with mass $m>t/s$. [CellCollision.lean](ComplexWeierstrass/CellCollision.lean) bounds the sum of squared restricted cell masses by $e$ times the same collision integral for every partition of projected diameter at most $1/R$. [Gain.lean](ComplexWeierstrass/Gain.lean) gives an almost sure entropy gain for the original probability, with one full-measure set for all such partitions. This also covers the case of oblique or translated grid cells.
 
+## Finding the common exponent
+
+For a bilateral increment $F_V$ use the weights $w_{a,x}(y)=(1+a^2(y-x)^2)^{-1}$. Write $\mu_{a,x}=w_{a,x}\,dy$, $S_V(r)=\{y:\|F_V(y)\|_\infty\le r\}$ and $M_V(r)=\mu_{1,0}(S_V(r))$. The scaling identity gives
+
+$$
+\log M_{SV}(r)-\log M_V(\lambda r)
+=\log b+\log\frac{\mu_{b,0}(S_V(\lambda r))}{\mu_{1,0}(S_V(\lambda r))}.
+$$
+
+The right side has absolute value at most $\log b$, since $b^{-2}w_{1,0}\le w_{b,0}\le w_{1,0}$. This integrable bound holds pointwise at every scale. The positive weight on the whole line also makes all the finite weighted time measures equivalent to length.
+
+1. [TailWindow.lean](ComplexWeierstrass/TailWindow.lean) and [TailDensity.lean](ComplexWeierstrass/TailDensity.lean) bound the change of log weighted mass under a shift of the centre from $x$ to $z$ by $a|x-z|+a^2|x-z|^2$. For a fixed rational centre the ratio on a height ball converges almost everywhere by Besicovitch differentiation of equivalent finite measures.
+2. [TailLimit.lean](ComplexWeierstrass/TailLimit.lean) approximates the sampled centre by rational centres. The distortion bound is uniform in the radius, so the log ratio converges at the sampled centre. Translation invariance and Fubini give convergence at zero for almost every phase.
+3. [TailScale.lean](ComplexWeierstrass/TailScale.lean) telescopes the identity. [StationaryRate.lean](ComplexWeierstrass/StationaryRate.lean) applies the diagonal ergodic average and bounds the terminal log mass at radius one uniformly. Thus $-\log M_V(\lambda^n)/n$ tends to the integral of the limiting increment. Dividing by $-\log\lambda$ defines $t$.
+4. [ReturnDimension.lean](ComplexWeierstrass/ReturnDimension.lean) moves the centre back to a typical time. A bounded change of log mass disappears after division by $n$. Differentiation passes the exponent from weighted length to every finite absolutely continuous time law for the same phase. [StationaryOrigin.lean](ComplexWeierstrass/StationaryOrigin.lean) sandwiches the translated unweighted window between two fixed intervals at a typical time. This gives the pointwise return exponent at zero.
+5. [ReturnCriterion.lean](ComplexWeierstrass/ReturnCriterion.lean) applies the planar strip bound for the lower endpoint, the ambient dimension for the upper bound two, and the bound on the log increment for $t\le1/\alpha$. Proving equality with the smaller upper bound is the remaining task on this route.
+
 ## What the other verified lemmas require
 
 | Code | Proven implication | Needed to apply it to the curve |
