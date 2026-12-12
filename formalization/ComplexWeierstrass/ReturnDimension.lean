@@ -9,12 +9,15 @@ open scoped ENNReal Topology
 
 variable {b l L : ℝ}
 
-def Geo (μ : Measure Plane) (l L : ℝ) : Prop :=
+variable {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  [SecondCountableTopology X] [HasBesicovitchCovering X] [ProperSpace X]
+
+def Geo (μ : Measure X) (l L : ℝ) : Prop :=
   ∀ᵐ y ∂μ, Tendsto (fun n : ℕ => -Real.log (μ.real (closedBall y (l^n))) / n) atTop (𝓝 L)
 
-variable {μ ν : Measure Plane} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+variable {μ ν : Measure X} [IsFiniteMeasure ν]
 
-theorem Geo.of_ac (H : Geo μ l L) (hp : 0 < l) (hl : l < 1) (h : ν ≪ μ) :
+theorem Geo.of_ac [IsLocallyFiniteMeasure μ] (H : Geo μ l L) (hp : 0 < l) (hl : l < 1) (h : ν ≪ μ) :
     Geo ν l L := by
   have ht : Tendsto (fun n : ℕ => l^n) atTop (𝓝[>] 0) :=
     tendsto_nhdsWithin_iff.mpr ⟨tendsto_pow_atTop_nhds_zero_of_lt_one hp.le hl,
@@ -35,12 +38,13 @@ theorem Geo.of_ac (H : Geo μ l L) (hp : 0 < l) (hl : l < 1) (h : ν ≪ μ) :
       (closedBall_mem_nhds _ (pow_pos hp n))).ne' (measure_ne_top _ _)
   have pμ : 0 < μ.real (closedBall y (l^n)) :=
     ENNReal.toReal_pos ((Measure.mem_support_iff_forall _).mp hμ _
-      (closedBall_mem_nhds _ (pow_pos hp n))).ne' (measure_ne_top _ _)
+      (closedBall_mem_nhds _ (pow_pos hp n))).ne' (isCompact_closedBall _ _).measure_lt_top.ne
   simp only [Function.comp_apply, ENNReal.toReal_div,← Measure.real_def]
   rw [Real.log_div pν.ne' pμ.ne']
   ring
 
-theorem Geo.exact (H : Geo μ l L) (hp : 0 < l) (hl : l < 1) :
+omit [ProperSpace X] [HasBesicovitchCovering X] [BorelSpace X] in
+theorem Geo.exact [IsFiniteMeasure μ] (H : Geo μ l L) (hp : 0 < l) (hl : l < 1) :
     Exact μ (L/(-Real.log l)) := by
   filter_upwards [H,ae_positive_balls μ] with y hy hz
   apply dimension_of_geometric_rate μ y zero_lt_one hp hl

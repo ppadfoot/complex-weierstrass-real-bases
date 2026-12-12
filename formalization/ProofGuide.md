@@ -217,6 +217,20 @@ The right side has absolute value at most $\log b$, since $b^{-2}w_{1,0}\le w_{b
 4. [ReturnDimension.lean](ComplexWeierstrass/ReturnDimension.lean) moves the centre back to a typical time. A bounded change of log mass disappears after division by $n$. Differentiation passes the exponent from weighted length to every finite absolutely continuous time law for the same phase. [StationaryOrigin.lean](ComplexWeierstrass/StationaryOrigin.lean) sandwiches the translated unweighted window between two fixed intervals at a typical time. This gives the pointwise return exponent at zero.
 5. [ReturnCriterion.lean](ComplexWeierstrass/ReturnCriterion.lean) applies the planar strip bound for the lower endpoint, the ambient dimension for the upper bound two, and the bound on the log increment for $t\le1/\alpha$. Proving equality with the smaller upper bound is the remaining task on this route.
 
+## The moving phase in the graph law
+
+Fix $0<q<1$. The length of times in the rectangle about $(x,F_V(x))$ of radii $b^{-n}$ and $(\lambda q)^n$ is
+
+$$
+b^{-n} L^0_{S^n(V+h(x))}(q^n).
+$$
+
+[Rectangles.lean](ComplexWeierstrass/Rectangles.lean) proves this identity using closed balls in the maximum norm. For a fixed phase $U$, the quantity $\log b-n^{-1}\log L^0_U(q^n)$ tends almost surely to $L=\log b-t\log q$. Substituting $S^n U$ requires a further argument because the phase depends on $n$.
+
+[MovingVisits.lean](ComplexWeierstrass/MovingVisits.lean) proves a general interpolation theorem. Suppose $F_n$ tends almost surely to $L>0$ and $nF_n(S^n U)$ is nondecreasing for positive $n$. For any $0<u<L<v$, some set of positive measure satisfies $u<F_n<v$ beyond a common threshold. Birkhoff averages guarantee visits in both $(an,n)$ and $(n,b'n)$ for all sufficiently large $n$, for any fixed $0<a<1<b'$. Monotonicity then puts the moving observation between $au$ and $b'v$. A countable family of tolerances gives almost sure convergence. Here the monotone quantity is the negative log mass of nested rectangles.
+
+[StationaryGraph.lean](ComplexWeierstrass/StationaryGraph.lean) takes $q=b^{-1}/\lambda$. In this case the two radii are equal. Differentiation against the locally finite graph law of length on the whole line gives the asserted exponent for every finite time law absolutely continuous with respect to length.
+
 ## What the other verified lemmas require
 
 | Code | Proven implication | Needed to apply it to the curve |

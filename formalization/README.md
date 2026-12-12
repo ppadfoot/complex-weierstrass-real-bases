@@ -55,6 +55,8 @@ $$
 
 The missing assertion on the ergodic route is equality at the upper endpoint for every such $P$ at every algebraic base. The theorem `rate_iff_ergodic` proves equivalence to the ergodic input above. [ProofGuide.md](ProofGuide.md) describes the weight used to obtain a bounded information increment.
 
+[exact_graph](ComplexWeierstrass/StationaryGraph.lean) gives exact dimension $1+(1-\alpha)t$ for the bilateral space graph under the same phase law and for all finite absolutely continuous time measures. More generally, [rectangle_rate](ComplexWeierstrass/Rectangles.lean) gives the exponential mass rate $\log b-t\log q$ for time radius $b^{-n}$ and height radius $(\lambda q)^n$, for each fixed $0<q<1$. These identities hold without the missing equality for $t$.
+
 ## All directions at once
 
 For every real $b>1$, $b^{-1}<\lambda<1$ and $0<t<1$, [common_strips](ComplexWeierstrass/CommonStrips.lean) gives increasing closed sets $E_j$ in phase and time. Each phase has a full-length union of time sections. For each $j$ the bound $B_j r^t$ holds on that section for **all** planar strips of half-width $0<r\le 1$. The direction can be chosen after the restriction. [StripMeasures.lean](ComplexWeierstrass/StripMeasures.lean) connects this estimate to the Fourier integral in an oriented frequency slab.

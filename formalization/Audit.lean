@@ -158,6 +158,15 @@ run_cmd do
 #print axioms ComplexWeierstrass.Return.rate_iff_ergodic
 #print axioms ComplexWeierstrass.Return.main_of_rate
 
+#print axioms ComplexWeierstrass.Return.moving_limit
+#print axioms ComplexWeierstrass.Return.iterated_zoom
+#print axioms ComplexWeierstrass.Return.rectangle_zoom
+#print axioms ComplexWeierstrass.Return.moving_rate
+#print axioms ComplexWeierstrass.Return.rectangle_rate
+#print axioms ComplexWeierstrass.Return.graph_rect
+#print axioms ComplexWeierstrass.Return.graph_rate
+#print axioms ComplexWeierstrass.Return.exact_graph
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput

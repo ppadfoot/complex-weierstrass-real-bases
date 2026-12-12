@@ -36,6 +36,7 @@ import ComplexWeierstrass.Mass
 import ComplexWeierstrass.MeanCollision
 import ComplexWeierstrass.Mixture
 import ComplexWeierstrass.MomentGain
+import ComplexWeierstrass.MovingVisits
 import ComplexWeierstrass.NoiseIteration
 import ComplexWeierstrass.NoiseMoment
 import ComplexWeierstrass.NoiseParameters
@@ -55,6 +56,7 @@ import ComplexWeierstrass.Physical
 import ComplexWeierstrass.Progression
 import ComplexWeierstrass.Projection
 import ComplexWeierstrass.Range
+import ComplexWeierstrass.Rectangles
 import ComplexWeierstrass.RelativeConcentration
 import ComplexWeierstrass.Rescale
 import ComplexWeierstrass.Retained
@@ -73,6 +75,7 @@ import ComplexWeierstrass.Slicing
 import ComplexWeierstrass.Slope
 import ComplexWeierstrass.SoftBall
 import ComplexWeierstrass.Statements
+import ComplexWeierstrass.StationaryGraph
 import ComplexWeierstrass.StationaryOrigin
 import ComplexWeierstrass.StationaryRate
 import ComplexWeierstrass.StationaryReturns
