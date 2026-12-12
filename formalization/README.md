@@ -83,6 +83,8 @@ To conclude the dimension theorem one still needs to construct the magnification
 
 [Past.mass_gain](ComplexWeierstrass/MassGain.lean) gives a strict power saving for the actual perturbed series under two single-scale bounds. The first is a collision bound for rounded times. The second is a uniform box bound for the corresponding conditional heights. Only one time scale and one height scale are tested. [Past.delayed_error](ComplexWeierstrass/DelayedHeight.lean) gives the uniform approximation error, and [Past.coarse_fine](ComplexWeierstrass/LocalPairs.lean) converts large fine-scale masses to a lower bound for close pairs. [ProofGuide.md](ProofGuide.md) lists the precise normalization and the missing application to typical phases. The hypotheses on the rounded law still have to be established.
 
+[finite_obstruction](ComplexWeierstrass/FiniteObstruction.lean) removes the hypotheses about auxiliary laws. It uses a set of ordinary times of length at least $1/2$, two coarse height estimates, three rectangular estimates and a fine return estimate for a large fraction of perturbations. The [proof guide](ProofGuide.md) describes the selection and rounding argument. The remaining step for this criterion is to realize these simultaneous mass estimates with compatible exponents.
+
 ## Compact sections
 
 [compact_section](ComplexWeierstrass/Slicing.lean) is a general slicing theorem for a complex-valued $\alpha$-Hölder function. Given a lower local dimension of at least $3-2\alpha$ for its graph measure, it constructs a compact set of times of Hausdorff and box dimension $1-\alpha$. Its image and space graph both have Hausdorff and box dimension $2-2\alpha$. The construction uses the same level for every exponent and all three sets.

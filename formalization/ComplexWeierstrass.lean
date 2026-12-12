@@ -11,6 +11,7 @@ import ComplexWeierstrass.CirclePair
 import ComplexWeierstrass.CommonStrips
 import ComplexWeierstrass.Comparison
 import ComplexWeierstrass.Components
+import ComplexWeierstrass.CoverGain
 import ComplexWeierstrass.Covers
 import ComplexWeierstrass.Critical
 import ComplexWeierstrass.Cubes
@@ -24,6 +25,7 @@ import ComplexWeierstrass.Empirical
 import ComplexWeierstrass.ErgodicStationary
 import ComplexWeierstrass.Escape
 import ComplexWeierstrass.FiniteGain
+import ComplexWeierstrass.FiniteObstruction
 import ComplexWeierstrass.FreeAngles
 import ComplexWeierstrass.Gain
 import ComplexWeierstrass.GainRates
@@ -36,7 +38,9 @@ import ComplexWeierstrass.LargeBalls
 import ComplexWeierstrass.LiftDensity
 import ComplexWeierstrass.Local
 import ComplexWeierstrass.LocalFourier
+import ComplexWeierstrass.LocalGeometry
 import ComplexWeierstrass.LocalPairs
+import ComplexWeierstrass.ManyHits
 import ComplexWeierstrass.Mass
 import ComplexWeierstrass.MassGain
 import ComplexWeierstrass.MeanCollision
@@ -63,14 +67,17 @@ import ComplexWeierstrass.Physical
 import ComplexWeierstrass.Progression
 import ComplexWeierstrass.Projection
 import ComplexWeierstrass.Range
+import ComplexWeierstrass.RectangleGain
 import ComplexWeierstrass.Rectangles
 import ComplexWeierstrass.RelativeConcentration
 import ComplexWeierstrass.Rescale
 import ComplexWeierstrass.Retained
 import ComplexWeierstrass.ReturnCriterion
 import ComplexWeierstrass.ReturnDimension
+import ComplexWeierstrass.RoundedTime
 import ComplexWeierstrass.ScalarScores
 import ComplexWeierstrass.Select
+import ComplexWeierstrass.SelectCell
 import ComplexWeierstrass.Selected
 import ComplexWeierstrass.ShearLaw
 import ComplexWeierstrass.Simultaneous
@@ -95,6 +102,7 @@ import ComplexWeierstrass.TailScale
 import ComplexWeierstrass.TailWindow
 import ComplexWeierstrass.Targets
 import ComplexWeierstrass.ThinSlabs
+import ComplexWeierstrass.TimeCover
 import ComplexWeierstrass.Transcendental
 import ComplexWeierstrass.TwoCoordinates
 import ComplexWeierstrass.TwoHalves

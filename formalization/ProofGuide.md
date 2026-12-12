@@ -252,6 +252,23 @@ Conversely, let $r=q^n/(8R)$, and fix a coarse ball of radius $d$ about $y$. For
 
 If $\mu(G_z)\ge 1/2$ for a set of perturbations of Haar measure at least $1/2$, the two bounds imply $m\le 8MK R^{-v}$. [MassGain.lean](ComplexWeierstrass/MassGain.lean) absorbs the fixed loss, obtaining $m\le MR^{-s}$ for some $s>t$ at all sufficiently large $R$. To deduce the target equality by this route, one still needs to construct the rounded laws and the coarse ball with all the stated bounds for typical phases under the assumption $t<\min(2,1/\alpha)$. The estimate alone does not assert such existence.
 
+## Removing the auxiliary measures from the finite criterion
+
+[FiniteObstruction.lean](ComplexWeierstrass/FiniteObstruction.lean) gives a sufficient list of ball and rectangle hypotheses for the preceding gain. In the notation above put $p=q^n$. Take a measurable $G\subset[0,1]$ of length at least $1/2$. Suppose every $x\in G$ satisfies the following estimates.
+
+* The height mass on the unit interval at radius $p$ is at least $L$. The height mass for times in $[-1,2]$ at radius $(7+2(D+1))p$ is at most $M$.
+* For the joint time and height mass with centre $(x,f(x))$, the radii $(\epsilon/2,p)$ give mass at least $a$. The radii $(4R^{-\delta},4p)$ and $(2\epsilon,2p/R)$ give mass at most $B$ and $J$ respectively.
+* For at least $7/8$ of the perturbations, the perturbed unit-interval height mass at $g_z(x)$ and radius $p/(8R)$ is at least $m$.
+
+For $0<\epsilon\le R^{-1}$ and $D\epsilon\le 1/(8R)$, require $CL\ge2$, $Mw\le a/4$, $CB\le R^{-\delta h}$, $CJ\le wR^{-\tau}$, with positive $C,w$. Here $C$ bounds a time density. The Taylor error condition uses the separate constant called `curvature` in the code.
+
+1. [SelectCell.lean](ComplexWeierstrass/SelectCell.lean) covers the image of $G$ by at most $1/L$ balls of radius $2p$. Some ball retains length at least $L/2$. Normalize this restriction to get a probability dominated by $C$ times length.
+2. [LocalGeometry.lean](ComplexWeierstrass/LocalGeometry.lean) and [RectangleGain.lean](ComplexWeierstrass/RectangleGain.lean) pack time intervals of radius $\epsilon/2$ against length in an enlarged height ball. Their doubled intervals cover the sampled times up to a null set. The number of intervals times $w$ is at most $1/4$. The two upper rectangular estimates bound the time marginal and the joint masses in each small box.
+3. [TimeCover.lean](ComplexWeierstrass/TimeCover.lean) rounds time measurably. [RoundedTime.lean](ComplexWeierstrass/RoundedTime.lean) discards bins of mass below $w$, losing at most $1/4$ of the probability. The conditional kernel on each retained atom satisfies the desired uniform box bound. It is set to zero outside the retained range.
+4. [ManyHits.lean](ComplexWeierstrass/ManyHits.lean) uses Fubini to get at least $3/4$ of the sampled mass for at least half the perturbations. After discarding the light bins at least half remains. [CoverGain.lean](ComplexWeierstrass/CoverGain.lean) applies the preceding gain with both single-scale constants equal to one.
+
+The conclusion is $m\le M R^{-s}$ with $s>t$ uniform in the phase and the observation scale. The statement specifies every hypothesis explicitly. It still requires a simultaneous choice of the ordinary time set and the parameters in order to exclude a dimension drop.
+
 ## What the other verified lemmas require
 
 | Code | Proven implication | Needed to apply it to the curve |

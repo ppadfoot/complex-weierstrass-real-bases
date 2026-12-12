@@ -98,7 +98,7 @@ run_cmd do
 #print axioms ComplexWeierstrass.Transfer.stationary_decomposition_invariance
 #print axioms ComplexWeierstrass.Transfer.stationary_passes
 #print axioms ComplexWeierstrass.Transfer.finite_passes
-#print axioms ComplexWeierstrass.Takagi.good_window_progression
+#print axioms Takagi.good_window_progression
 #print axioms ComplexWeierstrass.Transfer.chosen_count
 #print axioms ComplexWeierstrass.Transfer.stationary_transfer
 #print axioms ComplexWeierstrass.Transfer.main_of_stationary
@@ -184,6 +184,18 @@ run_cmd do
 #print axioms ComplexWeierstrass.Past.perturbation_size
 #print axioms ComplexWeierstrass.Past.coarse_fine
 #print axioms ComplexWeierstrass.Past.mass_gain
+
+#print axioms ComplexWeierstrass.Past.atom_kernel
+#print axioms ComplexWeierstrass.Past.rounded_kernel
+#print axioms ComplexWeierstrass.Past.from_cover
+#print axioms ComplexWeierstrass.Past.cover_gain
+#print axioms ComplexWeierstrass.Past.time_cover
+#print axioms ComplexWeierstrass.Past.coarse_time
+#print axioms ComplexWeierstrass.Past.fine_box
+#print axioms ComplexWeierstrass.Past.many_hits
+#print axioms ComplexWeierstrass.Past.rectangle_gain
+#print axioms ComplexWeierstrass.Past.select_cell
+#print axioms ComplexWeierstrass.Past.finite_obstruction
 
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
