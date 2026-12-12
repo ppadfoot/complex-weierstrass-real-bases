@@ -4,7 +4,7 @@ These notes describe replacements for parts of the manuscript and give the exact
 
 ## A direct proof in the differentiable range
 
-The formal proof avoids importing an escape theorem for analytic profiles into this part of the argument. Its critical ingredient concerns a **single level** of the unperturbed curve when $a=1$. The argument below proves that all such levels are null. It leaves the sharp critical image dimension open.
+The formal proof avoids importing an escape theorem for analytic profiles into this part of the argument. Its critical ingredient concerns a **single level** of the unperturbed curve when $a=1$. The argument below proves that all such levels are null. A separate proof below gives the sharp critical image dimension even with a locally Lipschitz perturbation.
 
 ### Isolating a frequency
 
@@ -39,6 +39,20 @@ For $0<a<1$, the projection bound below implies that the image measure of $W_a$ 
 
 [derivative_smallBalls](ComplexWeierstrass/Derivative.lean) partitions the regular times into countably many sets with a common inverse Lipschitz bound on each set. On each restriction an image ball of radius $r$ receives mass at most a constant times $r$. Differentiation of measures compares these restricted pushforwards with the total pushforward at typical centres of each restriction. This proves the lower mass exponent one even when distinct arcs intersect. Combining the upper bounds gives [smooth_dimensions](ComplexWeierstrass/Isolation.lean).
 
+## The critical image
+
+For $\alpha=1$ we use one coordinate of the curve. Write $\tau=2\pi$ and
+
+$$
+A_n(x)=-\tau^2\sum_{j<n}\cos(\tau(b^jx+\theta_j)).
+$$
+
+[Visits.lean](ComplexWeierstrass/Visits.lean) proves that for each $D$ and each $\delta>0$ there is an integer $M>0$ such that, for almost every $x$ on a unit interval, at most $\delta nM$ of the first $nM$ slopes satisfy $|A_i(x)|\le D$ once $n$ is large. Within a block of length $L$, choose one hit as the reference if there is any. Other hits differ from it by at most $2D$. A continuous majorant takes the maximum over the $L$ possible references and tapers to zero at distance $2D+1$. The scalar Haar occupation theorem bounds its average uniformly in the initial phases. The window comparison for the ratio $b^L$ transfers this bound to physical phases. Discarding an initial fraction of the blocks costs at most their total length. This argument allows the incoming slope to depend on the entire previous path.
+
+[Slope.lean](ComplexWeierstrass/Slope.lean) uses the mean value theorem for the sine terms and a geometric tail estimate. For $|y-x|\le b^{-i}$, the error in replacing $-\tau\operatorname{Im}(W(y)-W(x))$ by $(y-x)A_i(x)$ is at most $C_b b^{-i}$. On one compact interval the perturbation adds at most a constant times $b^{-i}$. Thus when $|A_i(x)|>D$ for a sufficiently large fixed $D$, preimages of a common ball of radius at most $b^{-i}$ in that interval within distance $b^{-i}$ of $x$ lie within distance $b^{-i-1}/2$ of it.
+
+[Critical.lean](ComplexWeierstrass/Critical.lean) restricts to sets with a common starting index for the occupation bound. A tree of intervals at radii $b^{-i}$ requires at most $\lceil b\rceil$ children at each bad step and one at each good step. The preimage length at depth $J=nM$ is at most $\lceil b\rceil^{\lfloor\delta J\rfloor}b^{-J}$. Every exponent below one follows by taking $\delta$ small and interpolating between consecutive sampled radii. Differentiation compares the restricted measures with the total measure. Countably many unit intervals suffice for every bounded time set.
+
 ## From the space graph to the planar image
 
 [Range.lean](ComplexWeierstrass/Range.lean) uses a continuous thickening of time. Let $f$ be the curve with its perturbation, $\mu$ the restriction of length to $E$, and $\nu=f_*\mu$. Let $J$ be a larger bounded interval containing all points within distance one of $E$. Use $\sigma=f_*(\ell|_J)$ with unnormalized length $\ell$.
@@ -62,7 +76,7 @@ If $d$ is an available lower image exponent, the argument improves it to $s-1+ad
 | [Branches](ComplexWeierstrass/Branches.lean), [Dimension](ComplexWeierstrass/Dimension.lean), [Joint](ComplexWeierstrass/Joint.lean) | A labelled product similarity process has a conditional information identity. With a visible cell, the horizontal and conditional vertical rates add to the joint rate. | Construct the actual stationary magnifications, sampling law, branch dynamics and ergodic components. Identify their rates with the return exponents. |
 | [Slab](ComplexWeierstrass/Slab.lean) | An estimate for every oriented frequency slab follows from uniform strip bounds for positive measures. | Produce one large restriction valid for every direction. A full-measure set for each fixed direction does not supply that input. |
 | [Gain](ComplexWeierstrass/Gain.lean) | Exponential decay of mean collisions on a retained mass implies strict entropy gain when the exponent times the retained mass exceeds the proposed rate. | Derive the collision estimates for the actual conditional laws, including the covariance, oscillatory and conjugate cases. |
-| [Escape](ComplexWeierstrass/Escape.lean) | Uniform small-ball escape for complex phase blocks under a flow-invariant law, by real projection and Haar averaging. | Transfer to prescribed phases and run the critical time-cell count. |
+| [Escape](ComplexWeierstrass/Escape.lean) | Uniform small-ball escape for complex phase blocks under a flow-invariant law, by real projection and Haar averaging. | This independent estimate is optional for the critical image proof above. |
 | [Statements](ComplexWeierstrass/Statements.lean) | The image of the term-shifted series and its graph are specified. The rough graph input implies the graph law needed for slicing. | Construct one compact slice with simultaneous Hausdorff and box estimates. |
 
 The axiom audit verifies proofs of the displayed implications under their hypotheses. It cannot remove a hypothesis. The final criteria are unconditional terms of types `ComplexWeierstrass.TheoremA` and `ComplexWeierstrass.TheoremB`.

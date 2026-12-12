@@ -53,6 +53,11 @@ run_cmd do
 #print axioms ComplexWeierstrass.critical_level_null
 #print axioms ComplexWeierstrass.smooth_dimensions
 #print axioms ComplexWeierstrass.theoremA_iff_two_inputs
+#print axioms ComplexWeierstrass.Critical.sparse
+#print axioms ComplexWeierstrass.Critical.contracts
+#print axioms ComplexWeierstrass.critical_input
+#print axioms ComplexWeierstrass.critical_dimensions
+#print axioms ComplexWeierstrass.theoremA_iff_rough_graph
 #print axioms ComplexWeierstrass.plus_graph_input
 
 #print ComplexWeierstrass.TheoremA

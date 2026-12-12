@@ -220,7 +220,7 @@ theorem smooth_input : SmoothImageInput := by
       (by rw [interior_Icc]; exact ⟨0,neg_lt_zero.mpr hR,hR⟩)).ne'
   exact (smooth_dimensions hb ha θ (isBounded_Icc _ _) hp).1.2.2.smallBalls
 
-/-- The two unresolved assertions for A, after proving the whole smooth case. -/
+/-- An intermediate characterization after the smooth case. -/
 theorem theoremA_iff_two_inputs : TheoremA ↔ RoughGraphInput ∧ CriticalImageInput := by
   rw [theoremA_iff_inputs]
   exact ⟨fun h => ⟨h.1,h.2.1⟩,fun h => ⟨h.1,h.2,smooth_input⟩⟩

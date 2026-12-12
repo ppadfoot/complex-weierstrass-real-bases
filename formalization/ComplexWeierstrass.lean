@@ -4,6 +4,7 @@ import ComplexWeierstrass.Box
 import ComplexWeierstrass.Branches
 import ComplexWeierstrass.Comparison
 import ComplexWeierstrass.Covers
+import ComplexWeierstrass.Critical
 import ComplexWeierstrass.Cubes
 import ComplexWeierstrass.Curve
 import ComplexWeierstrass.Derivative
@@ -18,5 +19,7 @@ import ComplexWeierstrass.Mass
 import ComplexWeierstrass.Projection
 import ComplexWeierstrass.Range
 import ComplexWeierstrass.Slab
+import ComplexWeierstrass.Slope
 import ComplexWeierstrass.Statements
 import ComplexWeierstrass.Targets
+import ComplexWeierstrass.Visits

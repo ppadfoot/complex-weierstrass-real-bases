@@ -1,6 +1,6 @@
 # Complex Weierstrass curves in Lean 4
 
-**Partial formalization of [the preprint](../iuzhakov-complex-weierstrass-real-bases.pdf).** The smooth case is complete. The critical graph is complete. The rough case, the critical image, and Theorem B are open in this Lean development.
+**Partial formalization of [the preprint](../iuzhakov-complex-weierstrass-real-bases.pdf).** Lean verifies the smooth and critical cases in full. The rough case and Theorem B are open in this Lean development.
 
 [Statements](ComplexWeierstrass/Statements.lean) · [Proof guide](ProofGuide.md) · [Audit](Audit.lean)
 
@@ -14,6 +14,7 @@ The series has arbitrary real base $b>1$ and arbitrary prescribed phases. We use
 | --- | --- | --- |
 | $\alpha>1$ | All six conclusions for $g=0$, with common dimension one | [smooth_dimensions](ComplexWeierstrass/Isolation.lean) |
 | $\alpha\ge 1$ | All three graph conclusions for every locally Lipschitz $g$ | [graph_endpoint_dimensions](ComplexWeierstrass/Targets.lean) |
+| $\alpha=1$ | All six conclusions for every locally Lipschitz $g$, with common dimension one | [critical_dimensions](ComplexWeierstrass/Critical.lean) |
 | $\alpha=1$ | Every level of the unperturbed curve has zero length on bounded measurable time sets | [critical_level_null](ComplexWeierstrass/Isolation.lean) |
 | $0<\alpha<1$ | Both sharp upper bounds for Hausdorff dimension, upper box dimension, and upper local dimension | [upper_bounds](ComplexWeierstrass/Bounds.lean), [curve_covers](ComplexWeierstrass/Covers.lean), [local_upper](ComplexWeierstrass/Local.lean) |
 | $0<\alpha<1$ | Image lower bound $1$ and graph lower bound $2-\alpha$, including lower mass exponents | [projection_bounds](ComplexWeierstrass/Projection.lean), [graph_lower](ComplexWeierstrass/Bounds.lean) |
@@ -23,19 +24,15 @@ Theorems in the last three rows allow every locally Lipschitz perturbation. An u
 
 ## Outstanding statements
 
-[theoremA_iff_two_inputs](ComplexWeierstrass/Isolation.lean) proves the equivalence
+[theoremA_iff_rough_graph](ComplexWeierstrass/Critical.lean) proves the equivalence
 
 $$
-\text{TheoremA}\quad\Longleftrightarrow\quad
-\text{RoughGraphInput}\ \land\ \text{CriticalImageInput}.
+\text{TheoremA}\quad\Longleftrightarrow\quad\text{RoughGraphInput}.
 $$
 
-These are [defined propositions](ComplexWeierstrass/Statements.lean). Neither input is supplied as an axiom. Both concern every symmetric interval $[-R,R]$ of positive radius. Write $\mu$ for the appropriate pushforward of normalized length. The required ball bound is that for each $0\le t<d$, almost every centre $z$ satisfies $\mu(B(z,r))\le r^t$ for all sufficiently small $r>0$.
+The [remaining proposition](ComplexWeierstrass/Statements.lean) concerns the unperturbed space graph with $0<\alpha<1$ on each symmetric interval $[-R,R]$ of positive radius. Write $\mu$ for the pushforward of normalized length and $d=\min(3-2\alpha,1/\alpha)$. For every $0\le t<d$ one needs $\mu(B(z,r))\le r^t$ for almost every centre $z$ and all sufficiently small $r>0$. The input is an explicit hypothesis wherever needed.
 
-1. Prove this for the unperturbed space graph with $0<\alpha<1$ and $d=\min(3-2\alpha,1/\alpha)$.
-2. Prove this for the planar image at $\alpha=1$ with $d=1$, including every locally Lipschitz perturbation.
-
-Theorem B requires the compact exceptional time set. [plus_graph_input](ComplexWeierstrass/Statements.lean) derives the graph law needed for the slicing argument from the first input. The slicing construction is still missing.
+Theorem B requires the compact exceptional time set. [plus_graph_input](ComplexWeierstrass/Statements.lean) derives the graph law needed for the slicing argument from the rough graph input. The slicing construction is still missing.
 
 ## Reproduce the checks
 
@@ -48,7 +45,7 @@ bash verify.sh
 
 `lake exe cache get` downloads precompiled Mathlib dependencies and can be omitted if the cache is present. The toolchain is Lean 4.33.1. The [manifest](lake-manifest.json) pins Mathlib and the real Weierstrass project. The entry point [ComplexWeierstrass.lean](ComplexWeierstrass.lean) imports the project modules.
 
-The script scans proof sources for proof bypasses, runs Lake, and invokes Lean on the audit. The audit checks transitive axiom dependencies of declarations in the two project namespaces against `propext`, `Classical.choice` and `Quot.sound`. It prints selected dependencies, both targets, and both residual inputs. It does not certify the existence of proofs of the targets.
+The script scans proof sources for proof bypasses, runs Lake, and invokes Lean on the audit. The audit checks transitive axiom dependencies of declarations in the two project namespaces against `propext`, `Classical.choice` and `Quot.sound`. It prints selected dependencies, both targets, and the remaining input and the critical statement. It does not certify the existence of proofs of the targets.
 
 ## Source lineage
 

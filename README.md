@@ -6,7 +6,7 @@ Contact email: <yuzhakovtimofei@gmail.com>
 
 [Read the paper (PDF)](iuzhakov-complex-weierstrass-real-bases.pdf) · [LaTeX source](iuzhakov-complex-weierstrass-real-bases.tex) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
-**Lean work in progress.** [Checked results and open goals](formalization/README.md) · [Proof guide](formalization/ProofGuide.md). The full smooth case and the critical graph are verified. The rough case, the critical image and Theorem B remain open in Lean.
+**Lean work in progress.** [Checked results and open goals](formalization/README.md) · [Proof guide](formalization/ProofGuide.md). Lean verifies the smooth and critical cases in full. [The critical case](formalization/ComplexWeierstrass/Critical.lean) includes every locally Lipschitz perturbation. The rough case and Theorem B remain open in Lean.
 
 ## The complex Weierstrass series
 
