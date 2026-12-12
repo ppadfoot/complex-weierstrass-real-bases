@@ -24,9 +24,9 @@ private theorem continuous_harmonicCos : Continuous harmonicCos := by
   simp_rw [harmonicCos_coe]
   fun_prop
 
-private def cropTime (u : ℝ) := max (-1) (min u 1)
+def cropTime (u : ℝ) := max (-1) (min u 1)
 
-private theorem continuous_cropped_increment {b l : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1) :
+theorem continuous_cropped_increment {b l : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1) :
     Continuous (fun p : PhaseTorus × ℝ ↦ circleIncrement b l p.1 (cropTime p.2)) := by
   let τ (p : PhaseTorus × ℝ) := cropTime p.2
   let Z (p : PhaseTorus × ℝ) (j : ℤ) : ℝ := AddCircle.equivIco 1 0 (p.1 j)
@@ -90,7 +90,7 @@ private theorem cut_cont {b l : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1
     H.abs.max (H.comp ((continuous_offset.comp continuous_fst).prodMk continuous_snd)).abs
   exact continuous_const.max (continuous_const.min (continuous_const.sub (ht.div_const _)))
 
-private theorem smooth_test (μ : Measure ℝ) [IsFiniteMeasure μ] {r : ℝ} (hr : 0 < r)
+theorem smooth_test (μ : Measure ℝ) [IsFiniteMeasure μ] {r : ℝ} (hr : 0 < r)
     (F : ℝ → ℝ) (hF : Measurable F) (g : ℝ → ℝ) (hg : Integrable g μ)
     (eq : ∀ x, g x = max 0 (min 1 (2-F x/r))) :
     μ {x | F x ≤ r} ≤ ENNReal.ofReal (∫ x, g x ∂μ) ∧
@@ -166,8 +166,20 @@ private theorem avg_le {b l r : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1
   norm_num
 
 set_option maxHeartbeats 600000 in
-theorem scores {b l s : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
-    (H : Simultaneous b l s) : Scores b l s := by
+theorem score_test {b l s : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
+    (R : PhaseTorus → ℝ → Set ℝ) (A₀ : ℝ → PhaseTorus → ℝ)
+    (cont : ∀ r, Continuous (A₀ r))
+    (bounds : ∀ r, 0 < r → ∀ V, volume (R V r) ≤ ENNReal.ofReal (A₀ r V) ∧
+      ENNReal.ofReal (A₀ r V) ≤ volume (R V (2*r)))
+    (upper : ∀ r, 0 < r → ∀ V, A₀ r V ≤ 2)
+    (H : ∀ C : ℝ, 0 < C → ∀ h : ℝ, 0 < h → h < s → ∀ ε : ℝ, 0 < ε →
+      ∀ᶠ q : ℕ in atTop, ∀ ω : PhaseTorus,
+        phaseHaar b {z : phaseGroup b | ENNReal.ofReal ((l^q)^h) <
+          volume (R (ω+z.val) (C*l^q))} ≤ ENNReal.ofReal ε) :
+    ∀ C : ℝ, 0 < C → ∀ u : ℝ, 0 < u → u < s →
+    ∃ q : ℕ, 0 < q ∧ ∃ f : C(PhaseTorus,ℝ),
+      (∀ V, volume (R V (C*l^q)) ≤ ENNReal.ofReal (Real.exp (-f V)/4)) ∧
+      ∀ ω : PhaseTorus, q*u*(-Real.log l) ≤ ∫ z : phaseGroup b, f (ω+z.val) ∂phaseHaar b := by
   intro C hC u hu hu'
   obtain ⟨h,huh,hh⟩ := exists_between hu'
   have hh0 := hu.trans huh
@@ -190,16 +202,15 @@ theorem scores {b l s : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
   have hr : 0 < r := by unfold r;positivity
   have hc : 0 < c := by unfold c;positivity
   have hc1 : c ≤ 1 := Real.rpow_le_one (by positivity) (pow_le_one₀ hl₀.le hl'.le) hh0.le
-  let A := avg b l r
-  have hA : Continuous A := continuous_parametric_integral_of_continuous
-    (μ := volume) (cut_cont hb hl hl' r) isCompact_Icc
+  let A := A₀ r
+  have hA : Continuous A := cont r
   let g (V : PhaseTorus) := -Real.log (4*max c (A V))
   have pos (V : PhaseTorus) : 0 < 4*max c (A V) :=
     mul_pos (by norm_num) (hc.trans_le (le_max_left _ _))
   have hg : Continuous g := (Continuous.log
     (continuous_const.mul (continuous_const.max hA)) (fun V => (pos V).ne')).neg
   refine ⟨q,hq,⟨g,hg⟩,fun V => ?_,fun ω => ?_⟩
-  · refine (sandwich hb hl hl' hr V).1.trans (ENNReal.ofReal_le_ofReal ?_)
+  · refine (bounds r hr V).1.trans (ENNReal.ofReal_le_ofReal ?_)
     change A V ≤ Real.exp (-g V)/4
     unfold g
     rw [neg_neg,Real.exp_log (pos V)]
@@ -216,7 +227,7 @@ theorem scores {b l s : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
       have e : 2*r = 2*C*l^q := by unfold r;ring
       rw [← e]
       exact ((ENNReal.ofReal_lt_ofReal_iff (hc.trans h')).mpr h').trans_le
-        (sandwich hb hl hl' hr _).2
+        (bounds r hr _).2
     have hmass : 1-ε ≤ μ.real Bᶜ := by
       rw [measureReal_compl mB,probReal_univ]
       have hsmall := ENNReal.toReal_mono ENNReal.ofReal_ne_top small
@@ -233,7 +244,7 @@ theorem scores {b l s : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
       · rw [indicator_of_notMem (notMem_compl_iff.mpr hz),zero_sub]
         apply neg_le_neg
         apply Real.log_le_log (pos _)
-        have hi : A (ω+z.val) ≤ 2 := avg_le hb hl hl' hr _
+        have hi : A (ω+z.val) ≤ 2 := upper r hr _
         linarith [max_le (by linarith : c ≤ 2) hi]
       · rw [indicator_of_mem (mem_compl hz)]
         unfold g
@@ -255,6 +266,13 @@ theorem scores {b l s : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
     unfold D at *
     linarith
 
+
+theorem scores {b l s : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
+    (H : Simultaneous b l s) : Scores b l s := by
+  exact score_test hb hl hl' (returns b l) (avg b l)
+    (fun r => continuous_parametric_integral_of_continuous
+      (μ := volume) (cut_cont hb hl hl' r) isCompact_Icc)
+    (fun _ => sandwich hb hl hl') (fun _ => avg_le hb hl hl') H
 
 def SimultaneousInput : Prop :=
   ∀ b α : ℝ, 1 < b → 0 < α → α < 1 → Simultaneous b (b^(-α)) (min 2 (1/α))

@@ -112,12 +112,41 @@ $$
 
 [SliceCover.lean](ComplexWeierstrass/SliceCover.lean) takes a maximal separated set of times on that level. Its disjoint half-radius intervals have length at least $r/2$ each inside the unit interval. Their union projects to an interval of radius $O(r^\alpha)$, so there are at most $O(r^{\alpha-1})$ such times. [SliceGeometry.lean](ComplexWeierstrass/SliceGeometry.lean) cuts each time neighbourhood into at most $O(r^{\alpha-1})$ pieces by the imaginary coordinate. The equation of the plane bounds the diameter of each piece by $7r$. These pieces give the upper graph bound and transfer the lower mass exponent to the time coordinate, at a loss of $1-\alpha$. Time is also a Lipschitz function of the two heights on this plane. This proves the matching image bound.
 
+## One restriction for every direction
+
+Let $F_V$ be the two-sided increment in the plane and $\lambda\in(b^{-1},1)$. Write $X$ for the phase torus. [ScalarScores.lean](ComplexWeierstrass/ScalarScores.lean) obtains the scalar anchored estimate from the real project, including the two algebraic branches. This supplies a continuous test for the length of scalar returns with any prescribed aperture and any exponent below one.
+
+[UniformWindows.lean](ComplexWeierstrass/UniformWindows.lean) considers $w\mapsto f(\,\cdot+w)$ as a continuous map from $X$ into $C(X,\mathbb R)$ with the uniform norm. Approximate its image by finitely many translates and subtract the approximation error from each test. Each resulting minorant inherits the Haar lower bound with just this error as loss. There are finitely many exceptional sets of physical times to discard. Thus a single lower bound applies at those times for every fixed translation of the test at all steps of the window. A common rotation of the harmonics is such a translation. The proof does not allow the translation to change between successive steps.
+
+For a target $t<1$ choose $t<u<1$ in the scalar test. Write $a=-\log\lambda$ and $q$ for its block length. Choose $d>a$ large and the approximation error $\delta>0$ small so that
+
+$$
+\left(\frac1{qa}-\frac1{qd}\right)(qua-\delta)>t.
+$$
+
+[StripStep.lean](ComplexWeierstrass/StripStep.lean) uses exact recentering of the bilateral series. Count returns for indices from $\lceil K/(qd)\rceil$ to $\lfloor K/(qa)\rfloor-1$. Integrate the local bounds over starting intervals to cancel the initial radius, obtaining a total strip mass at most $6e^{-Kt}$ at half-width $e^{-K}$. [CommonStrips.lean](ComplexWeierstrass/CommonStrips.lean) imposes the continuous window inequalities for all sufficiently large $K$, using the starting index as an exhaustion parameter. Their intersection is closed, even with the universal quantifier over translations. Interpolation gives all half-widths up to one. The two coordinates of $F_V$ differ by a quarter turn in the input phases, so [StripMeasures.lean](ComplexWeierstrass/StripMeasures.lean) realizes each unit projection by a single phase rotation.
+
+## From restrictions to conditional mixtures
+
+A configuration $x$ specifies a phase $V$, centre $p$ and dilation $r\ge1$. Write $Z_x(u)=p+rF_V(u)$, $\ell$ for uniform length on $[0,1]$, $\eta_x=(Z_x)_*\ell$, and $\kappa_x$ for the component law. Suppose $\kappa_x\ll\eta_x$ almost surely under the chosen mixing law. This follows from the domination in §5 of the manuscript. [LiftDensity.lean](ComplexWeierstrass/LiftDensity.lean) uses a jointly measurable version of the Radon–Nikodym derivative. With increasing good sets $D_j$ of configurations and times, form
+
+$$
+\kappa_{x,j}=(Z_x)_*\left(\mathbf{1}_{D_j}(x,u)
+\min\left(j,\frac{d\kappa_x}{d\eta_x}(Z_x(u))\right)d\ell(u)\right).
+$$
+
+These kernels increase to the component law when the good times exhaust almost all of the interval. This construction needs no common density bound and avoids taking the meet of two varying measures.
+
+[BallRestriction.lean](ComplexWeierstrass/BallRestriction.lean) selects times with the chosen local mass bound at every dyadic level beyond $j$. Recentring and rounding the radius give a bound for arbitrary balls. [Rescale.lean](ComplexWeierstrass/Rescale.lean) intersects the ball and strip restrictions before applying the similarity. An expanding similarity only decreases preimage radii. [Mixture.lean](ComplexWeierstrass/Mixture.lean) integrates each subkernel against the mixing law. The constants are independent of the mixture parameter. [VerticalRate.lean](ComplexWeierstrass/VerticalRate.lean) compares these submeasures to their limit at typical centres. A common input lower exponent $d$ then yields $v\ge d$ wherever the local rate $v$ exists almost surely. With the strip estimate alone the bilateral input has lower exponent one at every phase.
+
+These results assume a mixing representation when applied to a limiting conditional measure. Establishing that representation from the magnifications in §§4–5 is a separate task.
+
 ## What the other verified lemmas require
 
 | Code | Proven implication | Needed to apply it to the curve |
 | --- | --- | --- |
 | [Branches](ComplexWeierstrass/Branches.lean), [Dimension](ComplexWeierstrass/Dimension.lean), [Joint](ComplexWeierstrass/Joint.lean) | A labelled product similarity process has a conditional information identity. With a visible cell, the horizontal and conditional vertical rates add to the joint rate. | Construct the actual stationary magnifications, sampling law, branch dynamics and ergodic components. Identify their rates with the return exponents. |
-| [Slab](ComplexWeierstrass/Slab.lean) | An estimate for every oriented frequency slab follows from uniform strip bounds for positive measures. | Produce one large restriction valid for every direction. A full-measure set for each fixed direction does not supply that input. |
+| [Slab](ComplexWeierstrass/Slab.lean), [Mixture](ComplexWeierstrass/Mixture.lean) | One restriction works in all directions at every base. The bound passes to dominated mixtures and controls the oriented frequency integral. | Construct the actual mixing law and establish absolute continuity of its components relative to the expanded height laws. |
 | [Gain](ComplexWeierstrass/Gain.lean) | Exponential decay of mean collisions on a retained mass implies strict entropy gain when the exponent times the retained mass exceeds the proposed rate. | Derive the collision estimates for the actual conditional laws, including the covariance, oscillatory and conjugate cases. |
 | [Escape](ComplexWeierstrass/Escape.lean) | Uniform small-ball escape for complex phase blocks under a flow-invariant law, by real projection and Haar averaging. | This independent estimate is optional for the critical image proof above. |
 | [Statements](ComplexWeierstrass/Statements.lean) | The image of the term-shifted series and its graph are specified. The rough graph input implies the graph law needed for slicing. | The compact slice is proved in Slicing.lean. It remains to supply the graph bound for general algebraic bases. |

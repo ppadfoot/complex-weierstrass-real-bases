@@ -79,6 +79,21 @@ run_cmd do
 #print axioms ComplexWeierstrass.theoremB_transcendental
 #print axioms ComplexWeierstrass.both_iff_algebraic
 
+#print axioms ComplexWeierstrass.Transfer.scalar_anchor
+#print axioms ComplexWeierstrass.Transfer.scalar_scores
+#print axioms ComplexWeierstrass.Transfer.uniform_window
+#print axioms ComplexWeierstrass.Transfer.zoom_scale
+#print axioms ComplexWeierstrass.Transfer.common_strips
+#print axioms ComplexWeierstrass.Transfer.common_measures
+#print axioms ComplexWeierstrass.Transfer.StripBound.pair
+#print axioms ComplexWeierstrass.Fibres.lift_density
+#print axioms ComplexWeierstrass.Fibres.common_input
+#print axioms ComplexWeierstrass.Fibres.frostman_mixtures
+#print axioms ComplexWeierstrass.Fibres.bilateral_lower
+#print axioms ComplexWeierstrass.Fibres.mixture_lower
+#print axioms ComplexWeierstrass.Fibres.rate_lower
+#print axioms ComplexWeierstrass.Fibres.vertical_dimension
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput

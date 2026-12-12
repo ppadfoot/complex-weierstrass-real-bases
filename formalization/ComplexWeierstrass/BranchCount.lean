@@ -9,7 +9,7 @@ open scoped ENNReal NNReal Topology
 
 def wide (S : Set ℝ) (r : ℝ) := {y : ℝ | ∃ x ∈ S, dist y x < r/2}
 
-private theorem average_children {S : Set ℝ} (hb : Bornology.IsBounded S)
+theorem average_children {S : Set ℝ} (hb : Bornology.IsBounded S)
     {r M : ℝ} (hr : 0 < r) (_hM : 0 ≤ M)
     (bound : ∀ x ∈ S, (volume (ball x r ∩ S)).toReal ≤ M) :
     ENNReal.ofReal r * volume S ≤ ENNReal.ofReal M * volume (wide S r) := by

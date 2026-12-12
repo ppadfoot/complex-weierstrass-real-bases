@@ -39,6 +39,12 @@ The [remaining proposition](ComplexWeierstrass/Transcendental.lean) concerns the
 
 For transcendental bases the phase group is the full torus. [CirclePair.lean](ComplexWeierstrass/CirclePair.lean) bounds the probability of a planar return for two freely rotating harmonics when their relative angle is regular. [FreeAngles.lean](ComplexWeierstrass/FreeAngles.lean) applies this to the whole series and bounds the probability of failing to find a regular pair. [Transcendental.lean](ComplexWeierstrass/Transcendental.lean) then proves the simultaneous bound by integration over the time offset. The independent rotations used in this argument are unavailable for general algebraic bases.
 
+## All directions at once
+
+For every real $b>1$, $b^{-1}<\lambda<1$ and $0<t<1$, [common_strips](ComplexWeierstrass/CommonStrips.lean) gives increasing closed sets $E_j$ in phase and time. Each phase has a full-length union of time sections. For each $j$ the bound $B_j r^t$ holds on that section for **all** planar strips of half-width $0<r\le 1$. The direction can be chosen after the restriction. [StripMeasures.lean](ComplexWeierstrass/StripMeasures.lean) connects this estimate to the Fourier integral in an oriented frequency slab.
+
+[Mixture.lean](ComplexWeierstrass/Mixture.lean) proves simultaneous estimates on balls and strips for conditional mixtures of absolutely continuous components. [VerticalRate.lean](ComplexWeierstrass/VerticalRate.lean) proves the lower bound on the vertical rate in this setting. Both results specify the mixture hypotheses. Constructing that mixture for the limiting magnifications of the curve remains open in the formalization. The lower exponent one for the original bilateral height measure is unconditional.
+
 ## Compact sections
 
 [compact_section](ComplexWeierstrass/Slicing.lean) is a general slicing theorem for a complex-valued $\alpha$-Hölder function. Given a lower local dimension of at least $3-2\alpha$ for its graph measure, it constructs a compact set of times of Hausdorff and box dimension $1-\alpha$. Its image and space graph both have Hausdorff and box dimension $2-2\alpha$. The construction uses the same level for every exponent and all three sets.
