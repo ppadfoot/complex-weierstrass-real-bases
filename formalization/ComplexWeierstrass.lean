@@ -16,10 +16,12 @@ import ComplexWeierstrass.Covers
 import ComplexWeierstrass.Critical
 import ComplexWeierstrass.Cubes
 import ComplexWeierstrass.Curve
+import ComplexWeierstrass.Decay
 import ComplexWeierstrass.DelayedHeight
 import ComplexWeierstrass.Derivative
 import ComplexWeierstrass.Difference
 import ComplexWeierstrass.Dimension
+import ComplexWeierstrass.DimensionTests
 import ComplexWeierstrass.Directions
 import ComplexWeierstrass.Empirical
 import ComplexWeierstrass.ErgodicStationary
@@ -52,6 +54,7 @@ import ComplexWeierstrass.NoiseMoment
 import ComplexWeierstrass.NoiseParameters
 import ComplexWeierstrass.NoiseTree
 import ComplexWeierstrass.NoiseVariance
+import ComplexWeierstrass.NonunitDimension
 import ComplexWeierstrass.PairProbe
 import ComplexWeierstrass.PairSaving
 import ComplexWeierstrass.PastCosets
@@ -63,10 +66,13 @@ import ComplexWeierstrass.PastMoment
 import ComplexWeierstrass.PastTaylor
 import ComplexWeierstrass.PastVariance
 import ComplexWeierstrass.Paths
+import ComplexWeierstrass.PhaseSelection
 import ComplexWeierstrass.Physical
 import ComplexWeierstrass.Progression
 import ComplexWeierstrass.Projection
 import ComplexWeierstrass.Range
+import ComplexWeierstrass.Reciprocal
+import ComplexWeierstrass.RectangleDecay
 import ComplexWeierstrass.RectangleGain
 import ComplexWeierstrass.Rectangles
 import ComplexWeierstrass.RelativeConcentration
@@ -106,6 +112,7 @@ import ComplexWeierstrass.TimeCover
 import ComplexWeierstrass.Transcendental
 import ComplexWeierstrass.TwoCoordinates
 import ComplexWeierstrass.TwoHalves
+import ComplexWeierstrass.TypicalTests
 import ComplexWeierstrass.UniformDensity
 import ComplexWeierstrass.UniformWindows
 import ComplexWeierstrass.VerticalRate

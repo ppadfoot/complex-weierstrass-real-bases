@@ -121,7 +121,7 @@ The criterion in [ErgodicStationary.lean](ComplexWeierstrass/ErgodicStationary.l
 3. [StationaryReturns.lean](ComplexWeierstrass/StationaryReturns.lean) samples a time $x$ on $[0,1]$ and translates the phase by $h(x)$. The return length is bounded by the mass of a slightly larger ball under the height law on $[-1,2]$. Local measure comparison allows centres sampled from the original unit interval law. By invariance the resulting continuous cutoff test passes eventually under each stationary law. [Select.lean](ComplexWeierstrass/Select.lean) and [Selected.lean](ComplexWeierstrass/Selected.lean) extract finitely many block lengths. Every sufficiently late physical window passes at least one test on a fraction greater than $p$ of its times.
 4. [Progression.lean](ComplexWeierstrass/Progression.lean) and [Paths.lean](ComplexWeierstrass/Paths.lean) select a residue class. For block length $m$, good steps contribute $mtB$ and bad ones cost at most $8m$, where $B=-\log\lambda$. In a window of width $N$ the guaranteed score is at least $(p(tB+8)-8)N-(2p+1)m(tB+8)$. The normalized width tends to $B^{-1}-(\log b)^{-1}$. As $p$ approaches one this gives any exponent below $t(1-\alpha)$ for the extra cost beyond the time coordinate. [ChosenCount.lean](ComplexWeierstrass/ChosenCount.lean) uses one common initial radius for the finite choices. [StationaryTransfer.lean](ComplexWeierstrass/StationaryTransfer.lean) sums the bounds and applies differentiation on the good sets.
 
-The exponent $t$ in step 4 can approach the input height exponent. This proves the passage to the graph for every prescribed phase. The missing lower bound in the algebraic case concerns the ergodic height laws themselves.
+The exponent $t$ in step 4 can approach the input height exponent. This proves the passage to the graph for every prescribed phase. The remaining lower bound when $1/b$ is an algebraic integer concerns the ergodic height laws themselves.
 
 ## One restriction for every direction
 
@@ -215,7 +215,7 @@ The right side has absolute value at most $\log b$, since $b^{-2}w_{1,0}\le w_{b
 2. [TailLimit.lean](ComplexWeierstrass/TailLimit.lean) approximates the sampled centre by rational centres. The distortion bound is uniform in the radius, so the log ratio converges at the sampled centre. Translation invariance and Fubini give convergence at zero for almost every phase.
 3. [TailScale.lean](ComplexWeierstrass/TailScale.lean) telescopes the identity. [StationaryRate.lean](ComplexWeierstrass/StationaryRate.lean) applies the diagonal ergodic average and bounds the terminal log mass at radius one uniformly. Thus $-\log M_V(\lambda^n)/n$ tends to the integral of the limiting increment. Dividing by $-\log\lambda$ defines $t$.
 4. [ReturnDimension.lean](ComplexWeierstrass/ReturnDimension.lean) moves the centre back to a typical time. A bounded change of log mass disappears after division by $n$. Differentiation passes the exponent from weighted length to every finite absolutely continuous time law for the same phase. [StationaryOrigin.lean](ComplexWeierstrass/StationaryOrigin.lean) sandwiches the translated unweighted window between two fixed intervals at a typical time. This gives the pointwise return exponent at zero.
-5. [ReturnCriterion.lean](ComplexWeierstrass/ReturnCriterion.lean) applies the planar strip bound for the lower endpoint, the ambient dimension for the upper bound two, and the bound on the log increment for $t\le1/\alpha$. Proving equality with the smaller upper bound is the remaining task on this route.
+5. [ReturnCriterion.lean](ComplexWeierstrass/ReturnCriterion.lean) applies the planar strip bound for the lower endpoint, the ambient dimension for the upper bound two, and the bound on the log increment for $t\le1/\alpha$. The final step below proves equality with the smaller upper bound when the constant coefficient has absolute value at least two.
 
 ## The moving phase in the graph law
 
@@ -250,7 +250,7 @@ The Haar mean of the $\mu\times\mu$ mass of pairs of times in the unit interval 
 
 Conversely, let $r=q^n/(8R)$, and fix a coarse ball of radius $d$ about $y$. For a given $z$, let $G_z$ consist of times in $[0,1]$ with $f(x)$ in the coarse ball and with the image of unit-interval length under $g_z$ having mass at least $m$ in the closed ball of radius $r$ at $g_z(x)$. Suppose the image of unit-interval length under $f$ gives mass at most $M$ to the ball of radius $d+2q^n(D+1)+r$ about $y$. A maximal separated set in $g_z(G_z)$ has at most $M/m$ centres at separation greater than $2r$. Disjointizing its doubled cover and applying Cauchy–Schwarz gives a lower bound for the same pair count. This uses two measures, namely length for the packing and $\mu$ for the pairs. See [LargeBalls.lean](ComplexWeierstrass/LargeBalls.lean) and [LocalPairs.lean](ComplexWeierstrass/LocalPairs.lean).
 
-If $\mu(G_z)\ge 1/2$ for a set of perturbations of Haar measure at least $1/2$, the two bounds imply $m\le 8MK R^{-v}$. [MassGain.lean](ComplexWeierstrass/MassGain.lean) absorbs the fixed loss, obtaining $m\le MR^{-s}$ for some $s>t$ at all sufficiently large $R$. To deduce the target equality by this route, one still needs to construct the rounded laws and the coarse ball with all the stated bounds for typical phases under the assumption $t<\min(2,1/\alpha)$. The estimate alone does not assert such existence.
+If $\mu(G_z)\ge 1/2$ for a set of perturbations of Haar measure at least $1/2$, the two bounds imply $m\le 8MK R^{-v}$. [MassGain.lean](ComplexWeierstrass/MassGain.lean) absorbs the fixed loss, obtaining $m\le MR^{-s}$ for some $s>t$ at all sufficiently large $R$. The next two steps construct the rounded laws and the coarse ball with the required estimates under the assumption $t<\min(2,1/\alpha)$.
 
 ## Removing the auxiliary measures from the finite criterion
 
@@ -267,7 +267,39 @@ For $0<\epsilon\le R^{-1}$ and $D\epsilon\le 1/(8R)$, require $CL\ge2$, $Mw\le a
 3. [TimeCover.lean](ComplexWeierstrass/TimeCover.lean) rounds time measurably. [RoundedTime.lean](ComplexWeierstrass/RoundedTime.lean) discards bins of mass below $w$, losing at most $1/4$ of the probability. The conditional kernel on each retained atom satisfies the desired uniform box bound. It is set to zero outside the retained range.
 4. [ManyHits.lean](ComplexWeierstrass/ManyHits.lean) uses Fubini to get at least $3/4$ of the sampled mass for at least half the perturbations. After discarding the light bins at least half remains. [CoverGain.lean](ComplexWeierstrass/CoverGain.lean) applies the preceding gain with both single-scale constants equal to one.
 
-The conclusion is $m\le M R^{-s}$ with $s>t$ uniform in the phase and the observation scale. The statement specifies every hypothesis explicitly. It still requires a simultaneous choice of the ordinary time set and the parameters in order to exclude a dimension drop.
+The conclusion is $m\le M R^{-s}$ with $s>t$ uniform in the phase and the observation scale. The statement specifies every hypothesis explicitly. The simultaneous choice below rules out a dimension drop.
+
+## Excluding a dimension drop with three rectangles
+
+Here is the quantitative step which makes the finite-scale argument unconditional for $|P_b(0)|\ge 2$. All logarithms in this step are natural. Suppose the common return dimension $t$ is below $\min(2,1/\alpha)$. Write
+
+$$
+A=\log b,\qquad H=-\log\lambda,\qquad D=A-tH>0,\qquad h=D/(2A).
+$$
+
+This $D$ denotes the residual time exponent in natural log units per step. In this section we write $D_0$ for the derivative bound called $D$ above. The finite obstruction supplies fixed $0<\delta<1$, $0\le\tau<t$ and $s>t$. Take $R=b^N$, $n=kN$, $p=q^n$, $\epsilon=R^{-1}/(8(D_0+1))$. Choose an integer $k>1$ so large that $K=-\log(q^k)>H$, and set $Z=Kt$. The delayed Taylor error condition holds for all large $N$ since $b^{-kN}/b^{-N}$ tends to zero.
+
+For a positive sequence write its rate as the limit of $-\log u_N/N$. [Decay.lean](ComplexWeierstrass/Decay.lean) proves the rules for comparing rates and taking products and powers. [RectangleDecay.lean](ComplexWeierstrass/RectangleDecay.lean) interpolates the geometric rectangles. If time and height radii have rates $c>0$ and $v>cH/A$, the rectangle mass at almost every phase and time has rate
+
+$$
+c+t(v-cH/A).
+$$
+
+Indeed, take the geometric family with height ratio $\lambda \exp(-(vA/c-H))$ and compare at indices $\lfloor uN\rfloor$ with $u$ on either side of $c/A$. Both radii are ordered in the same direction. Nestedness gives the two bounds as $u$ approaches $c/A$. Thus the following rates all hold for almost every phase and time. Fixed positive factors in the radii do not affect them.
+
+| Test | Time radius | Height radius | Mass rate |
+| --- | --- | --- | --- |
+| Coarse height on either fixed time interval | Fixed | Constant times $p$ | $Z$ |
+| Packing | $\epsilon/2$ | $p$ | $Z+D$ |
+| Time marginal | $4R^{-\delta}$ | $4p$ | $Z+\delta D$ |
+| Conditional heights | $2\epsilon$ | $2p/R$ | $Z+D+At$ |
+| Fine height | Fixed | $p/(8R)$ | $Z+At$ |
+
+Choose $e>0$ with $3e<\delta D-A\delta h$, $6e<A(t-\tau)$ and $2e<A(s-t)$. A lower threshold for mass of rate $u$ is $\exp(-(u+e)N)$ and an upper threshold is $\exp(-(u-e)N)$. These choices give $L,M,a,B,J,m$ in the order of the preceding tests, using both a lower and an upper threshold for coarse height. Set $C=\exp((Z+2e)N)$ and $w=\exp(-(D+3e)N)$. Direct comparison of exponents gives all four inequalities in the finite obstruction, while $m>MR^{-s}$.
+
+[TypicalTests.lean](ComplexWeierstrass/TypicalTests.lean) proves joint measurability. [DimensionTests.lean](ComplexWeierstrass/DimensionTests.lean) gives probability at least $31/32$ for the six simultaneous tests at an ordinary phase for all large $N$. The measure-preserving maps $U\mapsto S^n U$ and $U\mapsto S^n(U+z)$ give the same probability for each fixed perturbation. [PhaseSelection.lean](ComplexWeierstrass/PhaseSelection.lean) uses Fubini and Markov's inequality. The fraction of phase-time pairs failing the unperturbed tests is at most $1/32$, and the fraction failing the perturbed tests for more than $1/8$ of perturbations is at most $8/32$. The remaining probability exceeds $1/2$, so one phase has a time section of length at least $1/2$. This supplies the set $G$.
+
+[NonunitDimension.lean](ComplexWeierstrass/NonunitDimension.lean) obtains the contradiction $m\le MR^{-s}<m$. Consequently $t=\min(2,1/\alpha)$. [Reciprocal.lean](ComplexWeierstrass/Reciprocal.lean) transfers the dimension to the prescribed series. When the normalized primitive polynomial has constant term one, its reverse is monic with root $1/b$. Hence an algebraic base whose reciprocal is not an algebraic integer must belong to the branch just proved. For rational $b>1$, the reciprocal lies strictly between zero and one and cannot be a rational algebraic integer. The separate transcendental proof applies without reference to a primitive polynomial.
 
 ## What the other verified lemmas require
 
@@ -275,8 +307,8 @@ The conclusion is $m\le M R^{-s}$ with $s>t$ uniform in the phase and the observ
 | --- | --- | --- |
 | [Branches](ComplexWeierstrass/Branches.lean), [Dimension](ComplexWeierstrass/Dimension.lean), [Joint](ComplexWeierstrass/Joint.lean) | A labelled product similarity process has a conditional information identity. With a visible cell, the horizontal and conditional vertical rates add to the joint rate. | Construct the actual stationary magnifications, sampling law, branch dynamics and ergodic components. Identify their rates with the return exponents. |
 | [Slab](ComplexWeierstrass/Slab.lean), [Mixture](ComplexWeierstrass/Mixture.lean) | One restriction works in all directions at every base. The bound passes to dominated mixtures and controls the oriented frequency integral. | Construct the actual mixing law and establish absolute continuity of its components relative to the expanded height laws. |
-| [Gain](ComplexWeierstrass/Gain.lean) | Exponential decay of mean collisions on a retained mass implies strict entropy gain when the exponent times the retained mass exceeds the proposed rate. | Section 7(i) is verified by MomentGain. Construct the actual laws and derive the entropy upper bound. The polynomial and critical conjugate arguments are still needed. |
+| [Gain](ComplexWeierstrass/Gain.lean) | Exponential decay of mean collisions on a retained mass implies strict entropy gain when the exponent times the retained mass exceeds the proposed rate. | Section 7(i) is verified by MomentGain. The proof for the past group bypasses the entropy upper bound. The polynomial and critical conjugate arguments are still needed. |
 | [Escape](ComplexWeierstrass/Escape.lean) | Uniform small-ball escape for complex phase blocks under a flow-invariant law, by real projection and Haar averaging. | This independent estimate is optional for the critical image proof above. |
-| [Statements](ComplexWeierstrass/Statements.lean) | The image of the term-shifted series and its graph are specified. The rough graph input implies the graph law needed for slicing. | The compact slice is proved in Slicing.lean. It remains to supply the graph bound for general algebraic bases. |
+| [Statements](ComplexWeierstrass/Statements.lean) | The image of the term-shifted series and its graph are specified. The rough graph input implies the graph law needed for slicing. | The compact slice is proved in Slicing.lean. It remains to supply the graph bound for the reciprocal case. |
 
 The axiom audit verifies proofs of the displayed implications under their hypotheses. It cannot remove a hypothesis. The final criteria are unconditional terms of types `ComplexWeierstrass.TheoremA` and `ComplexWeierstrass.TheoremB`.

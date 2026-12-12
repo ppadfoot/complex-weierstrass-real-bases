@@ -197,6 +197,23 @@ run_cmd do
 #print axioms ComplexWeierstrass.Past.select_cell
 #print axioms ComplexWeierstrass.Past.finite_obstruction
 
+#print axioms ComplexWeierstrass.Return.Decay.ball
+#print axioms ComplexWeierstrass.Return.rectangle_decay
+#print axioms ComplexWeierstrass.Past.shift_select
+#print axioms ComplexWeierstrass.Past.select_checks
+#print axioms ComplexWeierstrass.Past.dimension_tests
+#print axioms ComplexWeierstrass.Past.no_drop
+#print axioms ComplexWeierstrass.Past.nonunit_exponent
+#print axioms ComplexWeierstrass.integral_inverse_of_p_one
+#print axioms ComplexWeierstrass.rational_inverse_not_integral
+#print axioms ComplexWeierstrass.graph_nonunit
+#print axioms ComplexWeierstrass.graph_of_inverse
+#print axioms ComplexWeierstrass.theoremA_of_inverse
+#print axioms ComplexWeierstrass.theoremB_of_inverse
+#print axioms ComplexWeierstrass.theoremA_rational
+#print axioms ComplexWeierstrass.theoremB_rational
+#print axioms ComplexWeierstrass.both_iff_reciprocal
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput
@@ -204,3 +221,5 @@ run_cmd do
 #print ComplexWeierstrass.AlgebraicGraphInput
 #print ComplexWeierstrass.Transfer.AlgebraicErgodicInput
 #print ComplexWeierstrass.Transfer.ErgodicHeight
+
+#print ComplexWeierstrass.ReciprocalGraphInput

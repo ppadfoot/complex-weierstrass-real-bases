@@ -1,6 +1,6 @@
 # Complex Weierstrass curves in Lean 4
 
-**Partial formalization of [the preprint](../iuzhakov-complex-weierstrass-real-bases.pdf).** Lean verifies the smooth and critical cases in full. Lean also verifies the entire slicing argument for Theorem B. Both theorems are proved for every transcendental real base. Algebraic bases still require the rough space graph estimate.
+**Partial formalization of [the preprint](../iuzhakov-complex-weierstrass-real-bases.pdf).** Lean verifies the smooth and critical cases in full. Lean also verifies the entire slicing argument for Theorem B. **Both theorems are proved for all rational bases, all transcendental bases and every $b>1$ for which $1/b$ is not an algebraic integer.** The rough graph estimate remains to be verified for $b$ with $1/b$ an algebraic integer.
 
 [Statements](ComplexWeierstrass/Statements.lean) · [Proof guide](ProofGuide.md) · [Audit](Audit.lean)
 
@@ -16,22 +16,24 @@ The series has arbitrary real base $b>1$ and arbitrary prescribed phases. We use
 | $\alpha\ge 1$ | All three graph conclusions for every locally Lipschitz $g$ | [graph_endpoint_dimensions](ComplexWeierstrass/Targets.lean) |
 | $\alpha=1$ | All six conclusions for every locally Lipschitz $g$, with common dimension one | [critical_dimensions](ComplexWeierstrass/Critical.lean) |
 | $\alpha=1$ | Every level of the unperturbed curve has zero length on bounded measurable time sets | [critical_level_null](ComplexWeierstrass/Isolation.lean) |
+| Rational $b>1$, including all integers $b\ge2$ | Both theorems, including arbitrary prescribed phases in Theorem A | [theoremA_rational and theoremB_rational](ComplexWeierstrass/Reciprocal.lean) |
+| $1/b$ is not an algebraic integer | Both theorems | [theoremA_of_inverse and theoremB_of_inverse](ComplexWeierstrass/Reciprocal.lean) |
 | Transcendental $b>1$ | All of Theorem A and the compact-set conclusion of Theorem B in its stated range | [theoremA_transcendental and theoremB_transcendental](ComplexWeierstrass/Transcendental.lean) |
 | $0<\alpha<1$ | Both sharp upper bounds for Hausdorff dimension, upper box dimension, and upper local dimension | [upper_bounds](ComplexWeierstrass/Bounds.lean), [curve_covers](ComplexWeierstrass/Covers.lean), [local_upper](ComplexWeierstrass/Local.lean) |
 | $0<\alpha<1$ | Image lower bound $1$ and graph lower bound $2-\alpha$, including lower mass exponents | [projection_bounds](ComplexWeierstrass/Projection.lean), [graph_lower](ComplexWeierstrass/Bounds.lean) |
 | $0<\alpha<1$ | A graph lower mass exponent $s>1$ implies an image lower mass exponent $(s-1)/(1-\alpha)$ | [curve_range](ComplexWeierstrass/Range.lean) |
 
-Theorems in the last three rows allow every locally Lipschitz perturbation. An upper bound described as sharp refers to the exponent in the paper. Its matching lower bound remains a separate goal for algebraic $b$.
+Theorems in the last three rows allow every locally Lipschitz perturbation. An upper bound described as sharp refers to the exponent in the paper. Its matching lower bound is pending only in the reciprocal case below.
 
 ## The remaining estimate
 
-[both_iff_algebraic](ComplexWeierstrass/Transcendental.lean) proves the equivalence
+[both_iff_reciprocal](ComplexWeierstrass/Reciprocal.lean) proves the equivalence
 
 $$
-\text{TheoremA}\land\text{TheoremB}\quad\Longleftrightarrow\quad\text{AlgebraicGraphInput}.
+\text{TheoremA}\land\text{TheoremB}\quad\Longleftrightarrow\quad\text{ReciprocalGraphInput}.
 $$
 
-The [remaining proposition](ComplexWeierstrass/Transcendental.lean) concerns the unperturbed space graph for algebraic $b>1$ with $0<\alpha<1$ on each symmetric interval $[-R,R]$ of positive radius. Write $\mu$ for the pushforward of normalized length and $d=\min(3-2\alpha,1/\alpha)$. For every $0\le t<d$ one needs $\mu(B(z,r))\le r^t$ for almost every centre $z$ and all sufficiently small $r>0$. The input is an explicit hypothesis wherever needed.
+The [remaining proposition](ComplexWeierstrass/Reciprocal.lean) concerns the unperturbed space graph for $b>1$ with $1/b$ an algebraic integer with $0<\alpha<1$ on each symmetric interval $[-R,R]$ of positive radius. Write $\mu$ for the pushforward of normalized length and $d=\min(3-2\alpha,1/\alpha)$. For every $0\le t<d$ one needs $\mu(B(z,r))\le r^t$ for almost every centre $z$ and all sufficiently small $r>0$. The input is an explicit hypothesis wherever needed.
 
 ## Transfer and free phases
 
@@ -43,7 +45,7 @@ For transcendental bases the phase group is the full torus. [CirclePair.lean](Co
 
 [main_of_ergodic](ComplexWeierstrass/ErgodicStationary.lean) gives a sufficient input for both theorems. For each algebraic base and rough exponent, consider **only** shift-ergodic phase laws invariant under translation by the physical phase group. For almost every phase under each such law, the bilateral planar height measure on the unit interval must have lower exponent at least $\min(2,1/\alpha)$. No prescribed phase or graph estimate appears in this input.
 
-The transfer is checked, including the passage to ergodic components, measurability of the lower dimension test, compact selection of scales, and the graph bound for arbitrary phases. The planar lower estimate itself is still needed. The [proof guide](ProofGuide.md) describes the distinction between this route and the uniform coset test above.
+The transfer is checked, including the passage to ergodic components, measurability of the lower dimension test, compact selection of scales, and the graph bound for arbitrary phases. The planar lower estimate for the reciprocal case is still needed. The [proof guide](ProofGuide.md) describes the distinction between this route and the uniform coset test above.
 
 ## Exact dimension for each ergodic phase law
 
@@ -53,7 +55,7 @@ $$
 1\le t(P,b,\lambda)\le\min(2,1/\alpha).
 $$
 
-The missing assertion on the ergodic route is equality at the upper endpoint for every such $P$ at every algebraic base. The theorem `rate_iff_ergodic` proves equivalence to the ergodic input above. [ProofGuide.md](ProofGuide.md) describes the weight used to obtain a bounded information increment.
+The missing assertion on the ergodic route is equality at the upper endpoint for every such $P$ when $1/b$ is an algebraic integer. The theorem `rate_iff_ergodic` proves equivalence to the ergodic input above. [ProofGuide.md](ProofGuide.md) describes the weight used to obtain a bounded information increment.
 
 [exact_graph](ComplexWeierstrass/StationaryGraph.lean) gives exact dimension $1+(1-\alpha)t$ for the bilateral space graph under the same phase law and for all finite absolutely continuous time measures. More generally, [rectangle_rate](ComplexWeierstrass/Rectangles.lean) gives the exponential mass rate $\log b-t\log q$ for time radius $b^{-n}$ and height radius $(\lambda q)^n$, for each fixed $0<q<1$. These identities hold without the missing equality for $t$.
 
@@ -77,19 +79,19 @@ $$
 The formal proof uses second moments and an inverse square kernel. The general [moment theorem](ComplexWeierstrass/NoiseMoment.lean) works on compact groups with the stated scale and translation properties.
 [Shear.past_gain](ComplexWeierstrass/MomentGain.lean) proves strict entropy gain for the resulting slopes. For a law $\sigma(dx)\kappa_x(dy)$ on the time line times the plane, assume positive lower dimension of $\sigma$ and lower dimension at least $0\le t<2$ of almost every $\kappa_x$. For Haar-almost every perturbation the entropy of every finite measurable partition into pieces of projected diameter at most $2^{-n}$ eventually exceeds $nt\log 2$ by a fixed positive multiple of $n$. The projected value is $y+xZ$, where $Z$ is the actual derivative vector in Section 8. This proof includes the restriction, Fourier, collision and entropy steps in Section 7(i).
 
-To conclude the dimension theorem one still needs to construct the magnification laws and prove the complementary upper entropy bound. The branch $|P_b(0)|=1$ requires other perturbations.
+The formal proof for this class of bases now bypasses limiting magnification laws. The following finite-scale argument completes it. The branch with constant coefficient of absolute value one requires other perturbations.
 
-## A finite-scale alternative for the past perturbation
+## Finite-scale proof for the past perturbation
 
-[Past.mass_gain](ComplexWeierstrass/MassGain.lean) gives a strict power saving for the actual perturbed series under two single-scale bounds. The first is a collision bound for rounded times. The second is a uniform box bound for the corresponding conditional heights. Only one time scale and one height scale are tested. [Past.delayed_error](ComplexWeierstrass/DelayedHeight.lean) gives the uniform approximation error, and [Past.coarse_fine](ComplexWeierstrass/LocalPairs.lean) converts large fine-scale masses to a lower bound for close pairs. [ProofGuide.md](ProofGuide.md) lists the precise normalization and the missing application to typical phases. The hypotheses on the rounded law still have to be established.
+[Past.mass_gain](ComplexWeierstrass/MassGain.lean) gives a strict power saving for the actual perturbed series under two single-scale bounds. The first is a collision bound for rounded times. The second is a uniform box bound for the corresponding conditional heights. Only one time scale and one height scale are tested. [Past.delayed_error](ComplexWeierstrass/DelayedHeight.lean) gives the uniform approximation error, and [Past.coarse_fine](ComplexWeierstrass/LocalPairs.lean) converts large fine-scale masses to a lower bound for close pairs. [ProofGuide.md](ProofGuide.md) lists the precise normalization and the construction of the rounded law.
 
-[finite_obstruction](ComplexWeierstrass/FiniteObstruction.lean) removes the hypotheses about auxiliary laws. It uses a set of ordinary times of length at least $1/2$, two coarse height estimates, three rectangular estimates and a fine return estimate for a large fraction of perturbations. The [proof guide](ProofGuide.md) describes the selection and rounding argument. The remaining step for this criterion is to realize these simultaneous mass estimates with compatible exponents.
+[finite_obstruction](ComplexWeierstrass/FiniteObstruction.lean) removes the hypotheses about auxiliary laws. It uses a set of ordinary times of length at least $1/2$, two coarse height estimates, three rectangular estimates and a fine return estimate for a large fraction of perturbations. The [proof guide](ProofGuide.md) describes the selection and rounding argument. [RectangleDecay.lean](ComplexWeierstrass/RectangleDecay.lean) and [DimensionTests.lean](ComplexWeierstrass/DimensionTests.lean) realize these estimates. [PhaseSelection.lean](ComplexWeierstrass/PhaseSelection.lean) chooses a phase and a common set of times. [nonunit_exponent](ComplexWeierstrass/NonunitDimension.lean) proves equality with the sharp upper bound for every ergodic phase law in this branch. [Reciprocal.lean](ComplexWeierstrass/Reciprocal.lean) transfers it to both conclusions for the original series and proves the rational-base corollaries.
 
 ## Compact sections
 
 [compact_section](ComplexWeierstrass/Slicing.lean) is a general slicing theorem for a complex-valued $\alpha$-Hölder function. Given a lower local dimension of at least $3-2\alpha$ for its graph measure, it constructs a compact set of times of Hausdorff and box dimension $1-\alpha$. Its image and space graph both have Hausdorff and box dimension $2-2\alpha$. The construction uses the same level for every exponent and all three sets.
 
-[theoremB_of_theoremA](ComplexWeierstrass/Slicing.lean) applies this theorem to the series starting at index one. There is no separate slicing assumption or external projection theorem. The missing step for general algebraic bases in this proof is the relevant graph estimate. See the [proof guide](ProofGuide.md) for the conditional measure and covering arguments.
+[theoremB_of_theoremA](ComplexWeierstrass/Slicing.lean) applies this theorem to the series starting at index one. There is no separate slicing assumption or external projection theorem. The remaining input is the graph estimate for bases with algebraic-integer reciprocal. See the [proof guide](ProofGuide.md) for the conditional measure and covering arguments.
 
 ## Reproduce the checks
 

@@ -6,7 +6,7 @@ Contact email: <yuzhakovtimofei@gmail.com>
 
 [Read the paper (PDF)](iuzhakov-complex-weierstrass-real-bases.pdf) · [LaTeX source](iuzhakov-complex-weierstrass-real-bases.tex) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
-**Lean work in progress.** [Checked results and open goals](formalization/README.md) · [Proof guide](formalization/ProofGuide.md). Lean verifies the smooth and critical cases in full. [The critical case](formalization/ComplexWeierstrass/Critical.lean) includes every locally Lipschitz perturbation. The [slicing argument](formalization/ComplexWeierstrass/Slicing.lean) proves Theorem B from Theorem A. Both theorems are [verified for every transcendental base](formalization/ComplexWeierstrass/Transcendental.lean). The remaining case is the rough space graph at algebraic bases.
+**Lean work in progress.** [Checked results and open goals](formalization/README.md) · [Proof guide](formalization/ProofGuide.md). Lean verifies the smooth and critical cases in full. [The critical case](formalization/ComplexWeierstrass/Critical.lean) includes every locally Lipschitz perturbation. The [slicing argument](formalization/ComplexWeierstrass/Slicing.lean) proves Theorem B from Theorem A. Both theorems are [verified for every rational base, including all integers, and whenever the reciprocal of the base is not an algebraic integer](formalization/ComplexWeierstrass/Reciprocal.lean). This includes [all transcendental bases](formalization/ComplexWeierstrass/Transcendental.lean). For $0<\alpha<1$ the remaining case is the space graph when $1/b$ is an algebraic integer, for instance at the golden ratio.
 
 ## The complex Weierstrass series
 
@@ -81,7 +81,7 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error iuzhakov-complex-weierstras
 
 ## Acknowledgement of assistance
 
-OpenAI's GPT models were used extensively to develop arguments, draft the text and check the proofs. The checks included separate model reviews and discussion of objections. The [Lean development](formalization/) on this branch verifies part of the preprint. Both main statements together are equivalent in Lean to the remaining rough graph estimate for algebraic bases.
+OpenAI's GPT models were used extensively to develop arguments, draft the text and check the proofs. The checks included separate model reviews and discussion of objections. The [Lean development](formalization/) on this branch verifies part of the preprint. Both main statements together are equivalent in Lean to the rough graph estimate for bases whose reciprocals are algebraic integers.
 
 ## How to cite this preprint
 
