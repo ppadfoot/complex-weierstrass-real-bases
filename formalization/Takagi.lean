@@ -9,3 +9,4 @@ import Takagi.SimilarityEntropy
 import Takagi.SimilarityProcess
 import Takagi.StationaryInformation
 import Takagi.TransferCount
+import Takagi.WindowProgression

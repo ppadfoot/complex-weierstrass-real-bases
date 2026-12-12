@@ -18,7 +18,7 @@ theorem StripBound_ball {μ : Measure Plane} {s C : ℝ} (h : StripBound μ C s)
   simpa only [strip,frame,mem_ofPred_eq,neg_zero,zero_mul,zero_add,one_mul,Real.dist_eq]
     using (max_lt_iff.mp H).2.le
 
-private theorem restrictions {μ : Measure Plane} [IsFiniteMeasure μ] {ν : ℕ → Measure Plane}
+theorem restrictions {μ : Measure Plane} [IsFiniteMeasure μ] {ν : ℕ → Measure Plane}
     {s t : ℝ} (hst : s < t) (B : ℕ → ℝ) (pos : ∀ j, 0 < B j)
     (dom : ∀ j, ν j ≤ μ) (H : ∀ j, BallBound (ν j) (B j) t)
     (full : μ ≤ Measure.sum ν) :

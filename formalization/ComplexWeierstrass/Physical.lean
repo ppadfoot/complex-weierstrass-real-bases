@@ -24,7 +24,7 @@ theorem scale_pos (K : ℕ) : 0 < scale K := by unfold scale;positivity
 theorem scale_exp (K : ℕ) : scale K = Real.exp (-(K:ℝ)) := by
   unfold scale;rw [← Real.exp_nat_mul];ring_nf
 
-private theorem scale_geometry {b l : ℝ} (hb : 1 < b) (hl : 0 < l) (hl' : l < 1)
+theorem scale_geometry {b l : ℝ} (hb : 1 < b) (hl : 0 < l) (hl' : l < 1)
     {q : ℕ} (hq : 0 < q) (K : ℕ) :
     let j := left q (Real.log b) K
     let m := right q (-Real.log l) K
@@ -87,7 +87,7 @@ private theorem local_mass {X : Type*} [MetricSpace X] [MeasurableSpace X] [Bore
   change c*q*q^k ≤ r
   linarith
 
-private theorem on_good_sets {F : ℝ → ℝ × ℂ} (hF : Continuous F)
+theorem on_good_sets {F : ℝ → ℝ × ℂ} (hF : Continuous F)
     {t u c : ℝ} (hu : 0 ≤ u) (htu : t < u) (hc : 0 < c) (v : ℝ)
     (P : ℕ → ℝ → Prop)
     (freq : ∀ᵐ x ∂volume.restrict (Ioc v (v+1)), ∀ᶠ K in atTop, P K x)

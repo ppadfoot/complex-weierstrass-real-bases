@@ -39,6 +39,12 @@ The [remaining proposition](ComplexWeierstrass/Transcendental.lean) concerns the
 
 For transcendental bases the phase group is the full torus. [CirclePair.lean](ComplexWeierstrass/CirclePair.lean) bounds the probability of a planar return for two freely rotating harmonics when their relative angle is regular. [FreeAngles.lean](ComplexWeierstrass/FreeAngles.lean) applies this to the whole series and bounds the probability of failing to find a regular pair. [Transcendental.lean](ComplexWeierstrass/Transcendental.lean) then proves the simultaneous bound by integration over the time offset. The independent rotations used in this argument are unavailable for general algebraic bases.
 
+## Transfer from ergodic laws
+
+[main_of_ergodic](ComplexWeierstrass/ErgodicStationary.lean) gives a sufficient input for both theorems. For each algebraic base and rough exponent, consider **only** shift-ergodic phase laws invariant under translation by the physical phase group. For almost every phase under each such law, the bilateral planar height measure on the unit interval must have lower exponent at least $\min(2,1/\alpha)$. No prescribed phase or graph estimate appears in this input.
+
+The transfer is checked, including the passage to ergodic components, measurability of the lower dimension test, compact selection of scales, and the graph bound for arbitrary phases. The planar lower estimate itself is still needed. The [proof guide](ProofGuide.md) describes the distinction between this route and the uniform coset test above.
+
 ## All directions at once
 
 For every real $b>1$, $b^{-1}<\lambda<1$ and $0<t<1$, [common_strips](ComplexWeierstrass/CommonStrips.lean) gives increasing closed sets $E_j$ in phase and time. Each phase has a full-length union of time sections. For each $j$ the bound $B_j r^t$ holds on that section for **all** planar strips of half-width $0<r\le 1$. The direction can be chosen after the restriction. [StripMeasures.lean](ComplexWeierstrass/StripMeasures.lean) connects this estimate to the Fourier integral in an oriented frequency slab.
@@ -62,9 +68,9 @@ bash verify.sh
 
 `lake exe cache get` downloads precompiled Mathlib dependencies and can be omitted if the cache is present. The toolchain is Lean 4.33.1. The [manifest](lake-manifest.json) pins Mathlib and the real Weierstrass project. The entry point [ComplexWeierstrass.lean](ComplexWeierstrass.lean) imports the project modules.
 
-The script scans proof sources for proof bypasses, runs Lake, and invokes Lean on the audit. The audit checks transitive axiom dependencies of declarations in the two project namespaces against `propext`, `Classical.choice` and `Quot.sound`. It prints selected dependencies, both targets, and the remaining input and the critical statement. It does not certify the existence of proofs of the targets.
+The script scans proof sources for proof bypasses, runs Lake, and invokes Lean on the audit. The audit checks transitive axiom dependencies of declarations in the two project namespaces against `propext`, `Classical.choice` and `Quot.sound`. It prints selected dependencies, both targets, the graph and ergodic inputs, and the critical statement. It does not certify the existence of proofs of the targets.
 
 ## Source lineage
 
 - [Real Weierstrass project](https://github.com/ppadfoot/weierstrass-real-bases/tree/f120e6bcefc48b9d6e3d2943949d7de7db6190bb/formalization) supplies the scalar theorem, phase and Fourier tools. The cover and mass arguments adapt its scalar proofs to the present dimensions.
-- [Takagi project](https://github.com/ppadfoot/takagi-real-bases/tree/7d186eaa0ff42b4930bbdc134d60055761eb229e/formalization) supplies the eleven ported modules under [Takagi](Takagi). The port moves them from Lean 4.19.0 to 4.33.1. No theorem about a complex curve is assumed through that port.
+- [Takagi project](https://github.com/ppadfoot/takagi-real-bases/tree/7d186eaa0ff42b4930bbdc134d60055761eb229e/formalization) supplies the twelve ported modules under [Takagi](Takagi). The port moves them from Lean 4.19.0 to 4.33.1. No theorem about a complex curve is assumed through that port.

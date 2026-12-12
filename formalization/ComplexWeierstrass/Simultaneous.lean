@@ -80,7 +80,7 @@ private def height (b l : ℝ) (V : PhaseTorus) (u : ℝ) :=
 private def cut (b l r : ℝ) (V : PhaseTorus) (u : ℝ) :=
   max 0 (min 1 (2-height b l V u/r))
 
-private def avg (b l r : ℝ) (V : PhaseTorus) :=
+def avg (b l r : ℝ) (V : PhaseTorus) :=
   ∫ u in Icc (-1:ℝ) 1, cut b l r V u
 
 private theorem cut_cont {b l : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1) (r : ℝ) :
@@ -125,7 +125,7 @@ theorem smooth_test (μ : Measure ℝ) [IsFiniteMeasure μ] {r : ℝ} (hr : 0 < 
       exact max_le le_rfl ((min_le_right _ _).trans
         (sub_nonpos.mpr ((le_div_iff₀ hr).mpr (le_of_not_ge h))))
 
-private theorem sandwich {b l r : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1) (hr : 0 < r)
+theorem sandwich {b l r : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1) (hr : 0 < r)
     (V : PhaseTorus) :
     volume (returns b l V r) ≤ ENNReal.ofReal (avg b l r V) ∧
     ENNReal.ofReal (avg b l r V) ≤ volume (returns b l V (2*r)) := by
@@ -156,6 +156,10 @@ private theorem sandwich {b l r : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l <
   have hi : Integrable (cut b l r V) μ := hc.continuousOn.integrableOn_compact isCompact_Icc
   rw [← iden r,← iden (2*r)]
   exact smooth_test μ hr (height b l V) hh (cut b l r V) hi (fun _ => rfl)
+
+theorem continuous_avg {b l : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
+    (r : ℝ) : Continuous (avg b l r) :=
+  continuous_parametric_integral_of_continuous (μ := volume) (cut_cont hb hl hl' r) isCompact_Icc
 
 private theorem avg_le {b l r : ℝ} (hb : 1 < b) (hl : b⁻¹ < l) (hl' : l < 1)
     (hr : 0 < r) (V : PhaseTorus) : avg b l r V ≤ 2 := by

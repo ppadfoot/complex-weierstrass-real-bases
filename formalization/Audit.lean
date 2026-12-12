@@ -94,8 +94,22 @@ run_cmd do
 #print axioms ComplexWeierstrass.Fibres.rate_lower
 #print axioms ComplexWeierstrass.Fibres.vertical_dimension
 
+#print axioms ComplexWeierstrass.Transfer.physical_window_stationarity
+#print axioms ComplexWeierstrass.Transfer.stationary_decomposition_invariance
+#print axioms ComplexWeierstrass.Transfer.stationary_passes
+#print axioms ComplexWeierstrass.Transfer.finite_passes
+#print axioms ComplexWeierstrass.Takagi.good_window_progression
+#print axioms ComplexWeierstrass.Transfer.chosen_count
+#print axioms ComplexWeierstrass.Transfer.stationary_transfer
+#print axioms ComplexWeierstrass.Transfer.main_of_stationary
+#print axioms ComplexWeierstrass.Transfer.measurable_lower
+#print axioms ComplexWeierstrass.Transfer.of_ergodic
+#print axioms ComplexWeierstrass.Transfer.main_of_ergodic
+
 #print ComplexWeierstrass.TheoremA
 #print ComplexWeierstrass.TheoremB
 #print ComplexWeierstrass.RoughGraphInput
 #print ComplexWeierstrass.CriticalImageInput
 #print ComplexWeierstrass.AlgebraicGraphInput
+#print ComplexWeierstrass.Transfer.AlgebraicErgodicInput
+#print ComplexWeierstrass.Transfer.ErgodicHeight
