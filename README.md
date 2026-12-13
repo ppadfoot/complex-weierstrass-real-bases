@@ -4,7 +4,9 @@ Contact email: <yuzhakovtimofei@gmail.com>
 
 **Timofei Iuzhakov** · Manuscript version **1.0.0** · 12 December 2026
 
-[Zenodo preprint (DOI 10.5281/zenodo.25134079)](https://doi.org/10.5281/zenodo.25134079) · [Read the paper (PDF)](iuzhakov-complex-weierstrass-real-bases.pdf) · [LaTeX source](iuzhakov-complex-weierstrass-real-bases.tex) · [Lean 4 proofs](formalization/ComplexWeierstrass/Main.lean) · [Proof guide](formalization/ProofGuide.md) · [BibTeX](CITATION.bib)
+[Article and abstract](https://ppadfoot.github.io/complex-weierstrass-real-bases/) · [Zenodo preprint (DOI 10.5281/zenodo.25134079)](https://doi.org/10.5281/zenodo.25134079) · [Read the paper (PDF)](iuzhakov-complex-weierstrass-real-bases.pdf) · [LaTeX source](iuzhakov-complex-weierstrass-real-bases.tex) · [Lean 4 proofs](formalization/ComplexWeierstrass/Main.lean) · [Proof guide](formalization/ProofGuide.md) · [BibTeX](CITATION.bib) · [All four papers on fractal geometry](https://ppadfoot.github.io/weierstrass-real-bases/papers/)
+
+## What is the Hausdorff dimension of the image of the complex Weierstrass function?
 
 This paper determines the **Hausdorff dimension of the complex Weierstrass curve and its space graph** for every real base $b>1$, including non-integer bases. The series is
 
@@ -83,10 +85,11 @@ The image has empty interior because its Hausdorff dimension is less than two. T
 
 **How the proof handles the base.** For transcendental bases the phases can vary independently under the invariant measure. For algebraic bases the proof uses either a change of past phases that leaves the future fixed or a contracting algebraic conjugate. In the critical case the Lean proof compares masses at two scales and rules out a drop in dimension. [Past phases, §8](iuzhakov-complex-weierstrass-real-bases.pdf#page=16) · [Contracting conjugates, §9](iuzhakov-complex-weierstrass-real-bases.pdf#page=19) · [Critical case in Lean](formalization/ProofGuide.md#mass-ratios-at-equality)
 
-**Companion papers**
+## Companion papers
 
-- [Hausdorff dimension of Weierstrass cosine graphs for real bases](https://github.com/ppadfoot/weierstrass-real-bases) · [Zenodo](https://doi.org/10.5281/zenodo.24395193)
-- [Hausdorff dimension of Takagi graphs for real bases](https://github.com/ppadfoot/takagi-real-bases) · [Zenodo](https://doi.org/10.5281/zenodo.24990650)
+- [Hausdorff dimension of Weierstrass cosine graphs for real bases](https://ppadfoot.github.io/weierstrass-real-bases/) · [GitHub](https://github.com/ppadfoot/weierstrass-real-bases) · [DOI 10.5281/zenodo.24395193](https://doi.org/10.5281/zenodo.24395193)
+- [Hausdorff dimension of Takagi graphs for real bases](https://ppadfoot.github.io/takagi-real-bases/) · [GitHub](https://github.com/ppadfoot/takagi-real-bases) · [DOI 10.5281/zenodo.24990650](https://doi.org/10.5281/zenodo.24990650)
+- [Hausdorff dimensions of the complex Riemann curve and its graphs](https://ppadfoot.github.io/riemann-curve-dimension/) · [GitHub](https://github.com/ppadfoot/riemann-curve-dimension) · [DOI 10.5281/zenodo.25130248](https://doi.org/10.5281/zenodo.25130248)
 
 ## Lean 4 formalization
 
