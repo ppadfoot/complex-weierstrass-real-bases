@@ -49,6 +49,12 @@
       "relation": "isCitedBy",
       "scheme": "doi",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://ppadfoot.github.io/complex-weierstrass-real-bases/",
+      "relation": "isDescribedBy",
+      "scheme": "url",
+      "resource_type": "other"
     }
   ]
 }
