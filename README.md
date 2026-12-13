@@ -4,7 +4,7 @@ Contact email: <yuzhakovtimofei@gmail.com>
 
 **Timofei Iuzhakov** · Manuscript version **1.0.0** · 12 December 2026
 
-[Article and abstract](https://ppadfoot.github.io/complex-weierstrass-real-bases/) · [Zenodo preprint (DOI 10.5281/zenodo.25134079)](https://doi.org/10.5281/zenodo.25134079) · [Read the paper (PDF)](iuzhakov-complex-weierstrass-real-bases.pdf) · [LaTeX source](iuzhakov-complex-weierstrass-real-bases.tex) · [Lean 4 proofs](formalization/ComplexWeierstrass/Main.lean) · [Proof guide](formalization/ProofGuide.md) · [BibTeX](CITATION.bib) · [All four papers on fractal geometry](https://ppadfoot.github.io/weierstrass-real-bases/papers/)
+[Article and abstract](https://ppadfoot.github.io/complex-weierstrass-real-bases/) · [Zenodo preprint (DOI 10.5281/zenodo.25134079)](https://doi.org/10.5281/zenodo.25134079) · [Read the paper (PDF)](iuzhakov-complex-weierstrass-real-bases.pdf) · [LaTeX source](iuzhakov-complex-weierstrass-real-bases.tex) · [Lean 4 proofs](formalization/ComplexWeierstrass/Main.lean) · [Proof guide](formalization/ProofGuide.md) · [BibTeX](CITATION.bib) · [Author website](https://ppadfoot.github.io/) · [All four papers on fractal geometry](https://ppadfoot.github.io/weierstrass-real-bases/papers/)
 
 ## What is the Hausdorff dimension of the image of the complex Weierstrass function?
 
@@ -50,6 +50,8 @@ Can one replace positive length by a prescribed Hausdorff dimension of the time 
 $$
 W^+(x)=\sum_{n=1}^{\infty} b^{-\alpha n}\exp(2\pi i b^n x).
 $$
+
+In the notation of Lai, Lau and Zhang this is $W_{\beta,\lambda}$ with $\beta=\alpha$ and $\lambda=b$. The general series of Theorem A starts at index zero.
 
 For every $b>1$ and $0<\alpha<1/2$, Theorem B gives a compact set $E$ in the unit interval with
 
